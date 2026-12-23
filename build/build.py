@@ -1,6 +1,8 @@
-"""Baut ../data/texts.json aus lexicon.txt, texts/*.txt und questions.json und prüft Wortschatz und Grammatik.
+"""Baut ../data/texts.json (Verzeichnis) und ../data/texts/<id>.json aus lexicon.txt, einheiten.txt,
+texts/*.txt und questions.json und prüft Wortschatz, Grammatik, Wortgruppen und Umfang (STUFEN.md).
 
 Aufruf: python3 build/build.py  (-a listet mehrdeutige Formen)
+  --lesen 01 02      gibt Texte zur Prüfung aus: betonter Text, darunter je Wort Übersetzung und Form
 Neue oder geänderte Texte werden erst nach der Prüfung laut PRUEFUNG.md veröffentlicht:
   --entwurf          baut ungeprüfte Texte mit (nur auf dem Arbeitszweig)
   --freigeben 01 02  hält fest, dass diese Texte im jetzigen Stand geprüft sind"""
@@ -12,14 +14,18 @@ from wortdaten import betont, richtig
 # Kürzel im Lexikon -> (Schlüsselwortart laut tools/wortdaten.py)
 POS = {'S':'NOUN','Name':'PROPN','V':'VERB','A':'ADJ','Pron':'PRON','Num':'NUM','Adv':'ADV','Konj':'CONJ',
        'Präp':'ADP','Part':'PART','Interj':'INTJ','Pred':'PRED'}
-CASE = {'n':'Nominativ','a':'Akkusativ','l':'Lokativ','g':'Genitiv','i':'Instrumental'}
 GEN = {'m':'m.','f':'f.','n':'n.','p':'Pl.'}
-CS = {'n':'Nom.','a':'Akk.','l':'Lok.','g':'Gen.','i':'Instr.'}
+CS = {'n':'Nom.','a':'Akk.','l':'Lok.','g':'Gen.','d':'Dat.','i':'Instr.','v':'Vok.'}
 PERS = {'1s':'1. Pers. Sg.','2s':'2. Pers. Sg.','3s':'3. Pers. Sg.','1p':'1. Pers. Pl.','2p':'2. Pers. Pl.','3p':'3. Pers. Pl.',
         'inf':'Infinitiv','imp':'Imperativ'}
-# A1.1-Grammatik: alles andere darf nur innerhalb einer festen Wendung vorkommen
-OK = {'S':{'ns','np','as','ap','ls'}, 'Name':{'n','a','l'}, 'V':set(PERS)-{'imp'}, 'Pron':{'n','a','m','f','n','p'},
-      'A':{'m','f','n','p','m.n','m.a','f.a','m.l'}}
+# A1.1-Grammatik (STUFEN.md). Formen darüber nur, wenn sie im Lexikon mit "!" als Vokabel zugelassen sind.
+OK = {'S':{'ns','np','as','ap','ls','vs'}, 'Name':{'n','a','l','v'}, 'V':set(PERS)-{'imp'},
+      'Pron':{'n','a','g','d','l','m','f','nt','p','m.n','m.a','m.l','f.a','f.l','nt.l','p.a'},
+      'A':{'m','f','n','p','m.n','m.a','m.l','f.a','f.l','n.l','p.a'}}
+# Textart -> (Wörter von, bis, höchstens neue Grundformen)
+ARTEN = {'gespraech':(120,350,25), 'artikel':(300,700,35), 'geschichte':(500,1500,45), 'buch':(3000,6000,130)}
+MAX_VOKABELFORMEN = .05  # Anteil der mit "!" zugelassenen Formen je Text
+MAX_GRUNDFORMEN = 500    # Wortschatz der ganzen Stufe
 
 def describe(pos, tag):
     if not tag or tag == '-': return ''
@@ -28,10 +34,12 @@ def describe(pos, tag):
     if pos == 'A':
         a = tag.split('.')
         return GEN[a[0]] + (f" {CS[a[1]]}" if len(a)>1 else '')
-    if pos == 'Pron' and tag in GEN and tag != 'n': return GEN[tag]  # n = Nominativ; Neutrum hieße 'nt'
+    if pos == 'Pron' and (tag == 'nt' or '.' in tag or tag in GEN and tag != 'n'):  # n = Nominativ, nt = Neutrum
+        g, _, c = tag.partition('.')
+        return {**GEN,'nt':'n.'}[g] + (f" {CS[c]}" if c else '')
     return CS.get(tag, '')
 
-UPOS_CASE = {'n':'nomn','a':'accs','l':'loct','g':'gent','i':'ablt'}
+UPOS_CASE = {'n':'nomn','a':'accs','l':'loct','g':'gent','d':'datv','i':'ablt','v':'voct'}
 morph = pymorphy3.MorphAnalyzer(lang='uk')
 # Handkorrekturen, wo die automatische Betonung fehlt oder falsch ist
 AC = '\u0301'
@@ -50,7 +58,7 @@ def stressed(w, lemma, pos, tag):
     it = iter(w)
     return ''.join(c if c=='\u0301' else next(it) for c in s)
 
-lex, forms = {}, {}
+lex, forms, erlaubt = {}, {}, set()
 for line in open('lexicon.txt', encoding='utf-8'):
     if line.startswith('#') or not line.strip(): continue
     lemma, pos, g, de, *rest = line.rstrip('\n').split('|', 4)
@@ -60,17 +68,27 @@ for line in open('lexicon.txt', encoding='utf-8'):
     entries = re.findall(r'(\S+?):([^\s:]+)(?::(.*?))?(?=\s+\S+:|$)', spec)
     if not entries: entries = [(lemma, {'S':'ns','Name':'n'}.get(pos,'-'), '')]
     for f, tags, gl in entries:
+        for t in tags.split('/'):
+            if t.endswith('!'): erlaubt.add((f.lower(), key, t[:-1]))
+        tags = tags.replace('!', '')
         forms.setdefault(f.lower(), []).append((key, pos, g, tags.split('/'), gl or de))
 
-errors, ambiguous = [], []
+einheiten = {}
+for line in open('einheiten.txt', encoding='utf-8'):
+    if line.strip() and not line.startswith('#'):
+        w, de, info = (line.rstrip('\n').split('|') + [''])[:3]
+        einheiten[w] = (de, info)
+
+errors, hinweise, ambiguous = [], [], []
 TOK = re.compile(r"(?P<w>[А-Яа-яЄєІіЇїҐґ0-9'-]*[А-Яа-яЄєІіЇїҐґ0-9])(?P<o><[^>]*>)?(?P<i>\^\d)?|(?P<p>\s+|.)")
 
 def sentence_tokens(line, where, prefix=''):
-    body, _, idi = line.partition('||')
-    defs = dict(x.strip().split('=',1) for x in idi.split('|') if x.strip())
-    toks, groups = [], {}
-    for m in TOK.finditer(body.strip()):
-        if m['p']: toks.append(m['p']) if not toks or not isinstance(toks[-1], str) else toks.__setitem__(-1, toks[-1]+m['p']); continue
+    toks, groups, sonder = [], {}, 0
+    for m in TOK.finditer(line.strip()):
+        if m['p']:
+            if toks and isinstance(toks[-1], str): toks[-1] += m['p']
+            else: toks.append(m['p'])
+            continue
         w, ov, idn = m['w'], (m['o'] or '')[1:-1], (m['i'] or '')[1:]
         if w.isdigit():
             tok = {'t':w,'k':w+'|NUM','de':w}
@@ -86,39 +104,77 @@ def sentence_tokens(line, where, prefix=''):
             key, pos, g, tags, de = cands[0]
             tg = tag if tag in tags else tags[0]
             if (len(cands)>1 or len(tags)>1) and not ov: ambiguous.append(f"{where}: {w} -> {key} {tg}")
-            if pos in OK and tg != '-' and tg not in OK[pos] and not idn and w!='України' or (pos=='V' and tg=='imp' and not idn):
-                errors.append(f"{where}: '{w}' ({tg}) liegt über A1.1")
+            if pos in OK and tg != '-' and tg not in OK[pos]:
+                if (w.lower(), key, tg) in erlaubt: sonder += 1
+                else: errors.append(f"{where}: '{w}' ({tg}) liegt über A1.1 und ist nicht als Vokabelform (!) zugelassen")
             tok = {'t':w,'k':key,'de':gl or de}
             s = stressed(w, key.split('|')[0], pos, tg)
-            if w.lower() in ('тебе','мене') and toks and any(t == ' ' for t in toks[-1:]) and isinstance(toks[-2], dict) and toks[-2]['t'].lower() in ('у','в','до','з'):
+            if w.lower() in ('тебе','мене') and len(toks) > 1 and toks[-1] == ' ' and isinstance(toks[-2], dict) and toks[-2]['t'].lower() in ('у','в','до','з','від','для','без','біля'):
                 s = w[:2] + '\u0301' + w[2:]
+            # "у мене", "в тебе": die Präposition heißt hier "bei"
+            if pos == 'Pron' and tg == 'g' and len(toks) > 1 and toks[-1] == ' ' and isinstance(toks[-2], dict) and toks[-2]['t'].lower() in ('у','в'):
+                toks[-2]['de'] = 'bei'
             if s != w: tok['s'] = s
             d = describe(pos, tg)
             if d: tok['m'] = d
         if idn:
-            if idn not in defs: errors.append(f"{where}: Wendung {idn} ohne Übersetzung")
             tok['i'] = prefix + idn
-            groups[prefix + idn] = {'de':defs.get(idn,'')}
+            groups.setdefault(prefix + idn, []).append(w.lower())
         toks.append(tok)
-    return toks, groups
+    out = {}
+    for i, ws in groups.items():
+        name = ' '.join(ws)
+        if name not in einheiten: errors.append(f"{where}: '{name}' steht nicht in einheiten.txt; Wörter einzeln lassen"); continue
+        de, info = einheiten[name]
+        out[i] = {'de':de, **({'info':info} if info else {})}
+    return toks, out, sonder
 
 questions = json.load(open('questions.json', encoding='utf-8'))
-texts, used, total = [], set(), 0
+texts, used, total, gesehen = [], set(), 0, set()
 for path in sorted(glob.glob('texts/*.txt')):
     nr = os.path.basename(path)[:-4]
     tid = 'a1.1-' + nr
-    lines = [l for l in open(path, encoding='utf-8').read().split('\n') if l.strip()]
-    title, titlede, tags = lines[0][2:], lines[1][4:], lines[2].split(':',1)[1].split(',')
-    blocks, idioms = [], {}
-    for n, line in enumerate(lines[3:], 1):
-        toks, idi = sentence_tokens(line, f"{tid}:{n}", f"i{n}_")
-        blocks.append({'type':'p','tokens':toks}); idioms.update(idi)
+    lines = [l.rstrip() for l in open(path, encoding='utf-8').read().split('\n') if l.strip()]
+    title, kopf, lines = lines[0][2:], {}, lines[1:]
+    while lines and (m := re.match(r'(de|art|schritt|tags|info|quelle): *(.*)', lines[0])):
+        kopf[m[1]] = m[2]; lines.pop(0)
+    art = kopf.get('art')
+    if art not in ARTEN: errors.append(f"{tid}: 'art:' muss eine von {', '.join(ARTEN)} sein"); continue
+    if missing := {'de','schritt','tags','info'} - set(kopf): errors.append(f"{tid}: Kopfzeile fehlt: {', '.join(missing)}"); continue
+    blocks, idioms, sonder = [], {}, 0
+    for n, line in enumerate(lines, 1):
+        h = line.startswith('## ')
+        toks, idi, so = sentence_tokens(line[3:] if h else line, f"{tid}:{n}", f"i{n}_")
+        blocks.append({'type':'h' if h else 'p','tokens':toks}); idioms.update(idi); sonder += so
     q = questions.get(tid, [])
     if not 4 <= len(q) <= 8 or any(len(o) != 4 for _, o in q): errors.append(f"{tid}: Fragen unvollständig")
     words = [t for x in blocks for t in x['tokens'] if isinstance(t, dict)]
+    neu = {t['k'] for t in words if not t['k'].endswith(('|PROPN','|NUM'))} - gesehen
+    gesehen |= neu
+    von, bis, maxneu = ARTEN[art]
+    if not von <= len(words) <= bis: hinweise.append(f"{tid}: {len(words)} Wörter, für {art} vorgesehen {von}-{bis}")
+    if len(neu) > maxneu and nr not in ('01','02','03','04'): hinweise.append(f"{tid}: {len(neu)} neue Grundformen, höchstens {maxneu}")
+    if art in ('geschichte','buch'):
+        selten = [k for k in sorted(neu) if sum(t['k']==k for t in words) < (3 if art=='geschichte' else 4)]
+        if len(selten) > len(neu)*.3: hinweise.append(f"{tid}: zu selten wiederholte neue Wörter: {', '.join(k.split('|')[0] for k in selten)}")
+    if sonder > max(3, len(words)*MAX_VOKABELFORMEN): hinweise.append(f"{tid}: {sonder} Formen oberhalb der Stufe ({sonder/len(words):.0%})")
+    if art == 'buch' and sum(b['type']=='h' for b in blocks) < 6: hinweise.append(f"{tid}: Buch braucht mindestens 6 Kapitel (## Überschrift)")
     total += len(words); used |= {t['k'] for t in words}
-    texts.append({'id':tid,'level':'a1.1','title':title,'titleDe':titlede,'tags':[t.strip() for t in tags],
-                  'blocks':blocks,'idioms':idioms,'questions':[{'q':f,'options':o} for f,o in q]})
+    texts.append({'id':tid,'level':'a1.1','kind':art,'step':int(kopf['schritt']),'title':title,'titleDe':kopf['de'],'desc':kopf['info'],
+                  'tags':[t.strip() for t in kopf['tags'].split(',')], **({'source':kopf['quelle']} if 'quelle' in kopf else {}),
+                  'blocks':blocks,'idioms':idioms,'questions':[{'q':f,'options':o} for f,o in q],
+                  'lemmas':{t['k']:lex.get(t['k'],t['de']) for t in words}})
+if len(gesehen) > MAX_GRUNDFORMEN: errors.append(f"{len(gesehen)} Grundformen, für A1.1 höchstens {MAX_GRUNDFORMEN}")
+
+if '--lesen' in sys.argv:
+    for x in texts:
+        if x['id'][5:] in sys.argv:
+            print(f"\n=== {x['id']} {x['title']} | {x['titleDe']} | {x['desc']}")
+            for b in x['blocks']:
+                print('\n' + ''.join(t if isinstance(t,str) else t.get('s',t['t']) for t in b['tokens']))
+                print('   ' + ' · '.join(f"{t['t']}={t['de']}" + (f" ({t['m']})" if t.get('m') else '') + (f" [{x['idioms'][t['i']]['de']}]" if t.get('i') in x['idioms'] else '')
+                                     for t in b['tokens'] if isinstance(t,dict)))
+            for q in x['questions']: print('?', q['q'], '|', ' / '.join(q['options']))
 
 # Freigabe: der Prüfwert umfasst Text, Übersetzungen, Formangaben, Betonungen und Fragen
 frei = json.load(open('freigabe.json', encoding='utf-8')) if os.path.exists('freigabe.json') else {}
@@ -132,9 +188,24 @@ if offen and '--entwurf' not in sys.argv:
     errors.extend(f"{t}: nicht geprüft (PRUEFUNG.md), vorab nur mit --entwurf" for t in offen)
 
 for e in errors: print('FEHLER', e)
+for h in hinweise: print('HINWEIS', h)
 if '-a' in sys.argv: print('\n'.join(ambiguous))
 print(len(texts),'Texte,', total,'Wörter,', len(used),'Grundformen,', len(errors),'Fehler')
 if not errors:
     old = json.load(open('../data/texts.json', encoding='utf-8'))
-    json.dump({'levels':old['levels'],'texts':texts}, open('../data/texts.json','w',encoding='utf-8'), ensure_ascii=False, separators=(',',':'))
+    os.makedirs('../data/texts', exist_ok=True)
+    for f in glob.glob('../data/texts/a1.1-*.json'):
+        if os.path.basename(f)[:-5] not in stand: os.remove(f)
+    index = []
+    for x in texts:
+        roh = json.dumps(x, ensure_ascii=False, separators=(',',':'))
+        open(f"../data/texts/{x['id']}.json",'w',encoding='utf-8').write(roh)
+        toks = [t for b in x['blocks'] for t in b['tokens']]
+        index.append({**{k:v for k,v in x.items() if k not in ('blocks','idioms','questions','lemmas')},
+            'v':hashlib.sha256(roh.encode()).hexdigest()[:10],
+            'words':sum(isinstance(t,dict) for t in toks), 'chars':sum(len(t if isinstance(t,str) else t['t']) for t in toks),
+            'chapters':sum(b['type']=='h' for b in x['blocks']),
+            'keys':sorted({t['k'] for t in toks if isinstance(t,dict)})})
+    andere = [t for t in old['texts'] if t['level'] != 'a1.1']
+    json.dump({**old,'texts':index+andere}, open('../data/texts.json','w',encoding='utf-8'), ensure_ascii=False, separators=(',',':'))
 sys.exit(bool(errors))

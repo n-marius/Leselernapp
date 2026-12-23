@@ -4,12 +4,13 @@ Gilt für jeden neuen oder geänderten Text (Vorgabe Marius). Alle Sätze prüfe
 
 ## Ablauf
 1. `python3 build/build.py --entwurf`, dann `python3 tools/wortdaten.py`.
-2. Jeden Text vollständig anhand von `data/texts.json` lesen (mit Betonung, Übersetzung, Formangabe
-   je Wort), nicht nur die Quelldatei:
+2. Jeden Text vollständig mit `python3 build/build.py --entwurf --lesen 01 …` lesen (betonter Text, je Wort
+   Übersetzung und Formangabe), nicht nur die Quelldatei. Bücher kapitelweise:
    - Ukrainisch richtig und natürlich; keine verschluckten oder in die Idiomdefinition gerutschten Sätze.
    - Übersetzung passt an dieser Stelle (Präpositionen!), Fall und Person stimmen.
      Nach `у, в, до, з` stehen Pronomen im Genitiv (`ме́не, те́бе`).
-   - Idiome vollständig markiert; Stufe eingehalten (`STUFEN.md`).
+   - Wortgruppen nur nach der Regel in `STUFEN.md`; Stufe eingehalten, Hinweise des Builds abgearbeitet.
+   - Handlung schlüssig, Namen, Orte und Tatsachen über alle Kapitel hinweg gleich; Artikel gegen die Quellen geprüft.
    - Betonung jeder mehrsilbigen Form. Namen und Ortsnamen besonders.
    - Fragen: genau eine richtige Antwort, aus dem Text belegbar.
 3. Zweig pushen, `tools/wiktionary-abgleich.js` ausführen (Anleitung im Skript). Abweichungen in

@@ -1,0 +1,5 @@
+# Zugelassene Wortgruppen (Regel in STUFEN.md): Wörter im Text|Übersetzung|wörtlich oder Hinweis
+# Nur eintragen, wenn die Einzelübersetzungen den Sinn nicht ergeben. Alles andere bleibt einzeln antippbar.
+будь ласка|bitte|wörtl. „sei (so) gnädig“
+тому що|weil|тому = deshalb, що = dass
+на добраніч|gute Nacht|

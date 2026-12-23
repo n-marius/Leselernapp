@@ -1,0 +1,221 @@
+#!/usr/bin/env python3
+"""Erzeugt data/woerterbuch.json aus allen Schlüsseln "Grundform|Wortart" der Textdateien.
+
+Aufruf im Projektordner:  python3 tools/wortdaten.py
+Läuft offline. Handkorrekturen: data/woerterbuch-korrekturen.json (ersetzt ganze Felder).
+Quellen: pymorphy3-dicts-uk (Daten aus dem Projekt dict_uk), ukrainian-word-stress (lang-uk).
+"""
+import argparse
+import json
+import re
+import sys
+from functools import partial
+from pathlib import Path
+
+import pymorphy3
+from ukrainian_word_stress import stressify_ as stress
+
+ACUTE = "\u0301"
+KEY = re.compile(r"^([^|]+)\|(NOUN|PROPN|VERB|ADJ|ADV|PRON|NUM|ADP|CONJ|PART|INTJ|PRED|DET)$")
+# Wortart im Schlüssel -> zulässige pymorphy-Wortarten
+POS = {"NOUN": {"NOUN"}, "PROPN": {"NOUN"}, "VERB": {"VERB"}, "ADJ": {"ADJF", "NPRO", "NUMR"},
+       "ADV": {"ADVB"}, "PRON": {"NPRO"}, "DET": {"NPRO"}, "NUM": {"NUMR", "ADJF"}, "ADP": {"PREP"},
+       "CONJ": {"CONJ"}, "PART": {"PRCL"}, "INTJ": {"INTJ"}, "PRED": {"PRED"}}
+WORTART = {"NOUN": "Substantiv", "PROPN": "Eigenname", "VERB": "Verb", "ADJ": "Adjektiv", "ADV": "Adverb",
+           "PRON": "Pronomen", "DET": "Pronomen", "NUM": "Zahlwort", "ADP": "Präposition",
+           "CONJ": "Konjunktion", "PART": "Partikel", "INTJ": "Interjektion", "PRED": "Prädikativ"}
+CASES = [("nomn", "Nominativ", "Nom"), ("gent", "Genitiv", "Gen"), ("datv", "Dativ", "Dat"),
+         ("accs", "Akkusativ", "Acc"), ("ablt", "Instrumental", "Ins"), ("loct", "Lokativ", "Loc"),
+         ("voct", "Vokativ", "Voc")]
+GENDERS = [("masc", "maskulin", "Masc"), ("neut", "neutral", "Neut"), ("femn", "feminin", "Fem")]
+UPOS = {"NOUN": "NOUN", "VERB": "VERB", "ADJF": "ADJ", "NPRO": "PRON", "NUMR": "NUM", "ADVB": "ADV"}
+
+morph = pymorphy3.MorphAnalyzer(lang="uk")
+trie = stress._load_dictionary()
+
+
+def grams(tag):
+    return set(re.split(r"[ ,]", str(tag)))
+
+
+def betont(word, tag=None):
+    """Betonungszeichen setzen; bei mehrdeutiger Betonung entscheidet die grammatische Form."""
+    feats, upos = [], ""
+    if tag is not None:
+        g = grams(tag)
+        upos = UPOS.get(tag.POS, "")
+        feats += [f"Case={u}" for c, _, u in CASES if c in g]
+        # Plural- und Pronomenformen tragen kein Genus; dann jedes zulassen
+        feats += [f"Gender={u}" for c, _, u in GENDERS if c in g] or [f"Gender={u}" for _, _, u in GENDERS]
+        if "plur" not in g:
+            feats.append("Number=Sing")
+        if "plur" in g:
+            feats.append("Number=Plur")
+    parts = word.split("-")
+    for i, part in enumerate(parts):
+        pos = stress.find_accent_positions(trie, {"text": part, "upos": upos, "feats": "|".join(feats)},
+                                           stress.OnAmbiguity.Skip)
+        for p in sorted(pos, reverse=True):
+            part = part[:p] + ACUTE + part[p:]
+        parts[i] = part
+    return "-".join(parts)
+
+
+def veraltet(form, g):
+    """Veraltete und umgangssprachliche Nebenformen, die Lernende nur verwirren."""
+    return ("Arch" in g
+            or ("infn" in g and re.search(r"ть(ся)?$", form))
+            or ("ADJF" in g and re.search(r"(ая|ую|еє|ії)$", form))
+            or form in {"мойму", "мойому", "мому"})
+
+
+def formen(lexeme, *need, ohne=(), gross=False):
+    """Alle gebräuchlichen Formen mit den verlangten Merkmalen, betont, höchstens zwei."""
+    hits = [f for f in lexeme if set(need) <= grams(f.tag) and not set(ohne) & grams(f.tag)
+            and not veraltet(f.word, grams(f.tag))]
+    words = [f.word for f in hits]
+    out = []
+    for f in hits:
+        # Kurzformen (чита, читаєм) weglassen, wenn die Vollform vorhanden ist
+        if any(w != f.word and w.startswith(f.word) and len(w) - len(f.word) <= 2
+               and w[len(f.word):] in ("є", "о") for w in words):
+            continue
+        s = betont(f.word[:1].upper() + f.word[1:] if gross else f.word, f.tag)
+        if s not in out:
+            out.append(s)
+    # Neben einer betonten Variante ist eine unbetonte, mehrsilbige meist ein Homonym
+    if any(ACUTE in s for s in out):
+        out = [s for s in out if ACUTE in s or len(re.findall("[аеєиіїоуюя]", s, re.I)) < 2]
+    return " / ".join(out[:2]) or "–"
+
+
+def tabelle(titel, spalten, zeilen):
+    zeilen = [{"name": n, "formen": f} for n, f in zeilen if any(x != "–" for x in f)]
+    if not zeilen:
+        return None
+    keep = [i for i in range(len(spalten)) if any(z["formen"][i] != "–" for z in zeilen)]
+    for z in zeilen:
+        z["formen"] = [z["formen"][i] for i in keep]
+    return {"titel": titel, "spalten": [spalten[i] for i in keep], "zeilen": zeilen}
+
+
+def tabellen(parse, gross=False):
+    lx, pos = parse.lexeme, parse.tag.POS
+    form = partial(formen, gross=gross)
+    g = grams(parse.tag)
+    if pos == "VERB":
+        persons = [("1. Person", "1per"), ("2. Person", "2per"), ("3. Person", "3per")]
+        sp = ["Singular", "Plural"]
+        out = [tabelle(titel, sp, [(n, [form(lx, t, p, "sing"), form(lx, t, p, "plur")]) for n, p in persons])
+               for titel, t in (("Präsens", "pres"), ("Futur", "futr"))]
+        out.append(tabelle("Vergangenheit", ["Form"], [(n, [form(lx, "past", c)]) for n, c in
+                   (("er", "masc"), ("sie", "femn"), ("es", "neut"), ("Plural", "plur"))]))
+        out.append(tabelle("Imperativ", ["Form"], [(n, [form(lx, "impr", *m)]) for n, m in
+                   (("du", ("2per", "sing")), ("wir", ("1per", "plur")), ("ihr", ("2per", "plur")))]))
+    elif pos in ("NOUN", "NPRO", "NUMR", "ADJF"):
+        all_g = set().union(*(grams(f.tag) for f in lx))
+        if pos != "NOUN" and {"masc", "femn"} <= all_g and "pers" not in g:
+            spalten = ["maskulin", "neutral", "feminin", "Plural"]
+            filt = [("masc",), ("neut",), ("femn",), ("plur",)]
+        elif pos == "NOUN":
+            spalten, filt = ["Singular", "Plural"], [("sing",), ("plur",)]
+        else:
+            spalten, filt = ["Form"], [()]
+        zeilen = []
+        for c, name, _ in CASES:
+            if pos == "NOUN":
+                # Singular ist bei pymorphy nur durch das Fehlen von "plur" erkennbar
+                row = [form(lx, c, ohne=("plur",)), form(lx, c, "plur")]
+            else:
+                row = [form(lx, c, *f) for f in filt]
+            zeilen.append((name, row))
+        out = [tabelle("Deklination", spalten, zeilen)]
+    else:
+        out = []
+    return [t for t in out if t]
+
+
+def eigenschaften(parse, wortart):
+    g, out = grams(parse.tag), []
+    if wortart in ("NOUN", "PROPN"):
+        if "Pltm" in g:
+            out.append(["Numerus", "nur Plural"])
+        else:
+            out += [["Geschlecht", n] for c, n, _ in GENDERS if c in g]
+        out += [["Belebtheit", "belebt" if "anim" in g else "unbelebt"]] if g & {"anim", "inan"} else []
+        if "Fixd" in g:
+            out.append(["Deklination", "unveränderlich"])
+    if wortart == "VERB":
+        if g & {"perf", "impf"}:
+            out.append(["Aspekt", "vollendet" if "perf" in g else "unvollendet"])
+        if "Refl" in g:
+            out.append(["Art", "reflexiv"])
+    return out
+
+
+def lookup(lemma, wortart):
+    cands = [p for p in morph.parse(lemma)
+             if p.normal_form == lemma.lower() and p.tag.POS in POS[wortart] and p.is_known]
+    # Grundform im Nominativ, keine veralteten Lesarten, Eigennamen nur bei PROPN
+    def rang(p):
+        g = grams(p.tag)
+        name = bool(g & {"Name", "Surn", "Patr", "Geox"})
+        return ("Arch" in g, name != (wortart == "PROPN"), not g & {"nomn", "infn"} and p.tag.POS in ("NOUN", "VERB"))
+    return min(cands, key=rang) if cands else None
+
+
+def eintrag(key):
+    lemma, wortart = KEY.match(key).groups()
+    parse = lookup(lemma.replace("’", "'"), wortart)
+    e = {"lemma": lemma, "betont": betont(lemma, parse.tag if parse else None),
+         "wortart": WORTART[wortart], "eigenschaften": [], "tabellen": []}
+    if parse:
+        e["eigenschaften"] = eigenschaften(parse, wortart)
+        if "Fixd" not in grams(parse.tag):
+            e["tabellen"] = tabellen(parse, gross=lemma[:1].isupper())
+    # Unveränderliche Wortarten brauchen keine Formen; ihr Fehlen ist kein Fehler
+    return e, parse is not None or wortart in ("ADV", "ADP", "CONJ", "PART", "INTJ", "PRED")
+
+
+def sammeln(node, keys):
+    if isinstance(node, dict):
+        for k, v in node.items():
+            sammeln(k, keys)
+            sammeln(v, keys)
+    elif isinstance(node, list):
+        for v in node:
+            sammeln(v, keys)
+    elif isinstance(node, str) and KEY.match(node):
+        keys.add(node)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("quellen", nargs="*", type=Path, default=[Path("data/texts.json")],
+                    help="JSON-Dateien oder Ordner (Standard: data/texts.json)")
+    ap.add_argument("-o", "--ziel", type=Path, default=Path("data/woerterbuch.json"))
+    ap.add_argument("-k", "--korrekturen", type=Path, default=Path("data/woerterbuch-korrekturen.json"))
+    args = ap.parse_args()
+    keys = set()
+    for q in args.quellen:
+        for f in sorted(q.rglob("*.json")) if q.is_dir() else [q]:
+            if f.resolve() != args.ziel.resolve():
+                sammeln(json.loads(f.read_text(encoding="utf-8")), keys)
+    if not keys:
+        sys.exit("Keine Schlüssel der Form Grundform|Wortart gefunden.")
+    fix = json.loads(args.korrekturen.read_text(encoding="utf-8")) if args.korrekturen.exists() else {}
+    out, fehlt = {}, []
+    for key in sorted(keys):
+        out[key], ok = eintrag(key)
+        if not ok and key not in fix:
+            fehlt.append(key)
+        out[key].update(fix.get(key, {}))
+    args.ziel.parent.mkdir(parents=True, exist_ok=True)
+    args.ziel.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    print(f"{len(out)} Einträge -> {args.ziel}")
+    if fehlt:
+        print("Nicht im Wörterbuch (Grundform/Wortart prüfen oder Korrektur anlegen):", ", ".join(fehlt))
+
+
+if __name__ == "__main__":
+    main()

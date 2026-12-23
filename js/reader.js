@@ -64,12 +64,12 @@ function fertigKnopf() {
 // Stellen sind Wortnummern. Wurde der Text inzwischen überarbeitet, gilt das nächstgelegene gleiche Wort.
 export function marken() {
   if (!R) return;
-  R.els.forEach(e => e.classList.remove('seen'));
+  R.els.forEach(e => e.classList.remove('seen', 'gemerkt'));
   for (const [p, k] of list(`m:${R.text.id}:`)) {
     const passt = i => R.words[i] && (R.words[i].k === k || k.endsWith('|IDIOM') && R.words[i].i);
     let i = +p;
     for (let d = 0; d < 40 && !passt(i); d++) i = passt(+p + d) ? +p + d : +p - d;
-    if (passt(i)) R.els[i].classList.add('seen');
+    if (passt(i)) R.els[i].classList.add('seen', ...get('w:' + k) ? ['gemerkt'] : []);
   }
 }
 
@@ -183,8 +183,9 @@ function openBubble(el) {
   const key = gruppe ? nr.map((p, i) => (i ? p === nr[i - 1] + 1 ? ' ' : ' … ' : '') + R.words[p].t).join('').toLowerCase() + '|IDIOM' : token.k;
   B = { el, token, els, gruppe, key };
   els.forEach(w => w.classList.add('active', 'seen'));
-  // Angetipptes bleibt an dieser Stelle dauerhaft unterstrichen, unabhängig vom Speichern
+  // Angetipptes bleibt an dieser Stelle dauerhaft unterstrichen; gelb nur, wenn das Wort gespeichert ist
   nr.forEach(p => put(`m:${R.text.id}:${p}`, key));
+  marken();
   drawBubble();
 }
 function drawBubble() {
@@ -213,6 +214,7 @@ function umschalten() {
   if (alt) put(k, null);
   else put(k, gruppe ? { at: Date.now(), de: gruppe.de, forms: [], info: gruppe.info || '' }
     : { at: Date.now(), de: R.text.lemmas?.[key] || token.de, forms: [{ t: token.t.toLowerCase(), de: token.de, m: token.m || '' }] });
+  marken();
   drawBubble();
 }
 export function hideBubble() {

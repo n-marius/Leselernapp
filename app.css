@@ -73,7 +73,8 @@ section h2{font:600 21px var(--buch);margin:22px 0 12px}
 .titel.seite{padding-top:28%}.titel.seite h1{font-size:2.5em}
 .zier{display:block;width:min(100%,240px);margin-top:18px;color:var(--akzent)}
 .w{padding:.22em 0;border-radius:4px;cursor:pointer;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.w.seen{text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--mark) 75%,transparent);text-decoration-thickness:2px;text-underline-offset:.24em}
+.w.seen{text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--muted) 45%,transparent);text-decoration-thickness:2px;text-underline-offset:.24em}
+.w.seen.gemerkt{text-decoration-color:var(--mark)}
 .w.active{background:color-mix(in srgb,var(--mark) 38%,transparent)}
 .fuss{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;padding:6px 24px 10px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;min-height:35px}
 .fuss .kap{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.fuss .rest{text-align:right}

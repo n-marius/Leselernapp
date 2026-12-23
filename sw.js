@@ -1,5 +1,5 @@
 // VERSION setzt tools/version.py aus dem Inhalt der App-Dateien. Nicht von Hand ändern.
-const VERSION = '57fbd6b004';
+const VERSION = '8a2f3df3c9';
 const APP = 'chytay-app-' + VERSION, DATEN = 'chytay-daten';
 const FILES = ['./', 'index.html', 'app.css', 'manifest.webmanifest', 'icons/icon-180.png', 'fonts/literata-cyrillic.woff2', 'fonts/literata-latin.woff2',
   ...['app', 'store', 'sync', 'daten', 'reader', 'einstellungen', 'cover', 'util'].map(n => `js/${n}.js`)];

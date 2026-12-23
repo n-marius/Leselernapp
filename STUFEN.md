@@ -88,3 +88,15 @@ Absatz je Zeile. Mehrdeutige Form<as> mit Merkmal, Übersetzung an der Stelle<:h
 Neue Wörter in `build/lexicon.txt`, Fragen in `build/questions.json` (richtige Antwort zuerst). Der Build bricht bei
 unbekannten Formen, Formen oberhalb der Stufe und nicht zugelassenen Einheiten ab und meldet Umfang, neue und zu
 selten wiederholte Wörter als `HINWEIS`. Hinweise abarbeiten. Danach gilt `PRUEFUNG.md`.
+
+## Themenschwerpunkt Wirtschaft und Jura (Vorgabe Marius, ab A1.2)
+
+Vorschlag nach sprachlicher Tragfähigkeit; Schlagwörter `Wirtschaft` und `Jura`.
+
+| Stufe | Wirtschaft | Jura | dafür tragende Sprache |
+|---|---|---|---|
+| A1.2 | Einkaufen und Preise, Bank und Karte, Arbeitstag, Stellenanzeige, Wohnungssuche | Regeln im Alltag (Hausordnung, Verkehr, „можна / треба / не можна“), Ausweis und Anmeldung | Genitiv (Mengen, Verneinung), Dativ (кому), Vergangenheit, Zahlen |
+| A1.3 | kleiner Betrieb (Café-Gründung), Angebot und Bestellung, Gehalt, Steuern in Grundzügen | Kauf, Miete, Reklamation, ein Streit unter Nachbarn und seine Lösung | Instrumental (Vertragspartner, Zahlungsmittel), Aspekt, Futur, Imperativ, „якщо“-Sätze |
+| A2 und höher | Nachrichten zur Wirtschaft, Unternehmen, Wiederaufbau, Handel mit der EU | Verfassung, Gerichte, Vertrags- und Deliktsfälle, EU-Beitritt | längere Nebensätze, Passiv und unpersönliche Formen (-но, -то), Nominalstil |
+
+Rechtsangaben in Sachtexten gegen die geltende ukrainische Fassung prüfen (zakon.rada.gov.ua), Quelle angeben.

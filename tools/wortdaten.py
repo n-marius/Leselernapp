@@ -28,6 +28,15 @@ CASES = [("nomn", "Nominativ", "Nom"), ("gent", "Genitiv", "Gen"), ("datv", "Dat
          ("accs", "Akkusativ", "Acc"), ("ablt", "Instrumental", "Ins"), ("loct", "Lokativ", "Loc"),
          ("voct", "Vokativ", "Voc")]
 GENDERS = [("masc", "maskulin", "Masc"), ("neut", "neutral", "Neut"), ("femn", "feminin", "Fem")]
+# Betonung, die das Lexikon offenlässt: betonter Wortanfang je Eintrag
+STAMM = {"брати|VERB": "бра́т", "гроші|NOUN": "гро́ш", "дякувати|VERB": "дя́ку", "зараз|ADV": "за́раз",
+         "захід|NOUN": "за́х", "музика|NOUN": "му́зи", "правий|ADJ": "пра́в",
+         "прокидатися|VERB": "прокида́", "тікати|VERB": "тіка́",
+         "Марко|PROPN": "Ма́р"}
+# Formen, die für Anfänger irreführend sind
+WEG = {"друг|NOUN": {"друга"}, "мама|NOUN": {"ма", "мамів"}}
+# Verben, deren Formen pymorphy auf zwei Grundformen verteilt
+ZWILLING = {"іти": "йти"}
 UPOS = {"NOUN": "NOUN", "VERB": "VERB", "ADJF": "ADJ", "NPRO": "PRON", "NUMR": "NUM", "ADVB": "ADV"}
 
 morph = pymorphy3.MorphAnalyzer(lang="uk")
@@ -38,7 +47,7 @@ def grams(tag):
     return set(re.split(r"[ ,]", str(tag)))
 
 
-def betont(word, tag=None):
+def betont(word, tag=None, infinitiv=False):
     """Betonungszeichen setzen; bei mehrdeutiger Betonung entscheidet die grammatische Form."""
     feats, upos = [], ""
     if tag is not None:
@@ -47,10 +56,12 @@ def betont(word, tag=None):
         feats += [f"Case={u}" for c, _, u in CASES if c in g]
         # Plural- und Pronomenformen tragen kein Genus; dann jedes zulassen
         feats += [f"Gender={u}" for c, _, u in GENDERS if c in g] or [f"Gender={u}" for _, _, u in GENDERS]
-        if "plur" not in g:
+        if "plur" not in g and "infn" not in g and not infinitiv:
             feats.append("Number=Sing")
         if "plur" in g:
             feats.append("Number=Plur")
+    if infinitiv or (tag is not None and "infn" in grams(tag)):
+        feats.append("VerbForm=Inf")
     parts = word.split("-")
     for i, part in enumerate(parts):
         pos = stress.find_accent_positions(trie, {"text": part, "upos": upos, "feats": "|".join(feats)},
@@ -65,7 +76,7 @@ def veraltet(form, g):
     """Veraltete und umgangssprachliche Nebenformen, die Lernende nur verwirren."""
     return ("Arch" in g
             or ("infn" in g and re.search(r"ть(ся)?$", form))
-            or ("ADJF" in g and re.search(r"(ая|ую|еє|ії)$", form))
+            or (g & {"ADJF", "NPRO"} and re.search(r"(ая|ую|еє|ії)$", form))
             or form in {"мойму", "мойому", "мому"})
 
 
@@ -79,6 +90,11 @@ def formen(lexeme, *need, ohne=(), gross=False):
         # Kurzformen (чита, читаєм) weglassen, wenn die Vollform vorhanden ist
         if any(w != f.word and w.startswith(f.word) and len(w) - len(f.word) <= 2
                and w[len(f.word):] in ("є", "о") for w in words):
+            continue
+        # Nebenformen wie говоре (neben говорить) und зелен (neben зелений)
+        if "3per" in grams(f.tag) and f.word.endswith("е") and any(w.endswith("ить") for w in words):
+            continue
+        if f.word + "ий" in words:
             continue
         s = betont(f.word[:1].upper() + f.word[1:] if gross else f.word, f.tag)
         if s not in out:
@@ -101,6 +117,10 @@ def tabelle(titel, spalten, zeilen):
 
 def tabellen(parse, gross=False):
     lx, pos = parse.lexeme, parse.tag.POS
+    zwilling = ZWILLING.get(parse.normal_form)
+    if zwilling:
+        lx = lx + [f for p in morph.parse(zwilling) if p.normal_form == zwilling and p.tag.POS == pos
+                   for f in p.lexeme]
     form = partial(formen, gross=gross)
     g = grams(parse.tag)
     if pos == "VERB":
@@ -156,25 +176,57 @@ def eigenschaften(parse, wortart):
 def lookup(lemma, wortart):
     cands = [p for p in morph.parse(lemma)
              if p.normal_form == lemma.lower() and p.tag.POS in POS[wortart] and p.is_known]
+    if not cands and wortart == "PROPN":
+        # Namen in Adjektivform, z. B. die Station Арсенальна
+        cands = [p for p in morph.parse(lemma) if p.word == lemma.lower() and p.tag.POS == "ADJF"]
     # Grundform im Nominativ, keine veralteten Lesarten, Eigennamen nur bei PROPN
     def rang(p):
         g = grams(p.tag)
         name = bool(g & {"Name", "Surn", "Patr", "Geox"})
-        return ("Arch" in g, name != (wortart == "PROPN"), not g & {"nomn", "infn"} and p.tag.POS in ("NOUN", "VERB"))
+        return ("Arch" in g, "Fixd" in g, name != (wortart == "PROPN"), not g & {"nomn", "infn"} and p.tag.POS in ("NOUN", "VERB"))
     return min(cands, key=rang) if cands else None
 
 
 def eintrag(key):
     lemma, wortart = KEY.match(key).groups()
     parse = lookup(lemma.replace("’", "'"), wortart)
-    e = {"lemma": lemma, "betont": betont(lemma, parse.tag if parse else None),
+    e = {"lemma": lemma, "betont": betont(lemma, parse.tag if parse else None, wortart == "VERB"),
          "wortart": WORTART[wortart], "eigenschaften": [], "tabellen": []}
     if parse:
         e["eigenschaften"] = eigenschaften(parse, wortart)
         if "Fixd" not in grams(parse.tag):
             e["tabellen"] = tabellen(parse, gross=lemma[:1].isupper())
     # Unveränderliche Wortarten brauchen keine Formen; ihr Fehlen ist kein Fehler
-    return e, parse is not None or wortart in ("ADV", "ADP", "CONJ", "PART", "INTJ", "PRED")
+    korrigieren(key, e)
+    return e, parse is not None or lemma.isdigit() or wortart in ("ADV", "ADP", "CONJ", "PART", "INTJ", "PRED")
+
+
+def korrigieren(key, e):
+    """Doppelte Betonungszeichen auflösen, fehlende ergänzen, irreführende Formen streichen."""
+    stamm = STAMM.get(key)
+
+    def wort(w):
+        if w.count(ACUTE) > 1 and "-" not in w:
+            # Varianten: die erste gilt, bei рік die Endbetonung (роки́)
+            i = w.rindex(ACUTE) if key == "рік|NOUN" else w.index(ACUTE)
+            w = w[:i].replace(ACUTE, "") + ACUTE + w[i + 1:].replace(ACUTE, "")
+        if key == "Марко|PROPN":
+            w = w.replace(ACUTE, "")
+        if stamm and ACUTE not in w:
+            kurz = stamm.replace(ACUTE, "")
+            if w.lower().startswith(kurz.lower()):
+                i = stamm.index(ACUTE)
+                w = w[:i] + ACUTE + w[i:]
+        return w
+
+    def ohne_weg(varianten):
+        # nur streichen, wenn eine andere Variante übrig bleibt
+        return [w for w in varianten if w.replace(ACUTE, "") not in WEG.get(key, ())] or varianten
+
+    e["betont"] = wort(e["betont"])
+    for t in e["tabellen"]:
+        for z in t["zeilen"]:
+            z["formen"] = [" / ".join(dict.fromkeys(map(wort, ohne_weg(zelle.split(" / "))))) for zelle in z["formen"]]
 
 
 def sammeln(node, keys):

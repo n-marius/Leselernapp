@@ -920,3 +920,123 @@
 лев|S|m|Löwe|лева:as
 церква|S|f|Kirche|церква:ns
 пахнути|V|uv|duften|пахне:3s:duftet
+# --- Artikel 05, 07
+Берлін|Name|m|Berlin|Берліні:l
+Варшава|Name|f|Warschau|Варшаві:l
+Торонто|Name|n|Toronto|
+Київ|Name|m|Kyjiw|Києва:g!
+брати|V|uv|nehmen|беруть:3p:nehmen
+борщ|S|m|Borschtsch|борщу:gs!:Borschtsch борщі:ls
+булочка|S|f|Brötchen|булочки:np:Brötchen
+важливий|A||wichtig|важливе:n важливий:m
+веселий|A||fröhlich|веселий:m
+вийти|V|v|hinausgehen|вийти:inf
+виходити|V|uv|hinauskommen|виходить:3s:kommt heraus
+влітку|Adv||im Sommer|
+вночі|Adv||nachts|
+вода|S|f|Wasser|воді:ls
+вставати|V|uv|aufstehen|встають:3p:stehen auf
+війна|S|f|Krieg|війну:as
+вікно|S|n|Fenster|вікні:ls
+глибше|Adv||tiefer|
+гість|S|m|Gast|гостей:as/gs!:Gäste
+гриб|S|m|Pilz|гриби:np/ap:Pilze
+готувати|V|uv|kochen, zubereiten|готують:3p:kochen
+дерево|S|n|Baum|
+дешевий|A||billig|дешевий:m
+дорога|S|f|Weg|дорогу:as
+ділити|V|uv|teilen|ділить:3s:teilt
+діти|S|p|Kinder|дітьми:ip!:Kindern
+ескалатор|S|m|Rolltreppe|ескалаторі:ls
+жити|V|uv|leben|живуть:3p:leben
+заходити|V|uv|hereinkommen|заходить:3s:kommt herein
+захищати|V|uv|schützen|захищати:inf
+зелений|A||grün|зелені:p
+земля|S|f|Erde|землею:is!:der Erde землю:as
+капуста|S|f|Kohl|капусту:as
+картопля|S|f|Kartoffeln|картоплю:as
+квасоля|S|f|Bohnen|квасолею:is!:Bohnen квасолю:as
+класти|V|uv|legen, geben|кладуть:3p:geben
+ковдра|S|f|Decke|ковдри:ap:Decken
+кожний|Pron||jeder|кожної:f.g!:jeder
+колір|S|m|Farbe|колір:ns/as
+країна|S|f|Land|країнах:lp!:Ländern
+культура|S|f|Kultur|культуру:as культури:gs!:Kultur
+кілометр|S|m|Kilometer|кілометрів:gp!:Kilometer
+кілька|Num||einige|
+лінія|S|f|Linie|лінія:ns лінії:np:Linien
+міст|S|m|Brücke|мосту:ls
+місто|S|n|Stadt|містах:lp!:Städten
+м'ясо|S|n|Fleisch|м'ясом:is!:Fleisch м'яса:gs!:Fleisch м'ясо:ns/as
+маленький|A||klein|маленькі:p
+м'який|A||weich|м'які:p
+назва|S|f|Name|назву:as
+недорого|Adv||günstig|
+вони|Pron||sie|ними:i!:ihnen
+овоч|S|m|Gemüse|овочі:ap:Gemüse овочів:gp!:Gemüse
+один|Num||ein|одного:m.g!:einen один:m.a:einen
+окремо|Adv||getrennt, extra|
+особливий|A||besonderer|особливий:m.a/m
+пампушка|S|f|Hefebrötchen|пампушки:np:Hefebrötchen
+питати|V|uv|fragen|питають:3p:fragen
+платити|V|uv|bezahlen|платити:inf
+плита|S|f|Herd|плиту:as плиті:ls
+повторювати|V|uv|wiederholen|повторюйте:imp!:wiederholt
+помідор|S|m|Tomate|
+поспішати|V|uv|sich beeilen|поспішає:3s:beeilt sich
+правий|A||rechts|правому:m.l
+працювати|V|uv|arbeiten|працюють:3p:arbeiten
+пробувати|V|uv|probieren|пробують:3p:probieren
+рецепт|S|m|Rezept|рецепт:ns/as рецептів:gp!:Rezepte
+родина|S|f|Familie|родини:np:Familien родина:ns
+роль|S|f|Rolle|роль:ns/as
+рік|S|m|Jahr|році:ls
+різати|V|uv|schneiden|ріжуть:3p:schneiden
+різний|A||verschieden|різних:p.l!
+сам|Pron||selbst|самі:p:selbst
+свій|Pron||eigen, sein|своєї:f.g!:eigenen своїх:p.g!:eigenen свій:m.a:ihre
+свято|S|n|Fest|свято:ns/as
+свіжий|A||frisch|свіжий:m
+світло|S|n|Licht|світло:as/ns
+світ|S|m|Welt|світі:ls
+синій|A||blau|синя:f
+слухати|V|uv|hören|слухайте:imp!:hört zu
+смачніший|A||leckerer|смачніший:m
+сперечатися|V|uv|streiten|сперечаються:3p:streiten
+спробувати|V|v|probieren|спробуйте:imp!:probiert
+ставити|V|uv|stellen|ставлять:3p:stellen
+станція|S|f|Station|станцій:gp!:Stationen станції:gs!/np:Station
+сусід|S|m|Nachbar|сусіди:np:Nachbarn сусіда:gs!:Nachbarn
+сідати|V|uv|sich setzen|сідають:3p:setzen sich
+також|Adv||auch, außerdem|
+телефон|S|m|Telefon|телефони:ap:Telefone телефоном:is!:Handy
+транспорт|S|m|Verkehr|
+тривога|S|f|Alarm|
+турист|S|m|Tourist|
+урок|S|m|Lektion|
+часник|S|m|Knoblauch|часником:is!:Knoblauch
+чекати|V|uv|warten|чекають:3p:warten
+червоний|A||rot|червона:f
+школа|S|f|Schule|школу:as
+шукати|V|uv|suchen|шукають:3p:suchen
+їжа|S|f|Essen|
+понеділок|S|m|Montag|понеділок:as
+другий|A||zweiter|другий:m.a
+кухня|S|f|Küche|кухні:gs!:Küche
+машина|S|f|Auto|машини:np:Autos
+Київ|Name|m|Kyjiw|Києві:l
+їхній|Pron||ihr (Besitz)|їхній:m:ihr їхня:f:ihre
+те|Pron||das|те:n
+саме|Pron||dasselbe|саме:n:selbe
+друг|S|m|Freund|друзям:dp!:Freunden
+казати|V|uv|sagen|кажіть:imp!:sagt
+заходити|V|uv|hereinkommen|заходьте:imp!:kommt herein
+людина|S|f|Mensch|людьми:ip!:Menschen
+війна|S|f|Krieg|війна:ns
+картка|S|f|Karte|картка:ns
+рік|S|m|Jahr|років:gp!:Jahre
+рецепт|S|m|Rezept|рецепти:np:Rezepte
+сусід|S|m|Nachbar|сусід:ns
+такий|Pron||so ein|така:f:so eine
+важливий|A||wichtig|важлива:f
+могти|V|uv|können|можете:2p:könnt

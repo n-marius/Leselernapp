@@ -8,7 +8,7 @@ Wortlaut nicht abrufbar und ist nicht abgeglichen.
 
 | | A1.1 | A1.2 | A1.3 |
 |---|---|---|---|
-| Grundformen gesamt | höchstens 500 | ca. 900 | ca. 1400 |
+| Grundformen gesamt | höchstens 700 | ca. 1200 | ca. 1900 |
 | Fälle | Nominativ, Akkusativ, Vokativ; Lokativ Sg. nach в, у, на | Genitiv, Instrumental mit з, Lokativ Pl. | alle Fälle in Sg. und Pl. |
 | Verb | Präsens; Infinitiv nach хотіти, могти, любити, можна, треба | Präteritum, Imperativ | Futur, Aspektpaare, Bewegungsverben, Konditional mit б |
 | Adjektiv, Zahl | Kongruenz in den A1.1-Fällen; Zahlen nur in Angaben | Zahlen mit Nomen, Uhrzeit, Datum | Komparativ, Superlativ |
@@ -16,7 +16,8 @@ Wortlaut nicht abrufbar und ist nicht abgeglichen.
 
 Tragfähigkeit: Lektürereihen für Anfänger kommen mit ähnlichem Wortschatz aus. Oxford Bookworms rechnet
 für „Starter“ mit 250 Grundwörtern bei durchschnittlich 1375 Wörtern Text, für Stufe 1 mit 400 bei 5200.
-Die bisherigen 270 Grundformen tragen also kurze Geschichten, ein Buch braucht rund 400 bis 500.
+Kurze Gespräche (Schritt 1) bleiben in einem kleinen Kernwortschatz;
+zusätzliche Themenwörter kommen erst in Schritt 2 und 3. 700 ist eine Obergrenze, kein Ziel.
 
 ### A1.1 im Einzelnen
 - Erzählt wird im Präsens, auch in Geschichten, Märchen und Büchern.

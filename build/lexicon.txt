@@ -692,3 +692,231 @@
 він|Pron||er|них:a:sie
 лапа|S|f|Pfote|лапа:ns
 око|S|n|Auge|очі:ap
+# --- Gespräche 01 und 03
+працювати|V|uv|arbeiten|працюю:1s:arbeite
+лінивий|A||faul|лінивий:m
+давати|V|uv|geben|даєш:2s:gibst
+смачний|A||lecker|смачна:f смачні:p
+парк|S|m|Park|парки:np:Parks
+хотіти|V|uv|wollen|хочеш:2s:willst
+мабуть|Adv||wahrscheinlich|
+чекати|V|uv|warten|чекати:inf
+купувати|V|uv|kaufen|купувати:inf
+риба|S|f|Fisch|риби:gs!:Fisch
+без|Präp||ohne|
+кіт|S|m|Kater|кота:gs!:dem Kater
+вони|Pron||sie (Pl.)|них:g:ihnen
+який|Pron||welcher|яку:f.a:was für einen
+чорний|A||schwarz|чорну:f.a
+молоко|S|n|Milch|молоком:is!:Milch
+цукор|S|m|Zucker|цукру:gs!:Zucker
+сир|S|m|Käse, Quark|сиром:is!:Quark
+обидва|Num||beide|
+твій|Pron||dein|твоє:n твій:m
+їсти|V|uv|essen|їдять:3p:essen
+вода|S|f|Wasser|води:gs!:Wasser
+через|Präp||nach (Zeit)|
+година|S|f|Stunde|годину:as
+ми|Pron||wir|нам:d:uns
+триста|Num||dreihundert|
+картка|S|f|Karte|картку:as
+платити|V|uv|bezahlen|плачу:1s:zahle
+готувати|V|uv|kochen|готуєш:2s:kochst
+вміти|V|uv|können (gelernt haben)|вмію:1s:kann
+# --- Geschichten 02, 06, 08
+адреса|S|f|Adresse|адреса:ns адреси:gs!:Adresse
+ах|Interj||ach|
+бабуся|S|f|Oma|бабусю:as бабусі:ds!:der Oma бабусі:gs!:der Oma
+будильник|S|m|Wecker|будильник:as/ns
+будинок|S|m|Haus|будинках:lp!:Häusern
+бути|V|uv|sein|будуть:3p!:sind es
+ванна|S|f|Bad|ванну:as
+вежа|S|f|Turm|вежа:ns вежу:as вежею:is!:dem Turm
+великий|A||groß|великих:p.a
+веселий|A||fröhlich|веселих:p.a
+висіти|V|uv|hängen|висить:3s:hängt
+вставати|V|uv|aufstehen|вставай:imp!:steh auf
+вузький|A||schmal|вузькій:f.l
+вчасно|Adv||pünktlich|
+відкритий|A||offen|відкритим:m.i!:offenem
+відпочивати|V|uv|sich ausruhen|відпочиває:3s:ruht sich aus
+відчинятися|V|uv|aufgehen|відчиняються:3p:gehen auf
+вікно|S|n|Fenster|вікнах:lp!:Fenstern
+година|S|f|Stunde|години:np/ap:Stunden
+годинник|S|m|Uhr|годинник:ns/as
+готовий|A||fertig, bereit|готова:f
+гості|S|p|Besuch|гості:ap:(zu) Besuch
+грати|V|uv|spielen|грати:inf
+двері|S|p|Tür|дверях:lp!:der Tür
+два|Num||zwei|дві:f:zwei
+дев'ятий|A||neunter|дев'ята:f:neun (Uhr) дев'ятій:f.l:neun (Uhr) дев'яту:f.a:neun
+десятий|A||zehnter|десята:f:zehn (Uhr)
+десять|Num||zehn|
+дзвонити|V|uv|anrufen|дзвоню:1s:rufe an
+дивитися|V|uv|schauen|дивишся:2s:schaust
+директор|S|m|Direktor, Chef|директору:ds!:dem Chef
+для|Präp||für|
+доня|S|f|Töchterchen|доню:vs:mein Kind
+думати|V|uv|denken|думай:imp!:denk nach
+дівчина|S|f|junge Frau, Mädchen|дівчини:np:Mädchen дівчино:vs:Fräulein
+життя|S|n|Leben|життя:ns/as
+жодний|Pron||keiner|жоден:m:keiner
+зазвичай|Adv||gewöhnlich|
+запах|S|m|Geruch|
+засинати|V|uv|einschlafen|засинає:3s:schläft ein
+зачинений|A||geschlossen|зачинені:p
+зелений|A||grün|зелену:f.a
+злодій|S|m|Dieb|
+знак|S|m|Zeichen, Schild|знак:ns/as
+знаходити|V|uv|finden|знаходжу:1s:finde
+знати|V|uv|wissen|знаєте:2p:wissen Sie
+зошит|S|m|Heft|зошит:ns/as зошиті:ls
+зупинятися|V|uv|anhalten|зупинятися:inf
+кава|S|f|Kaffee|кави:gs!:Kaffee
+карта|S|f|Karte (Stadtplan, Postkarte)|карту:as карти:ap:Postkarten
+квиток|S|m|Fahrkarte|квиток:ns/as
+класти|V|uv|legen|кладу:1s:lege
+ключ|S|m|Schlüssel|ключ:ns/as ключа:gs!:Schlüssel ключем:is!:dem Schlüssel
+книга|S|f|Buch|
+князь|S|m|Fürst|князі:np:Fürsten князів:gp!:Fürsten
+коваль|Name|m|Kowal|
+коридор|S|m|Flur|коридор:as/ns
+коробка|S|f|Schachtel, Karton|коробка:ns коробку:as
+краще|Adv||besser|
+куртка|S|f|Jacke|куртки:gs!:der Jacke
+лапа|S|f|Pfote|лапою:is!:der Pfote
+лев|S|m|Löwe|лев:ns лева:gs!:dem Löwen леви:np:Löwen левів:gp!:Löwen
+любий|A||lieb, Lieblings-|любима:f:Lieblings-
+ліжко|S|n|Bett|ліжка:gs!:dem Bett
+маленький|A||klein|маленьких:p.a
+мама|S|f|Mama|мамо:vs мамі:ds!:der Mama
+машина|S|f|Auto|машин:gp!:Autos
+мати|V|uv|haben|маєш:2s:hast
+можливо|Adv||möglich|
+місто|S|n|Stadt|міста:np:Städte
+музикант|S|m|Musiker|музиканту:ds!:dem Musiker
+навпроти|Adv||gegenüber|
+над|Präp||über|
+назва|S|f|Name (einer Sache)|назви:gs!:Name
+найсмачніший|A||leckerster|найсмачніша:f:der beste
+нехай|Part||na gut, soll|
+новий|A||neu|новій:f.l
+номер|S|m|Nummer|
+однаковий|A||gleich|однакові:p
+Оля|Name|f|Olja|Оля:n Олю:v
+охоронець|S|m|Wachmann|
+пакет|S|m|Päckchen|пакет:ns/as
+переставати|V|uv|aufhören|перестає:3s:hört auf
+питати|V|uv|fragen|питай:imp!:frag питаю:1s:frage
+площа|S|f|Platz|площу:as
+повторювати|V|uv|wiederholen|повторюю:1s:wiederhole повторює:3s:wiederholt
+половина|S|f|Hälfte|половину:as
+понеділок|S|m|Montag|
+поріг|S|m|Schwelle|порозі:ls
+починати|V|uv|anfangen|починаю:1s:fange an
+приносити|V|uv|bringen|приносить:3s:bringt
+продавати|V|uv|verkaufen|продає:3s:verkauft
+продавець|S|m|Verkäufer|
+професор|S|m|Professor|
+пів|Num||halb|
+підлога|S|f|Boden|підлогу:as
+підходити|V|uv|herankommen|підходить:3s:kommt heran
+ратуша|S|f|Rathaus|ратуші:gs!:dem Rathaus
+речення|S|n|Satz|речення:np:Sätze
+робити|V|uv|machen|роблять:3p:machen
+робота|S|f|Arbeit|роботу:as
+рік|S|m|Jahr|роки:np:Jahre років:gp!:Jahre
+рот|S|m|Maul|ротом:is!:Maul
+рука|S|f|Hand|руці:ls
+різний|A||verschieden|різні:p
+сам|Pron||selbst|сама:f:selbst
+свій|Pron||eigen|свою:f.a
+я|Pron||ich|собі:d:mir
+сир|S|m|Käse, Quark|
+скрипка|S|f|Geige|
+сміятися|V|uv|lachen|сміятися:inf
+снідати|V|uv|frühstücken|снідаєте:2p:frühstücken Sie
+собака|S|m|Hund|собака:ns собакою:is!:Hund
+спокійний|A||ruhig|спокійний:m
+співати|V|uv|singen|співай:imp!:sing співають:3p:singen
+ставити|V|uv|stellen|став:imp!:stell ставить:3s:stellt ставлю:1s:stelle
+старий|A||alt|старої:f.g!:der alten стару:f.a
+стіл|S|m|Tisch|столи:np:Tische
+стояти|V|uv|stehen|стою:1s:stehe
+сукня|S|f|Kleid|сукні:ls
+сумка|S|f|Tasche|сумка:ns сумку:as сумці:ls
+сумний|A||traurig|сумних:p.a
+сходи|S|p|Treppe|сходах:lp!:der Treppe сходи:ap
+сьомий|A||siebter|сьому:f.a:sieben (Uhr) сьомій:f.l:sieben (Uhr)
+сидіти|V|uv|sitzen|сиджу:1s:sitze
+сідати|V|uv|sich setzen|сідаю:1s:setze mich
+сім|Num||sieben|
+твій|Pron||dein|твоя:f
+тиша|S|f|Stille|
+ти|Pron||du|тобі:d:dir
+тремтіти|V|uv|zittern|тремтять:3p:zittern
+тримати|V|uv|halten|тримають:3p:halten
+університет|S|m|Universität|університету:gs!:der Universität
+хвилюватися|V|uv|aufgeregt sein|хвилюється:3s:ist aufgeregt
+ходити|V|uv|gehen|ходити:inf ходять:3p:gehen
+холодильник|S|m|Kühlschrank|холодильник:ns/as холодильнику:ls
+центр|S|m|Zentrum|центру:ds!:das Zentrum
+час|S|m|Zeit|часу:gs!:Zeit
+чашка|S|f|Tasse|чашку:as
+чай|S|m|Tee|чаю:gs!:Tee
+черевик|S|m|Schuh|черевики:np/ap:Schuhe черевику:ls
+чорний|A||schwarz|чорній:f.l
+шафа|S|f|Schrank|шафа:ns шафу:as
+шерсть|S|f|Fell, Tierhaare|
+шия|S|f|Hals|шиї:ls
+шкарпетка|S|f|Socke|шкарпетки:np/ap:Socken
+шукати|V|uv|suchen|шукаю:1s:suche
+іти|V|uv|gehen|іди:imp!:geh
+іспит|S|m|Prüfung|іспит:ns/as
+історія|S|f|Geschichte|історії:gs!:Geschichte
+їсти|V|uv|essen|їжте:imp!:esst, essen Sie
+стіл|S|m|Tisch|стіл:as/ns
+стілець|S|m|Stuhl|стільці:ap:Stühle
+дев'ятий|A||neunter|дев'яту:f.a
+вода|S|f|Wasser|вода:ns
+хліб|S|m|Brot|хліб:as/ns
+дата|S|f|Datum, Jahreszahl|дати:ap:Jahreszahlen
+пані|S|f|Frau, Dame|пані:as
+кам'яний|A||steinern|кам'яні:p
+фото|S|n|Foto|фото:as
+Стефа|Name|f|Stefa|Стефа:n
+молодий|A||jung|молоді:p
+п'ятдесят|Num||fünfzig|
+сказати|V|v|sagen|скажи:imp!:sag
+церква|S|f|Kirche|церкви:gs!:der Kirche
+інший|A||anderer|інші:p
+внизу|Adv||unten|
+щоб|Konj||damit, dass|
+шматок|S|m|Stück|
+хліб|S|m|Brot|хліба:gs!:Brot
+шкарпетка|S|f|Socke|шкарпетки:gs!:Socke
+вчити|V|uv|lernen|вчити:inf
+другий|A||zweiter|другої:f.g!
+зелений|A||grün|зеленої:f.g!
+хвилина|S|f|Minute|хвилину:as хвилин:gp!:Minuten
+ніч|S|f|Nacht|ніч:as/ns
+знати|V|uv|wissen|знати:inf
+двадцять|Num||zwanzig|
+час|S|m|Zeit|час:as/ns
+книга|S|f|Buch|книги:ap:Bücher
+стіна|S|f|Wand|стіни:np:Wände
+мати|V|uv|haben|мають:3p:haben
+фото|S|n|Foto|фото:gs!:dem Foto
+Стефа|Name|f|Stefa|Стефи:g!
+сидіти|V|uv|sitzen|сидіти:inf
+комп'ютер|S|m|Computer|комп'ютері:ls
+відповідати|V|uv|antworten|відповідаєш:2s:antwortest
+дзвонити|V|uv|anrufen|дзвонити:inf
+за|Präp||an, für, hinter|
+чорний|A||schwarz|чорного:m.a
+кав'ярня|S|f|Café|кав'ярню:as кав'ярня:ns
+цей|Pron||dieser|ця:f
+адреса|S|f|Adresse|адресу:as
+лев|S|m|Löwe|лева:as
+церква|S|f|Kirche|церква:ns
+пахнути|V|uv|duften|пахне:3s:duftet

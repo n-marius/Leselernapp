@@ -1,124 +1,142 @@
 {
 "a1.1-01": [
 [
-"Wo wohnt Anna?",
+"Was verbindet Marko mit Kyjiw und Lwiw?",
 [
-"In Kyjiw",
-"In Lwiw",
-"In einem Café",
-"Bei Marko"
+"Er lebt in Lwiw und ist heute in Kyjiw",
+"Er lebt in Kyjiw und arbeitet in Lwiw",
+"Er stammt aus Kyjiw und zieht nach Lwiw",
+"Er studiert in beiden Städten"
 ]
 ],
 [
-"Was ist Marko von Beruf?",
+"Wie beschreibt Anna ihren Kater?",
 [
-"Programmierer",
-"Student",
-"Kellner",
-"Musiker"
+"Faul und mit großem Appetit",
+"Klein und sehr verspielt",
+"Scheu und viel unterwegs",
+"Laut und immer wach"
 ]
 ],
 [
-"Wer trinkt gern Kaffee?",
+"Was sagen die beiden über den Kaffee?",
 [
-"Marko",
-"Anna",
-"Beide nur Kaffee",
-"Keiner von beiden"
+"In Lwiw ist er etwas Besonderes",
+"In Kyjiw schmeckt er nicht",
+"In Lwiw ist er zu stark",
+"In Kyjiw trinkt man lieber Tee"
 ]
 ],
 [
-"Wie beschreibt Anna das Café?",
+"Was muss vor dem Besuch beim Kater geschehen?",
 [
-"Klein, aber sehr schön",
-"Groß und sehr schön",
-"Klein und ruhig, ohne Musik",
-"Schön, aber ohne Tee"
+"Sie müssen Fisch kaufen",
+"Sie müssen saure Sahne kaufen",
+"Sie müssen warten, bis er aufwacht",
+"Sie müssen die Wohnung aufräumen"
 ]
 ]
 ],
 "a1.1-02": [
 [
-"Welcher Raum wird NICHT genannt?",
+"Warum ist der Tag für Anna wichtig?",
 [
-"Schlafzimmer",
-"Küche",
-"Bad",
-"Zimmer"
+"Sie beginnt eine neue Arbeit",
+"Sie hat eine Prüfung",
+"Sie zieht um",
+"Sie bekommt Besuch"
 ]
 ],
 [
-"Was ist auf dem Foto an der Wand?",
+"Was rät die Mutter zuletzt?",
 [
-"Die Familie",
-"Der Kater",
-"Die Stadt",
-"Ein Freund"
+"Zu überlegen, was Anna abends tut",
+"Unter dem Bett zu suchen",
+"Den Bruder anzurufen",
+"Ohne Schlüssel zu gehen"
 ]
 ],
 [
-"Wo schläft der Kater gern?",
+"Woran erinnert sich Anna beim Nachdenken?",
 [
-"Auf dem Sofa",
-"Im Bett",
-"Auf dem Stuhl",
-"In der Küche"
+"Sie hat abends den Kater gefüttert",
+"Sie hat die Tasche im Büro gelassen",
+"Sie hat abends lange telefoniert",
+"Sie hat die Schuhe weggeräumt"
 ]
 ],
 [
-"Warum ist es schlecht, wenn er auf dem Tisch schläft?",
+"Wo war der Schlüssel?",
 [
-"Dort steht der Computer",
-"Dort steht die Lampe",
-"Dort liegt das Essen",
-"Dort liegt das Foto"
+"In der Schachtel des Katers",
+"Im Futternapf",
+"In der Jackentasche",
+"Im Kühlschrank"
 ]
 ],
 [
-"Wie reagiert der Kater auf das Verbot?",
+"Was gibt Anna dem Kater zum Schluss?",
 [
-"Er schläft weiter",
-"Er geht aufs Sofa",
-"Er läuft weg",
-"Er will frühstücken"
+"Fisch und die Spielmaus",
+"Milch und Quark",
+"Eine neue Schachtel",
+"Nur ein Lob"
+]
+],
+[
+"Was fällt dem Chef auf?",
+[
+"Katzenhaare auf ihrer Jacke",
+"Dass sie zu spät ist",
+"Dass sie müde aussieht",
+"Dass sie den Schlüssel in der Hand hält"
 ]
 ]
 ],
 "a1.1-03": [
 [
-"An welchem Tag spielt das Gespräch?",
-[
-"Samstag",
-"Sonntag",
-"Freitag",
-"Montag"
-]
-],
-[
-"Was nimmt die erste Person?",
-[
-"Kaffee und ein Törtchen",
-"Grünen Tee und Kuchen",
-"Kaffee und Zitronenkuchen",
-"Tee und ein Törtchen"
-]
-],
-[
-"Wie wird der Kaffee getrunken?",
+"Wie möchte die erste Person ihren Kaffee?",
 [
 "Mit Milch, ohne Zucker",
-"Mit Zucker, ohne Milch",
+"Schwarz mit Zucker",
 "Mit Milch und Zucker",
-"Schwarz"
+"Schwarz ohne alles"
 ]
 ],
 [
-"Kann man mit Karte zahlen?",
+"Welchen Kuchen nehmen sie und warum?",
 [
-"Ja",
-"Nein, nur bar",
-"Nur ab 200 Hrywnja",
-"Nur für den Kuchen"
+"Den Quarkkuchen, weil er noch warm ist",
+"Den Zitronenkuchen, weil er frisch ist",
+"Den Quarkkuchen, weil er billiger ist",
+"Den Zitronenkuchen, weil er groß ist"
+]
+],
+[
+"Was geschieht beim Bezahlen?",
+[
+"Markos Karte funktioniert nicht",
+"Man kann nur bar zahlen",
+"Die Rechnung stimmt nicht",
+"Anna hat ihr Geld vergessen"
+]
+],
+[
+"Wie soll Marko sich revanchieren?",
+[
+"Er soll Abendessen machen",
+"Er soll nächstes Mal zahlen",
+"Er soll Kuchen backen",
+"Er soll Tee mitbringen"
+]
+],
+[
+"Was nehmen sie am Ende mit?",
+[
+"Noch einen Kuchen",
+"Zwei Törtchen",
+"Grünen Tee",
+"Kaffee für unterwegs"
 ]
 ]
 ],
@@ -218,57 +236,57 @@
 ],
 "a1.1-06": [
 [
-"Was gibt es zum Frühstück?",
+"Warum erschrickt Olja beim Aufwachen?",
 [
-"Brei, Brot, Butter und Tee",
-"Brot, Butter und Kaffee",
-"Brei, Obst und Tee",
-"Suppe und Brot"
+"Es ist spät und die Prüfung ist um zehn",
+"Ihr Telefon ist verschwunden",
+"Die Mutter steht vor der Tür",
+"Sie hat das Buch verloren"
 ]
 ],
 [
-"Wie kommt die Person zur Universität?",
+"Was fällt ihr unterwegs auf?",
 [
-"Mit der U-Bahn",
-"Zu Fuß",
-"Mit dem Bus",
-"Mit dem Auto"
+"Stadt und Metro sind ungewöhnlich leer",
+"Alle tragen Festkleidung",
+"Die Metro fährt nicht",
+"Es ist sehr kalt"
 ]
 ],
 [
-"Was lernt sie?",
+"Was sagt die Frau mit dem Hund?",
 [
-"Geschichte und Englisch",
-"Geschichte und Ukrainisch",
-"Kultur und Englisch",
-"Nur Englisch"
+"Sonntags braucht man keine Angst zu haben",
+"Hunde bringen bei Prüfungen Glück",
+"Zwei verschiedene Socken bringen Pech",
+"Man soll vorher frühstücken"
 ]
 ],
 [
-"Wie findet sie das Studium?",
+"Warum ist der Professor nicht da?",
 [
-"Interessant, aber nicht immer leicht",
-"Leicht, aber langweilig",
-"Sehr schwer und uninteressant",
-"Immer leicht und interessant"
+"Es ist Sonntag, die Prüfung ist morgen",
+"Er ist krank",
+"Er hat die Prüfung vergessen",
+"Er ist in einer anderen Stadt"
 ]
 ],
 [
-"Wer ruft an?",
+"Was tut der Wachmann für sie?",
 [
-"Die Mutter",
-"Ein Freund",
-"Der Bruder",
-"Die Großmutter"
+"Er teilt sein Essen und erzählt Geschichte",
+"Er ruft den Professor an",
+"Er leiht ihr ein Buch",
+"Er fährt sie nach Hause"
 ]
 ],
 [
-"Wie steht es mit dem Schlaf?",
+"Was macht sie abends als Vorbereitung?",
 [
-"Sie geht spät ins Bett und ist morgens müde",
-"Sie geht früh ins Bett und schläft gut",
-"Sie schläft lange aus",
-"Sie schläft tagsüber in der Universität"
+"Sie stellt Wecker und legt Socken bereit",
+"Sie lernt bis zum Morgen",
+"Sie bittet den Wachmann anzurufen",
+"Sie packt die Tasche und geht früh essen"
 ]
 ]
 ],
@@ -321,48 +339,57 @@
 ],
 "a1.1-08": [
 [
-"Wo liegt Lwiw?",
+"Was weiß Marko über das gesuchte Café?",
 [
-"Im Westen",
-"Im Osten",
-"In der Mitte",
-"Im Süden"
+"Es steht im Heft der Großmutter, ohne Namen",
+"Er war als Kind selbst dort",
+"Anna hat es auf der Karte gefunden",
+"Es liegt direkt am Rathaus"
 ]
 ],
 [
-"Was gibt es laut Text überall?",
+"Warum hilft ihnen der erste Löwe nicht weiter?",
 [
-"Cafés",
-"Kirchen",
-"Theater",
-"Touristen"
+"Er ist aus Stein und es gibt sehr viele Löwen",
+"Er steht in der falschen Stadt",
+"Touristen verdecken ihn",
+"Er zeigt nach links"
 ]
 ],
 [
-"Auf welches Gebäude macht Marko mit „Schau mal“ aufmerksam?",
+"Was ist mit dem „singenden Löwen“ gemeint?",
 [
-"Das Opernhaus",
-"Das Rathaus",
-"Eine Kirche",
-"Die Universität"
+"Ein Schild über einem Straßenmusiker",
+"Ein Sänger namens Lew",
+"Ein Brunnen, der Geräusche macht",
+"Ein Glockenspiel am Rathaus"
 ]
 ],
 [
-"Was sagt der Kellner über den Kaffee?",
+"Woran erkennt die alte Dame etwas wieder?",
 [
-"Er sei eine Legende",
-"Er sei der billigste",
-"Er komme aus Kyjiw",
-"Man müsse lange darauf warten"
+"Marko hat die Augen seiner Großmutter",
+"Er trägt ihren Schlüssel",
+"Er bestellt ihren Kaffee",
+"Er nennt das Passwort"
 ]
 ],
 [
-"Was steht am Schluss fest?",
+"Warum kam die Großmutter nicht mehr?",
 [
-"Die Person will wiederkommen",
-"Sie bleiben noch eine Woche",
-"Sie fahren heute ab",
-"Der Kaffee hat nicht geschmeckt"
+"Ihre Beine machen nicht mehr mit",
+"Die beiden hatten Streit",
+"Sie ist fortgezogen",
+"Das Café war geschlossen"
+]
+],
+[
+"Was gibt die Dame Marko mit?",
+[
+"Kaffee für die Großmutter",
+"Ein altes Foto",
+"Den Schlüssel",
+"Das Rezept"
 ]
 ]
 ],

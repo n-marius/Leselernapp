@@ -80,8 +80,9 @@ async function test(id) {
   const text = await ladeText(id);
   const mischen = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
   const qs = text.questions.map(q => ({ q: q.q, richtig: q.options[0], options: mischen(q.options) }));
+  const zeige = s => esc(S.set.stress ? s : ohne(s));
   view.innerHTML = `<div class="page schmal"><header class="bar"><a href="${link(id)}" aria-label="Zurück zum Text">${icon('zurueck')}</a><span lang="uk">${esc(text.title)}</span><div></div></header>
-    <h1>Verständnistest</h1>${qs.map((q, i) => `<fieldset class="q" lang="uk" data-q="${i}"><legend>${esc(q.q)}</legend>${q.options.map((o, j) => `<button data-o="${j}">${esc(o)}</button>`).join('')}</fieldset>`).join('')}
+    <h1>Verständnistest</h1>${qs.map((q, i) => `<fieldset class="q" lang="uk" data-q="${i}"><legend>${zeige(q.q)}</legend>${q.options.map((o, j) => `<button data-o="${j}">${zeige(o)}</button>`).join('')}</fieldset>`).join('')}
     <div class="ergebnis" aria-live="polite"></div></div>`;
   let offen = qs.length, treffer = 0;
   $$('.q button').forEach(b => b.onclick = () => {

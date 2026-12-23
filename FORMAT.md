@@ -29,10 +29,11 @@ Die Beispieldateien in `data/` dienen der App-Entwicklung und dürfen überschri
    {"type":"p", "tokens":["— ", {"t":"Мене","s":"Мене́","k":"я|PRON","de":"mich","m":"Akk."}, " ", …]}
  ],
  "idioms": {"i1_1":{"de":"weil","info":"тому = deshalb, що = dass"}},
+ "lemmas": {"я|PRON":"ich"},
  "questions": [{"q":"Wer ist Marko?","options":["richtig","falsch","falsch","falsch"]}]
 }
 ```
-`"type":"h"` ist eine Überschrift, in Büchern der Kapitelanfang.
+`lemmas` ist die Bedeutung der Grundform für die Wortliste. `"type":"h"` ist eine Überschrift, in Büchern der Kapitelanfang.
 - `tokens`: Strings sind wörtlicher Text (Leerzeichen, Satzzeichen), Objekte sind antippbare Wörter.
 - `t` Form im Text, `s` mit Betonungszeichen (optional), `k` Schlüssel `Grundform|Wortart`.
 - `m` Formangabe an dieser Stelle (deutsch, z. B. `Akk. Sg.`), optional.

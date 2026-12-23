@@ -1,7 +1,7 @@
 // Betonungen und Formen gegen en.wiktionary abgleichen.
-// Ausführen: https://en.wiktionary.org öffnen, Entwicklerkonsole, ZWEIG anpassen, alles einfügen.
+// Ausführen: https://en.wiktionary.org öffnen, Entwicklerkonsole, alles einfügen.
 // Ergebnis "betonung" muss leer sein; "form" und "ungeprueft" einzeln ansehen.
-var ZWEIG = 'claude/project-thread-62r9ed';
+var ZWEIG = 'main';
 var fertig = (async () => {
   const B = `https://raw.githubusercontent.com/n-marius/Leselernapp/${ZWEIG}/data/`;
   const D = await (await fetch(B + 'woerterbuch.json', {cache: 'no-store'})).json();

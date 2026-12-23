@@ -5,7 +5,7 @@ PWA ohne Build-Schritt. Datenformat: `FORMAT.md`.
 ## Veröffentlichen (einmalig, GitHub Pages)
 1. https://github.com/n-marius/Leselernapp/settings/pages öffnen.
 2. Unter „Build and deployment“ bei *Source* „Deploy from a branch“ wählen.
-3. Bei *Branch* `claude/project-thread-62r9ed` und Ordner `/ (root)` wählen, „Save“.
+3. Bei *Branch* `main` und Ordner `/ (root)` wählen, „Save“.
 4. Nach ein bis zwei Minuten läuft die App unter https://n-marius.github.io/Leselernapp/
 
 ## Auf iPhone und iPad installieren

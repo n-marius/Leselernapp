@@ -11,7 +11,7 @@
 ["Warum ist es schlecht, wenn er auf dem Tisch schläft?",["Dort steht der Computer","Dort steht die Lampe","Dort liegt das Essen","Dort liegt das Foto"]],
 ["Wie reagiert der Kater auf das Verbot?",["Er schläft weiter","Er geht aufs Sofa","Er läuft weg","Er will frühstücken"]]],
 "a1.1-03":[
-["An welchem Tag spielt das Gespräch?",["Samstag","Sonntag","Heute Abend, Freitag","Montag"]],
+["An welchem Tag spielt das Gespräch?",["Samstag","Sonntag","Freitag","Montag"]],
 ["Was nimmt die erste Person?",["Kaffee und ein Törtchen","Grünen Tee und Kuchen","Kaffee und Zitronenkuchen","Tee und ein Törtchen"]],
 ["Wie wird der Kaffee getrunken?",["Mit Milch, ohne Zucker","Mit Zucker, ohne Milch","Mit Milch und Zucker","Schwarz"]],
 ["Kann man mit Karte zahlen?",["Ja","Nein, nur bar","Nur ab 200 Hrywnja","Nur für den Kuchen"]]],
@@ -43,7 +43,7 @@
 "a1.1-08":[
 ["Wo liegt Lwiw?",["Im Westen","Im Osten","In der Mitte","Im Süden"]],
 ["Was gibt es laut Text überall?",["Cafés","Kirchen","Theater","Touristen"]],
-["Welches Gebäude zeigt Marko?",["Das Opernhaus","Das Rathaus","Eine Kirche","Die Universität"]],
+["Auf welches Gebäude macht Marko mit „Schau mal“ aufmerksam?",["Das Opernhaus","Das Rathaus","Eine Kirche","Die Universität"]],
 ["Was sagt der Kellner über den Kaffee?",["Er sei eine Legende","Er sei der billigste","Er komme aus Kyjiw","Man müsse lange darauf warten"]],
 ["Was steht am Schluss fest?",["Die Person will wiederkommen","Sie bleiben noch eine Woche","Sie fahren heute ab","Der Kaffee hat nicht geschmeckt"]]]
 }

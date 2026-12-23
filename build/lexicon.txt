@@ -1,6 +1,6 @@
 # Grundform|Wortart|Genus/Aspekt|Deutsch|Form:Merkmale[:Deutsch] ...
 привіт|Interj||hallo
-я|Pron||ich|я:n мене:a:mich
+я|Pron||ich|я:n мене:a/g:mich
 ти|Pron||du|ти:n тебе:a/g:dich
 він|Pron||er|він:n його:a:ihn
 вона|Pron||sie|вона:n
@@ -185,6 +185,7 @@
 офіціант|S|m|Kellner|
 легенда|S|f|Legende|
 гарний|A||schön|гарний:m гарна:f гарне:n гарні:p
+невеликий|A||klein, nicht groß|невелика:f
 великий|A||groß|великий:m велика:f велике:n великі:p
 маленький|A||klein|маленька:f маленьке:n
 добрий|A||gut|добрий:m.n/m.a

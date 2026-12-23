@@ -6,6 +6,7 @@ Läuft offline. Handkorrekturen: data/woerterbuch-korrekturen.json (ersetzt ganz
 Quellen: pymorphy3-dicts-uk (Daten aus dem Projekt dict_uk), ukrainian-word-stress (lang-uk).
 """
 import argparse
+import hashlib
 import json
 import re
 import sys
@@ -336,6 +337,12 @@ def main():
         out[key].update(fix.get(key, {}))
     args.ziel.parent.mkdir(parents=True, exist_ok=True)
     args.ziel.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    # Prüfwert ins Verzeichnis, damit die App eine neue Fassung lädt
+    index = args.ziel.parent / "texts.json"
+    if index.exists():
+        d = json.loads(index.read_text(encoding="utf-8"))
+        d["dictV"] = hashlib.sha256(args.ziel.read_bytes()).hexdigest()[:10]
+        index.write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"{len(out)} Einträge -> {args.ziel}")
     if fehlt:
         print("Nicht im Wörterbuch (Grundform/Wortart prüfen oder Korrektur anlegen):", ", ".join(fehlt))

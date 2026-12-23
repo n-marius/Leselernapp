@@ -163,7 +163,8 @@ for path in sorted(glob.glob('texts/*.txt')):
     total += len(words); used |= {t['k'] for t in words}
     texts.append({'id':tid,'level':'a1.1','kind':art,'step':int(kopf['schritt']),'title':title,'titleDe':kopf['de'],'desc':kopf['info'],
                   'tags':[t.strip() for t in kopf['tags'].split(',')], **({'source':kopf['quelle']} if 'quelle' in kopf else {}),
-                  'blocks':blocks,'idioms':idioms,'questions':[{'q':f,'options':o} for f,o in q]})
+                  'blocks':blocks,'idioms':idioms,'questions':[{'q':f,'options':o} for f,o in q],
+                  'lemmas':{t['k']:lex.get(t['k'],t['de']) for t in words}})
 if len(gesehen) > MAX_GRUNDFORMEN: errors.append(f"{len(gesehen)} Grundformen, für A1.1 höchstens {MAX_GRUNDFORMEN}")
 
 if '--lesen' in sys.argv:
@@ -201,11 +202,11 @@ if not errors:
         roh = json.dumps(x, ensure_ascii=False, separators=(',',':'))
         open(f"../data/texts/{x['id']}.json",'w',encoding='utf-8').write(roh)
         toks = [t for b in x['blocks'] for t in b['tokens']]
-        index.append({**{k:v for k,v in x.items() if k not in ('blocks','idioms','questions')},
+        index.append({**{k:v for k,v in x.items() if k not in ('blocks','idioms','questions','lemmas')},
             'v':hashlib.sha256(roh.encode()).hexdigest()[:10],
             'words':sum(isinstance(t,dict) for t in toks), 'chars':sum(len(t if isinstance(t,str) else t['t']) for t in toks),
             'chapters':sum(b['type']=='h' for b in x['blocks']),
             'keys':sorted({t['k'] for t in toks if isinstance(t,dict)})})
     andere = [t for t in old['texts'] if t['level'] != 'a1.1']
-    json.dump({'levels':old['levels'],'texts':index+andere}, open('../data/texts.json','w',encoding='utf-8'), ensure_ascii=False, separators=(',',':'))
+    json.dump({**old,'texts':index+andere}, open('../data/texts.json','w',encoding='utf-8'), ensure_ascii=False, separators=(',',':'))
 sys.exit(bool(errors))

@@ -1116,3 +1116,94 @@
 шафа|S|f|Schrank|шафі:ls
 стілець|S|m|Stuhl|стільці:np:Stühle
 піч|S|f|Ofen|піч:as/ns
+# --- Artikel 11 Вишиванка
+травень|S|m|Mai|травень:ns травні:ls:Mai
+четвер|S|m|Donnerstag|четвер:ns/as
+йти|V|uv|gehen|йдете:2p:geht
+гарний|A||schön|гарних:p.l!
+сорочка|S|f|Hemd|сорочка:ns сорочку:as сорочки:np:Hemden сорочках:lp!:Hemden сорочці:ls
+білий|A||weiß|білі:p біле:n
+чорний|A||schwarz|чорні:p
+синій|A||blau|сині:p
+такий|Pron||so ein|таке:n такий:m
+вишиванка|S|f|besticktes Hemd (Wyschywanka)|вишиванка:ns вишиванку:as вишиванки:np:Wyschywankas вишиванках:lp!:Wyschywankas
+який|Pron||welcher, was für ein|якій:f.l:dem
+вишивка|S|f|Stickerei|вишивка:ns
+малюнок|S|m|Muster, Zeichnung|малюнок:ns/as малюнки:np:Muster
+шити|V|uv|nähen, sticken|шиють:3p:sticken шиє:3s:stickt
+особливий|A||besonderer|особлива:f
+цілий|A||ganz|цілу:f.a
+син|S|m|Sohn|сину:ds!:Sohn
+доня|S|f|Tochter|доні:ds!:Tochter
+Карпати|Name|p|Karpaten|Карпатах:l
+один|Num||ein|одні:p:die einen
+другий|A||zweiter|другі:p:andere
+простий|A||einfach|прості:p проста:f просту:f.a
+фігура|S|f|Figur|фігури:np/ap:Figuren
+захищати|V|uv|schützen|захищає:3s:schützt
+людина|S|f|Mensch|людину:as
+Леся|Name|f|Lesja|
+Чернівці|Name|p|Tscherniwzi|Чернівцях:l
+ідея|S|f|Idee|ідея:ns ідею:as
+їхній|Pron||ihr|їхньому:m.l:ihrer
+приходити|V|uv|kommen|приходять:3p:kommen
+усміхатися|V|uv|lächeln|усміхаються:3p:lächeln
+країна|S|f|Land|країни:ap/np:Länder
+дата|S|f|Datum|дату:as
+третій|A||dritter|третій:m
+надягати|V|uv|anziehen|надягають:3p:ziehen an
+українець|S|m|Ukrainer|українці:np:Ukrainer
+Польща|Name|f|Polen|Польщі:l
+Канада|Name|f|Kanada|Канаді:l
+Італія|Name|f|Italien|Італії:l
+купити|V|v|kaufen|купити:inf
+дорогий|A||teuer|дорогі:p
+річ|S|f|Sache|річ:ns/as
+дивитися|V|uv|schauen|дивіться:imp!:schaut
+радий|A||froh|рада:f
+зима|S|f|Winter|зиму:as
+море|S|n|Meer|моря:gs!:Meer
+цей|Pron||dieser|цей:m.a
+рік|S|m|Jahr|рік:as
+# --- Geschichte 12
+одинадцятий|A||elfter|одинадцята:f:elf одинадцяту:f.a
+дванадцятий|A||zwölfter|дванадцятій:f.l:zwölf
+тихий|A||leise|тиха:f тиху:f.a
+коробка|S|f|Schachtel, Karton|коробки:np/ap:Kartons коробок:gp!:Kartons
+один|Num||ein|одній:f.l
+капелюх|S|m|Hut|капелюх:ns
+рудий|A||rot (Fell, Haar)|руде:n
+волосся|S|n|Haar|волосся:ns
+вмиватися|V|uv|sich waschen|вмивається:3s:wäscht sich
+сукня|S|f|Kleid|сукню:as
+квиток|S|m|Fahrkarte|квитка:gs!:Fahrkarte
+пиріжок|S|m|Teigtasche|пиріжки:np/ap:Teigtaschen пиріжок:ns/as
+сусідка|S|f|Nachbarin|сусідко:vs!:Nachbarin
+їхати|V|uv|fahren|їдете:2p:fahrt
+чорний|A||schwarz|чорна:f
+грати|V|uv|spielen|граю:1s:spiele
+вчити|V|uv|lernen, lehren|вчу:1s:unterrichte
+діти|S|p|Kinder|дітей:ap!:Kinder
+готувати|V|uv|kochen|готуєте:2p:kocht
+новий|A||neu|нові:p
+козак|S|m|Kosak|козаків:gp!/ap:Kosaken козаки:np:Kosaken
+острів|S|m|Insel|острові:ls
+великий|A||groß|великій:f.l
+річка|S|f|Fluss|річці:ls
+човен|S|m|Boot|човни:np/ap:Boote
+кінь|S|m|Pferd|коні:np:Pferde
+весело|Adv||fröhlich|
+задоволений|A||zufrieden|задоволена:f
+перший|A||erster|перше:n
+питання|S|n|Frage|питання:ns/as
+родина|S|f|Familie|родину:as
+ковдра|S|f|Decke|ковдру:as
+карта|S|f|Karte|карта:ns
+нести|V|uv|tragen|нести:inf
+ваш|Pron||euer, Ihr|ваші:p:Ihre
+стукати|V|uv|klopfen|стукають:3p:klopft es
+пакет|S|m|Päckchen|пакеті:ls
+лист|S|m|Brief|лист:ns
+повинен|Pred||muss, soll|повинна:f:sollst
+вчити|V|uv|lernen, lehren|вчить:3s:unterrichtet
+іспит|S|m|Prüfung|іспиті:ls

@@ -1063,3 +1063,56 @@
 вежа|S|f|Turm|вежі:ls
 старий|A||alt|старому:m.l
 Софійка|Name|f|Sofijka|Софійку:a
+# --- Märchen 10 Колобок
+дід|S|m|Opa, alter Mann|діда:gs!/as:Großvaters Діду:vs!:Opa
+баба|S|f|Oma|баба:ns Бабо:vs!:Oma бабу:as баби:gs!:Oma
+хата|S|f|Hütte|хата:ns хату:as хаті:ls
+порожньо|Adv||leer|
+пиріг|S|m|Kuchen|пирога:gs!:Kuchen
+булочка|S|f|Brötchen|булочка:ns
+куток|S|m|Ecke|куток:as
+йти|V|uv|gehen|йди:imp!:geh
+колобок|S|m|rundes Brötchen (Kolobok)|колобок:ns/as колобка:gs!/as колобку:vs!:Kolobok Колобку:vs!:Kolobok
+сметана|S|f|saure Sahne|сметани:gs!:saure Sahne
+масло|S|n|Butter|масла:gs!:Butter
+круглий|A||rund|круглий:m
+відчиняти|V|uv|öffnen, aufmachen|відчиняй:imp!:öffne
+готовий|A||fertig, bereit|готовий:m
+світ|S|m|Welt|світ:as/ns
+повертатися|V|uv|sich drehen|повертається:3s:dreht sich
+трава|S|f|Gras|траву:as траві:ls
+котитися|V|uv|rollen|котиться:3s:rollt котюся:1s:rolle
+дорога|S|f|Weg|дорозі:ls
+бік|S|m|Seite|бік:ns/as
+з'їсти|V|v|aufessen|з'їсти:inf з'їм:1s:esse auf
+співати|V|uv|singen|співаю:1s:singe
+чекати|V|uv|warten|чекаю:1s:warte
+їсти|V|uv|essen|їж:imp!:iss
+зайчик|S|m|Häschen|зайчику:vs!:Häschen
+слухати|V|uv|hören|слухай:imp!:hör
+пісня|S|f|Lied|пісня:ns пісню:as пісні:ap/np:Lieder
+колобок|S|m|rundes Brötchen (Kolobok)|
+розумний|A||klug|розумний:m
+вовк|S|m|Wolf|вовче:vs!:Wolf вовка:as
+сідати|V|uv|sich setzen|сідай:imp!:setz dich
+закривати|V|uv|schließen|закривай:imp!:schließ
+гарний|A||schön|гарну:f.a
+могти|V|uv|können|можеш:2s:kannst
+ведмедик|S|m|Bärchen|ведмедику:vs!:Bärchen
+кінчатися|V|uv|enden|кінчається:3s:endet
+лисичка|S|f|Füchslein|лисичку:as
+спокійний|A||ruhig|спокійна:f
+річка|S|f|Fluss|річки:gs!:Fluss
+мити|V|uv|waschen|миє:3s:wäscht
+чути|V|uv|hören|чую:1s:höre
+ніс|S|m|Nase|ніс:as
+такий|Pron||so ein|такі:p:so
+починати|V|uv|anfangen|починає:3s:beginnt
+ам|Interj||happs|
+маленький|A||klein|маленькій:f.l
+пити|V|uv|trinken|п'ють:3p:trinken
+зачинений|A||geschlossen|зачинене:n
+дорога|S|f|Weg|дорога:ns
+шафа|S|f|Schrank|шафі:ls
+стілець|S|m|Stuhl|стільці:np:Stühle
+піч|S|f|Ofen|піч:as/ns

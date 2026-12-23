@@ -273,3 +273,306 @@
 ой|Interj||oh|
 ну|Interj||na|
 навіть|Adv||sogar|
+# --- Buch „Де Борщик?“
+алло|Interj||hallo (am Telefon)|
+Анна|Name|f|Anna|Анно:v Анну:a
+Барон|Name|m|Baron|Барона:a Бароне:v
+Борщик|Name|m|Borschtschyk|Борщика:a Борщику:v
+Віра|Name|f|Wira|Віра:n Віри:g!
+Галина|Name|f|Halyna|Галина:n Галини:g!
+Ігор|Name|m|Ihor|Ігор:n Ігорю:v
+Микола|Name|m|Mykola|
+Мурчик|Name|m|Murtschyk|Мурчик:n Мурчика:a Мурчику:v
+Оксана|Name|f|Oksana|Оксана:n Оксано:v
+Петро|Name|m|Petro|Петро:n Петра:a
+Софійка|Name|f|Sofijka|Софійка:n Софійко:v
+Тарас|Name|m|Taras|
+багато|Adv||viel|
+базар|S|m|Markt|базар:as/ns базарі:ls
+балкон|S|m|Balkon|балкон:as/ns балконі:ls
+бандит|S|m|Bandit|
+бачити|V|uv|sehen|бачити:inf бачать:3p:sehen бачите:2p:seht (ihr), sehen Sie бачиш:2s:siehst
+берег|S|m|Ufer|березі:ls
+боліти|V|uv|wehtun|болить:3s:tut weh болять:3p:tun weh
+боятися|V|uv|sich fürchten|боюся:1s:fürchte mich боїться:3s:fürchtet sich
+бути|V|uv|sein|буде:3s!:wird sein
+будинок|S|m|Haus|будинок:ns/as будинку:ls/gs!
+біля|Präp||bei, neben|
+білий|A||weiß|біла:f біле:n білий:m білому:n.l/m.l
+ви|Pron||ihr, Sie|вам:d:euch, Ihnen
+великий|A||groß|великого:m.g!
+вечір|S|m|Abend|вечір:ns/as
+вже|Adv||schon|вже:-:schon уже:-:schon
+високо|Adv||hoch|
+водій|S|m|Fahrer|
+восьмий|A||achter|восьма:f:acht (Uhr) восьмій:f.l:acht (Uhr)
+вставати|V|uv|aufstehen|вставати:inf встаю:1s:stehe auf встає:3s:steht auf
+встати|V|v|aufstehen|встати:inf
+весь|Pron||ganz, all|всі:p:alle всім:d:allen
+вулиця|S|f|Straße|вулицю:as
+відкривати|V|uv|öffnen|відкриває:3s:öffnet
+відчинений|A||offen|відчинене:n відчинені:p
+відчиняти|V|uv|öffnen, aufmachen|відчиняю:1s:öffne відчиняє:3s:öffnet
+вікно|S|n|Fenster|вікна:gs!:des Fensters вікно:ns/as
+газета|S|f|Zeitung|газета:ns газету:as газеті:ls
+говорити|V|uv|sprechen, reden|говорить:3s:spricht говориш:2s:redest говорять:3p:reden
+година|S|f|Stunde, Uhr|година:ns
+годувати|V|uv|füttern|годуєш:2s:fütterst
+голова|S|f|Kopf|голову:as
+голос|S|m|Stimme|
+голосно|Adv||laut|
+горіти|V|uv|brennen|горить:3s:brennt
+готувати|V|uv|kochen, zubereiten|готувати:inf
+грати|V|uv|spielen|грає:3s:spielt грають:3p:spielen граєш:2s:spielst
+гроші|S|p|Geld|гроші:np/ap грошей:gp!:Geld
+гість|S|m|Gast|
+гітара|S|f|Gitarre|гітару:as гітарі:ls
+далеко|Adv||weit|
+дати|V|v|geben|дати:inf
+давати|V|uv|geben|даю:1s:gebe дає:3s:gibt дають:3p:geben
+два|Num||zwei|
+двері|S|p|Tür|двері:np/ap дверей:gp!:der Tür
+двір|S|m|Hof|двір:ns/as дворі:ls
+дерево|S|n|Baum|дерева:np:Bäume
+десятий|A||zehnter|десятій:f.l:zehn (Uhr)
+дивитися|V|uv|schauen, ansehen|дивитися:inf дивиться:3s:schaut
+директор|S|m|Direktor|
+день|S|m|Tag|дня:gs!:Tag день:ns/as
+добрий|A||gut|добрі:p
+дім|S|m|Zuhause, Haus|доми:ap:Zuhause (Pl.)
+дома|Adv||zu Hause|
+другий|A||zweiter, anderer|другий:m друга:f друге:n другому:m.l
+думати|V|uv|denken, überlegen|думати:inf думаю:1s:denke думає:3s:denkt думаєте:2p:denkt думаєш:2s:denkst
+дівчинка|S|f|Mädchen|дівчинка:ns дівчинки:gs!:des Mädchens дівчинку:as
+дідусь|S|m|Opa|дідуся:as
+діти|S|p|Kinder|діти:np
+жовтий|A||gelb|жовта:f жовтий:m жовтого:m.g! жовту:f.a жовтій:f.l
+жінка|S|f|Frau|
+за|Präp||für; hinter; an (der Hand)|
+задоволений|A||zufrieden|задоволений:m
+заходити|V|uv|hereinkommen|заходьте:imp!:kommen Sie rein заходять:3p:kommen herein
+знайти|V|v|finden|знайти:inf
+знати|V|uv|wissen, kennen|знаю:1s:weiß знають:3p:wissen знаєш:2s:weißt
+зранку|Adv||am Morgen, seit dem Morgen|
+іти|V|uv|gehen|йду:1s:gehe йдуть:3p:gehen йти:inf іти:inf
+він|Pron||er|йому:d:ihm нього:g:ihm ним:i!:ihm
+казати|V|uv|sagen|кажуть:3p:sagen
+капелюх|S|m|Hut|капелюсі:ls
+квартира|S|f|Wohnung|квартиру:as квартирі:ls квартира:ns
+квітка|S|f|Blume|квіти:np:Blumen
+кишеня|S|f|Tasche (Kleidung)|кишеню:as кишені:ls
+класти|V|uv|legen, stecken|кладе:3s:steckt, legt
+кликати|V|uv|rufen|кличе:3s:ruft
+хто|Pron||wer|кого:a:wen
+кожний|Pron||jeder|кожний:m кожну:f.a:jede
+коли|Adv||wann; wenn|
+коридор|S|m|Flur|коридорі:ls
+корова|S|f|Kuh|корови:np:Kühe
+кіт|S|m|Kater, Katze|кота:as коту:ds!:dem Kater кіт:ns
+кричати|V|uv|schreien, rufen|кричать:3p:schreien кричить:3s:schreit
+куди|Adv||wohin|
+кудись|Adv||irgendwohin|
+культурний|A||kultiviert|культурний:m
+купувати|V|uv|kaufen|купує:3s:kauft купують:3p:kaufen
+куртка|S|f|Jacke|куртка:ns куртку:as куртці:ls
+кухня|S|f|Küche|кухню:as кухні:ls
+кімната|S|f|Zimmer|кімнату:as кімнаті:ls
+лавка|S|f|Bank (zum Sitzen)|лавка:ns лавці:ls
+лампа|S|f|Lampe|лампу:as лампа:ns
+лапа|S|f|Pfote|лапи:ap:Pfoten
+лежати|V|uv|liegen|лежать:3p:liegen лежу:1s:liege лежати:inf
+любити|V|uv|lieben, mögen|любиш:2s:magst
+людина|S|f|Mensch|людей:gp!:Menschen людина:ns
+лягати|V|uv|sich hinlegen|лягає:3s:legt sich
+лівий|A||link|лівому:m.l
+ліжко|S|n|Bett|ліжко:ns/as ліжку:ls
+лікарня|S|f|Krankenhaus|лікарню:as лікарні:ls
+лікар|S|m|Arzt|лікарі:np:Ärzte лікарів:ap:Ärzte
+магазин|S|m|Geschäft|магазин:as/ns магазині:ls
+майже|Adv||fast|
+маленький|A||klein|маленький:m маленького:m.a маленьку:f.a
+мало|Adv||wenig|
+мама|S|f|Mama|мами:np:Mamas мамою:is!:Mama
+марно|Adv||vergeblich|
+Марко|Name|m|Marko|Марка:a Марку:v
+мати|V|uv|haben|мати:inf маю:1s:habe має:3s:hat
+машина|S|f|Auto, Lieferwagen|машина:ns машини:gs!:das Auto машину:as машині:ls
+менеджер|S|m|Manager|
+я|Pron||ich|мені:d:mir
+минати|V|uv|vergehen|минає:3s:vergeht
+миска|S|f|Napf|миска:ns миску:as мисці:ls
+мишка|S|f|Mäuschen (Spielmaus)|мишку:as мишка:ns
+мовчати|V|uv|schweigen|мовчить:3s:schweigt
+могти|V|uv|können|може:3s:kann; vielleicht можу:1s:kann
+молодий|A||jung|молода:f молодий:m
+мій|Pron||mein|мого:m.a моєю:f моєї:f моїй:f.l мою:f.a
+музикант|S|m|Musiker|музикант:ns
+місто|S|n|Stadt|місті:ls
+міський|A||städtisch, Stadt-|міський:m
+місяць|S|m|Monat|
+назад|Adv||zurück|
+направо|Adv||nach rechts|
+нарешті|Adv||endlich|
+ми|Pron||wir|нас:a:uns
+наш|Pron||unser|наш:m
+недалеко|Adv||nicht weit|
+неділя|S|f|Sonntag|неділю:as
+немає|Pred||ist nicht da, gibt es nicht|
+нести|V|uv|tragen, bringen|несе:3s:trägt, bringt несеш:2s:trägst несу:1s:trage несуть:3p:tragen
+вона|Pron||sie|неї:g:ihr їй:d:ihr її:a:sie
+новина|S|f|Neuigkeit|новини:ap:Neuigkeiten
+нога|S|f|Bein, Fuß|нога:ns ноги:np:Beine
+ніс|S|m|Nase|носі:ls
+няв|Interj||miau|
+ніколи|Adv||nie|
+нікуди|Adv||nirgendwohin|
+ніч|S|f|Nacht|
+ніщо|Pron||nichts|нічого:g:nichts
+о|Präp||um (Uhrzeit)|
+один|Num||ein, allein|один:m:allein, ein одне:n:ein одного:m.a:einen одна:f:allein, eine
+око|S|n|Auge|око:as очі:np:Augen
+оплатити|V|v|bezahlen|оплатити:inf
+отак|Adv||einfach so|
+падати|V|uv|fallen|падаю:1s:falle
+пані|S|f|Frau (Anrede)|пані:ns/vs
+парк|S|m|Park|парк:ns/as парку:ls
+перший|A||erster|перший:m першому:m.l
+питати|V|uv|fragen|питає:3s:fragt
+писати|V|uv|schreiben|пише:3s:schreibt
+пляма|S|f|Fleck|пляма:ns
+поверх|S|m|Stockwerk|поверсі:ls поверхи:np:Stockwerke
+повинен|Pred||muss, soll|повинен:-:muss, soll повинні:-:müssen
+поганий|A||schlecht|погана:f
+показувати|V|uv|zeigen|покажи:imp!:zeig
+порожній|A||leer|порожня:f порожнє:n
+поруч|Adv||daneben, nebenan|
+працювати|V|uv|arbeiten|працює:3s:arbeitet
+приходити|V|uv|kommen|приходимо:1p:kommen приходить:3s:kommt
+приїжджати|V|uv|ankommen|приїжджаю:1s:komme an приїжджають:3p:kommen an
+про|Präp||über, an|
+проблема|S|f|Problem|
+продавати|V|uv|verkaufen|
+підлога|S|f|Fußboden|підлозі:ls
+радіо|S|n|Radio|радіо:ns/as
+раз|S|m|Mal|раз:ns разу:gs!:Mal
+ранок|S|m|Morgen|ранок:ns/as ранку:gs!:Morgen
+риба|S|f|Fisch|риба:ns рибу:as
+робота|S|f|Arbeit|робота:ns роботі:ls
+розуміти|V|uv|verstehen|розумію:1s:verstehe
+рудий|A||rot (Fell, Haar)|рудий:m рудого:m.a
+рука|S|f|Hand, Arm|руках:lp!:den Armen руки:np/ap:Hände руку:as
+свій|Pron||sein/ihr eigener|свої:p:eigenen свого:m.a
+село|S|n|Dorf|село:as/ns селі:ls
+серйозний|A||ernst|серйозна:f серйозний:m
+сидіти|V|uv|sitzen|сидить:3s:sitzt сидять:3p:sitzen
+сказати|V|v|sagen|скажіть:imp!:sagen Sie сказати:inf
+слухати|V|uv|hören|слухати:inf слухає:3s:hört
+сметана|S|f|saure Sahne|сметану:as сметана:ns
+сміятися|V|uv|lachen|сміється:3s:lacht смієшся:2s:lachst
+сніданок|S|m|Frühstück|сніданок:ns/as сніданки:np/ap:Frühstücke
+собака|S|m|Hund|собаки:np:Hunde
+список|S|m|Liste|список:as/ns
+спати|V|uv|schlafen|спиш:2s:schläfst
+старий|A||alt|стара:f старий:m старого:m.a
+стояти|V|uv|stehen|стояти:inf
+стрибати|V|uv|springen|стрибати:inf
+стукати|V|uv|klopfen|стукаю:1s:klopfe стукає:3s:klopft
+стілець|S|m|Stuhl|стілець:as/ns стільці:ls
+субота|S|f|Samstag|суботу:as
+сюди|Adv||hierher|
+сідати|V|uv|sich setzen|сідає:3s:setzt sich
+сірий|A||grau|сіра:f сіру:f.a
+тато|S|m|Papa|тата:np:Papas
+твій|Pron||dein|твою:f.a твоєму:n.l
+телефон|S|m|Telefon|телефоні:ls
+темний|A||dunkel|темне:n темну:f.a темні:p
+темно|Adv||dunkel|
+теплий|A||warm|теплий:m
+тепло|Adv||warm|тепло:-:warm
+тиждень|S|m|Woche|тиждень:ns/as
+тихий|A||leise|тихе:n тихий:m тихі:p
+тихо|Adv||leise, still|
+товстий|A||dick|товстий:m товстого:m.a
+той|Pron||jener, der|той:m.a:das (jene)
+три|Num||drei|
+тримати|V|uv|halten|тримає:3s:hält
+тяжкий|A||schwer|тяжкий:m
+тікати|V|uv|weglaufen|тікає:3s:läuft weg
+тільки|Adv||nur|
+футбол|S|m|Fußball|футбол:as/ns
+футляр|S|m|Koffer (für Instrumente)|футляр:ns/as футлярі:ls
+хвилина|S|f|Minute|
+хворий|A||krank|хвора:f
+ходити|V|uv|gehen|ходи:imp!:komm
+хотіти|V|uv|wollen|хочуть:3p:wollen
+цей|Pron||dieser|цей:m цього:m.a цю:f.a
+цілий|A||ganz|цілий:m
+часто|Adv||oft|
+чашка|S|f|Tasse|чашка:ns чашки:ap:Tassen
+чекати|V|uv|warten|чекай:imp!:warte
+читати|V|uv|lesen|читати:inf читає:3s:liest
+чому|Adv||warum|
+чути|V|uv|hören|чують:3p:hören чує:3s:hört
+шукати|V|uv|suchen|шукає:3s:sucht шукаємо:1p:suchen шукаєте:2p:sucht ihr, suchen Sie
+якщо|Konj||wenn, falls|
+який|Pron||welcher|які:p:welche
+вони|Pron||sie (Pl.)|їм:d:ihnen
+ім'я|S|n|Name|ім'я:ns/as імена:ap:Namen
+їхати|V|uv|fahren|їдуть:3p:fahren
+їсти|V|uv|essen, fressen|їсти:inf їсть:3s:frisst, isst
+прокидатися|V|uv|aufwachen|прокидається:3s:wacht auf
+диван|S|m|Sofa|диван:as/ns
+молоко|S|n|Milch|молоко:as/ns
+тепло|Adv||warm; Wärme|тепло:as:die Wärme
+пити|V|uv|trinken|п'є:3s:trinkt п'ємо:1p:trinken
+ніхто|Pron||niemand|нікого:g:niemand
+метро|S|n|U-Bahn|метро:as
+бути|V|uv|sein|бути:inf
+людина|S|f|Mensch|людей:gp!:Menschen
+пиріг|S|m|Kuchen|пиріг:as/ns
+Галина|Name|f|Halyna|Галини:gs!
+він|Pron||er|ним:i!:ihm
+твій|Pron||dein|твоєму:n.l!
+поверх|S|m|Stockwerk|поверхи:ap
+Мурчик|Name|m|Murtschyk|Мурчика:gs!
+будинок|S|m|Haus|будинку:gs!
+жовтий|A||gelb|жовтого:m.g!
+питати|V|uv|fragen|питати:inf
+вулиця|S|f|Straße|вулиці:ls
+наліво|Adv||nach links|
+просто|Adv||einfach; geradeaus|
+хтось|Pron||jemand|
+весь|Pron||ganz, all|всіх:a:alle усе:-:alles
+перший|A||erster|перша:f:erste
+другий|A||zweiter|друга:f:zweite
+третій|A||dritter|третя:f:dritte
+поспішати|V|uv|sich beeilen|поспішаю:1s:habe es eilig
+кіт|S|m|Kater|котів:gp!:Katzen коти:np:Katzen
+чорний|A||schwarz|чорний:m
+ходити|V|uv|gehen, laufen|ходить:3s:geht, läuft
+туди|Adv||dorthin|
+дякувати|V|uv|danken|дякує:3s:bedankt sich
+допомагати|V|uv|helfen|допомагає:3s:hilft
+собака|S|m|Hund|собаку:as
+плакати|V|uv|weinen|плакати:inf
+іти|V|uv|gehen|ходімо:imp!:gehen wir
+Галина|Name|f|Halyna|Галини:g!
+Мурчик|Name|m|Murtschyk|Мурчика:g!
+чоловік|S|m|Mann|
+кіт|S|m|Kater|котів:gp!:Katzen
+сірий|A||grau|сірий:m
+лавка|S|f|Bank (zum Sitzen)|лавку:as
+трохи|Adv||ein wenig|
+він|Pron||er|ним:i!:ihm
+будинок|S|m|Haus|будинку:gs!
+жовтий|A||gelb|жовтого:m.g!
+ніхто|Pron||niemand|нікого:a/g:niemand
+воно|Pron||es|воно:n
+фільм|S|m|Film|фільми:ap:Filme
+вона|Pron||sie|те:a:das
+щось|Pron||etwas|щось:-/n/a:etwas
+весь|Pron||alle|усі:p:alle
+сміятися|V|uv|lachen|сміються:3p:lachen
+прямо|Adv||direkt|
+інший|A||anderer|інший:m інша:f
+шукати|V|uv|suchen|шукати:inf

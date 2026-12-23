@@ -1,49 +1,443 @@
 {
-"a1.1-01":[
-["Wo wohnt Anna?",["In Kyjiw","In Lwiw","In einem Café","Bei Marko"]],
-["Was ist Marko von Beruf?",["Programmierer","Student","Kellner","Musiker"]],
-["Wer trinkt gern Kaffee?",["Marko","Anna","Beide nur Kaffee","Keiner von beiden"]],
-["Wie beschreibt Anna das Café?",["Klein, aber sehr schön","Groß und sehr schön","Klein und ruhig, ohne Musik","Schön, aber ohne Tee"]]],
-"a1.1-02":[
-["Welcher Raum wird NICHT genannt?",["Schlafzimmer","Küche","Bad","Zimmer"]],
-["Was ist auf dem Foto an der Wand?",["Die Familie","Der Kater","Die Stadt","Ein Freund"]],
-["Wo schläft der Kater gern?",["Auf dem Sofa","Im Bett","Auf dem Stuhl","In der Küche"]],
-["Warum ist es schlecht, wenn er auf dem Tisch schläft?",["Dort steht der Computer","Dort steht die Lampe","Dort liegt das Essen","Dort liegt das Foto"]],
-["Wie reagiert der Kater auf das Verbot?",["Er schläft weiter","Er geht aufs Sofa","Er läuft weg","Er will frühstücken"]]],
-"a1.1-03":[
-["An welchem Tag spielt das Gespräch?",["Samstag","Sonntag","Freitag","Montag"]],
-["Was nimmt die erste Person?",["Kaffee und ein Törtchen","Grünen Tee und Kuchen","Kaffee und Zitronenkuchen","Tee und ein Törtchen"]],
-["Wie wird der Kaffee getrunken?",["Mit Milch, ohne Zucker","Mit Zucker, ohne Milch","Mit Milch und Zucker","Schwarz"]],
-["Kann man mit Karte zahlen?",["Ja","Nein, nur bar","Nur ab 200 Hrywnja","Nur für den Kuchen"]]],
-"a1.1-04":[
-["Wer verliert den Fäustling?",["Ein alter Mann","Ein Hund","Die Maus","Der Bär"]],
-["Welches Tier zieht zuerst ein?",["Die Maus","Der Frosch","Der Hase","Der Fuchs"]],
-["Was ist das Problem, als der Bär kommt?",["Es wird sehr eng","Es wird sehr kalt","Die Tiere haben Hunger","Der Alte schläft im Fäustling"]],
-["Warum laufen die Tiere davon?",["Ein Hund kommt und bellt","Der Wolf will sie fressen","Der Schnee schmilzt","Der Bär brüllt"]],
-["Was passiert am Ende?",["Der Alte nimmt den Fäustling mit nach Hause","Die Maus behält den Fäustling","Der Hund zieht ein","Die Tiere kehren zurück"]]],
-"a1.1-05":[
-["Was teilt der Dnipro?",["Die Stadt in ein linkes und ein rechtes Ufer","Die Stadt in Nord und Süd","Den Platz im Zentrum","Die Metro in zwei Netze"]],
-["Wie ist die Metro?",["Schnell und billig","Schnell, aber teuer","Billig, aber langsam","Alt und klein"]],
-["Was ist an der Station Arsenalna besonders?",["Sie liegt sehr tief","Sie ist sehr groß","Sie ist sehr alt","Sie liegt am Fluss"]],
-["Was tun die Leute NICHT auf der Rolltreppe?",["Essen","Lesen","Musik hören","Aufs Handy schauen"]],
-["Was passiert abends?",["Man geht spazieren und isst Eis","Man trinkt Kaffee am Fluss","Man fährt mit der Metro nach Hause","Man hört Musikern zu"]]],
-"a1.1-06":[
-["Was gibt es zum Frühstück?",["Brei, Brot, Butter und Tee","Brot, Butter und Kaffee","Brei, Obst und Tee","Suppe und Brot"]],
-["Wie kommt die Person zur Universität?",["Mit der U-Bahn","Zu Fuß","Mit dem Bus","Mit dem Auto"]],
-["Was lernt sie?",["Geschichte und Englisch","Geschichte und Ukrainisch","Kultur und Englisch","Nur Englisch"]],
-["Wie findet sie das Studium?",["Interessant, aber nicht immer leicht","Leicht, aber langweilig","Sehr schwer und uninteressant","Immer leicht und interessant"]],
-["Wer ruft an?",["Die Mutter","Ein Freund","Der Bruder","Die Großmutter"]],
-["Wie steht es mit dem Schlaf?",["Sie geht spät ins Bett und ist morgens müde","Sie geht früh ins Bett und schläft gut","Sie schläft lange aus","Sie schläft tagsüber in der Universität"]]],
-"a1.1-07":[
-["Warum ist Borschtsch rot?",["Wegen der Roten Bete","Wegen der Tomaten allein","Wegen der Karotten","Wegen des Fleisches"]],
-["Wie kocht jede Familie Borschtsch?",["Auf ihre eigene Art","Nach demselben Rezept","Immer ohne Fleisch","Nur am Sonntag"]],
-["Was rät die Großmutter?",["Sich nicht zu beeilen","Viel Knoblauch zu nehmen","Zuerst den Kohl zu nehmen","Ihn kalt zu essen"]],
-["Was steht außer Borschtsch auf dem Tisch?",["Saure Sahne, Brot und Knoblauch","Butter, Brot und Zwiebeln","Saure Sahne und Kuchen","Brot, Fleisch und Tee"]],
-["Was wird über die UNESCO gesagt?",["Die Borschtsch-Kultur steht auf einer besonderen Liste","Borschtsch wurde als beste Suppe ausgezeichnet","Die UNESCO prüft den Antrag noch","Nur ein Rezept ist geschützt"]]],
-"a1.1-08":[
-["Wo liegt Lwiw?",["Im Westen","Im Osten","In der Mitte","Im Süden"]],
-["Was gibt es laut Text überall?",["Cafés","Kirchen","Theater","Touristen"]],
-["Auf welches Gebäude macht Marko mit „Schau mal“ aufmerksam?",["Das Opernhaus","Das Rathaus","Eine Kirche","Die Universität"]],
-["Was sagt der Kellner über den Kaffee?",["Er sei eine Legende","Er sei der billigste","Er komme aus Kyjiw","Man müsse lange darauf warten"]],
-["Was steht am Schluss fest?",["Die Person will wiederkommen","Sie bleiben noch eine Woche","Sie fahren heute ab","Der Kaffee hat nicht geschmeckt"]]]
+"a1.1-01": [
+[
+"Wo wohnt Anna?",
+[
+"In Kyjiw",
+"In Lwiw",
+"In einem Café",
+"Bei Marko"
+]
+],
+[
+"Was ist Marko von Beruf?",
+[
+"Programmierer",
+"Student",
+"Kellner",
+"Musiker"
+]
+],
+[
+"Wer trinkt gern Kaffee?",
+[
+"Marko",
+"Anna",
+"Beide nur Kaffee",
+"Keiner von beiden"
+]
+],
+[
+"Wie beschreibt Anna das Café?",
+[
+"Klein, aber sehr schön",
+"Groß und sehr schön",
+"Klein und ruhig, ohne Musik",
+"Schön, aber ohne Tee"
+]
+]
+],
+"a1.1-02": [
+[
+"Welcher Raum wird NICHT genannt?",
+[
+"Schlafzimmer",
+"Küche",
+"Bad",
+"Zimmer"
+]
+],
+[
+"Was ist auf dem Foto an der Wand?",
+[
+"Die Familie",
+"Der Kater",
+"Die Stadt",
+"Ein Freund"
+]
+],
+[
+"Wo schläft der Kater gern?",
+[
+"Auf dem Sofa",
+"Im Bett",
+"Auf dem Stuhl",
+"In der Küche"
+]
+],
+[
+"Warum ist es schlecht, wenn er auf dem Tisch schläft?",
+[
+"Dort steht der Computer",
+"Dort steht die Lampe",
+"Dort liegt das Essen",
+"Dort liegt das Foto"
+]
+],
+[
+"Wie reagiert der Kater auf das Verbot?",
+[
+"Er schläft weiter",
+"Er geht aufs Sofa",
+"Er läuft weg",
+"Er will frühstücken"
+]
+]
+],
+"a1.1-03": [
+[
+"An welchem Tag spielt das Gespräch?",
+[
+"Samstag",
+"Sonntag",
+"Freitag",
+"Montag"
+]
+],
+[
+"Was nimmt die erste Person?",
+[
+"Kaffee und ein Törtchen",
+"Grünen Tee und Kuchen",
+"Kaffee und Zitronenkuchen",
+"Tee und ein Törtchen"
+]
+],
+[
+"Wie wird der Kaffee getrunken?",
+[
+"Mit Milch, ohne Zucker",
+"Mit Zucker, ohne Milch",
+"Mit Milch und Zucker",
+"Schwarz"
+]
+],
+[
+"Kann man mit Karte zahlen?",
+[
+"Ja",
+"Nein, nur bar",
+"Nur ab 200 Hrywnja",
+"Nur für den Kuchen"
+]
+]
+],
+"a1.1-04": [
+[
+"Wer verliert den Fäustling?",
+[
+"Ein alter Mann",
+"Ein Hund",
+"Die Maus",
+"Der Bär"
+]
+],
+[
+"Welches Tier zieht zuerst ein?",
+[
+"Die Maus",
+"Der Frosch",
+"Der Hase",
+"Der Fuchs"
+]
+],
+[
+"Was ist das Problem, als der Bär kommt?",
+[
+"Es wird sehr eng",
+"Es wird sehr kalt",
+"Die Tiere haben Hunger",
+"Der Alte schläft im Fäustling"
+]
+],
+[
+"Warum laufen die Tiere davon?",
+[
+"Ein Hund kommt und bellt",
+"Der Wolf will sie fressen",
+"Der Schnee schmilzt",
+"Der Bär brüllt"
+]
+],
+[
+"Was passiert am Ende?",
+[
+"Der Alte nimmt den Fäustling mit nach Hause",
+"Die Maus behält den Fäustling",
+"Der Hund zieht ein",
+"Die Tiere kehren zurück"
+]
+]
+],
+"a1.1-05": [
+[
+"Was teilt der Dnipro?",
+[
+"Die Stadt in ein linkes und ein rechtes Ufer",
+"Die Stadt in Nord und Süd",
+"Den Platz im Zentrum",
+"Die Metro in zwei Netze"
+]
+],
+[
+"Wie ist die Metro?",
+[
+"Schnell und billig",
+"Schnell, aber teuer",
+"Billig, aber langsam",
+"Alt und klein"
+]
+],
+[
+"Was ist an der Station Arsenalna besonders?",
+[
+"Sie liegt sehr tief",
+"Sie ist sehr groß",
+"Sie ist sehr alt",
+"Sie liegt am Fluss"
+]
+],
+[
+"Was tun die Leute NICHT auf der Rolltreppe?",
+[
+"Essen",
+"Lesen",
+"Musik hören",
+"Aufs Handy schauen"
+]
+],
+[
+"Was passiert abends?",
+[
+"Man geht spazieren und isst Eis",
+"Man trinkt Kaffee am Fluss",
+"Man fährt mit der Metro nach Hause",
+"Man hört Musikern zu"
+]
+]
+],
+"a1.1-06": [
+[
+"Was gibt es zum Frühstück?",
+[
+"Brei, Brot, Butter und Tee",
+"Brot, Butter und Kaffee",
+"Brei, Obst und Tee",
+"Suppe und Brot"
+]
+],
+[
+"Wie kommt die Person zur Universität?",
+[
+"Mit der U-Bahn",
+"Zu Fuß",
+"Mit dem Bus",
+"Mit dem Auto"
+]
+],
+[
+"Was lernt sie?",
+[
+"Geschichte und Englisch",
+"Geschichte und Ukrainisch",
+"Kultur und Englisch",
+"Nur Englisch"
+]
+],
+[
+"Wie findet sie das Studium?",
+[
+"Interessant, aber nicht immer leicht",
+"Leicht, aber langweilig",
+"Sehr schwer und uninteressant",
+"Immer leicht und interessant"
+]
+],
+[
+"Wer ruft an?",
+[
+"Die Mutter",
+"Ein Freund",
+"Der Bruder",
+"Die Großmutter"
+]
+],
+[
+"Wie steht es mit dem Schlaf?",
+[
+"Sie geht spät ins Bett und ist morgens müde",
+"Sie geht früh ins Bett und schläft gut",
+"Sie schläft lange aus",
+"Sie schläft tagsüber in der Universität"
+]
+]
+],
+"a1.1-07": [
+[
+"Warum ist Borschtsch rot?",
+[
+"Wegen der Roten Bete",
+"Wegen der Tomaten allein",
+"Wegen der Karotten",
+"Wegen des Fleisches"
+]
+],
+[
+"Wie kocht jede Familie Borschtsch?",
+[
+"Auf ihre eigene Art",
+"Nach demselben Rezept",
+"Immer ohne Fleisch",
+"Nur am Sonntag"
+]
+],
+[
+"Was rät die Großmutter?",
+[
+"Sich nicht zu beeilen",
+"Viel Knoblauch zu nehmen",
+"Zuerst den Kohl zu nehmen",
+"Ihn kalt zu essen"
+]
+],
+[
+"Was steht außer Borschtsch auf dem Tisch?",
+[
+"Saure Sahne, Brot und Knoblauch",
+"Butter, Brot und Zwiebeln",
+"Saure Sahne und Kuchen",
+"Brot, Fleisch und Tee"
+]
+],
+[
+"Was wird über die UNESCO gesagt?",
+[
+"Die Borschtsch-Kultur steht auf einer besonderen Liste",
+"Borschtsch wurde als beste Suppe ausgezeichnet",
+"Die UNESCO prüft den Antrag noch",
+"Nur ein Rezept ist geschützt"
+]
+]
+],
+"a1.1-08": [
+[
+"Wo liegt Lwiw?",
+[
+"Im Westen",
+"Im Osten",
+"In der Mitte",
+"Im Süden"
+]
+],
+[
+"Was gibt es laut Text überall?",
+[
+"Cafés",
+"Kirchen",
+"Theater",
+"Touristen"
+]
+],
+[
+"Auf welches Gebäude macht Marko mit „Schau mal“ aufmerksam?",
+[
+"Das Opernhaus",
+"Das Rathaus",
+"Eine Kirche",
+"Die Universität"
+]
+],
+[
+"Was sagt der Kellner über den Kaffee?",
+[
+"Er sei eine Legende",
+"Er sei der billigste",
+"Er komme aus Kyjiw",
+"Man müsse lange darauf warten"
+]
+],
+[
+"Was steht am Schluss fest?",
+[
+"Die Person will wiederkommen",
+"Sie bleiben noch eine Woche",
+"Sie fahren heute ab",
+"Der Kaffee hat nicht geschmeckt"
+]
+]
+],
+"a1.1-09": [
+[
+"Woran merkt Anna morgens, dass etwas nicht stimmt?",
+[
+"Das Bett ist leer und der Fisch unberührt",
+"Das Fenster ist zu und der Napf leer",
+"Der Kater miaut auf dem Hof",
+"Die Nachbarin klingelt früh"
+]
+],
+[
+"Was weiß Nachbarin Oksana über den Kater?",
+[
+"Er verlässt jeden Morgen das Haus",
+"Er schläft tagsüber in ihrer Küche",
+"Er jagt im Hof die Vögel",
+"Er kommt nur nachts heraus"
+]
+],
+[
+"Unter welchem Namen kennt man ihn im Café?",
+[
+"Baron",
+"Murtschyk",
+"Direktor",
+"Bandit"
+]
+],
+[
+"Wie gelangt der Kater vom Café zum Markt?",
+[
+"In einem Lieferwagen",
+"In der Metro",
+"Zu Fuß durch den Park",
+"In Sofijkas Tasche"
+]
+],
+[
+"Warum erkennt Anna, dass mit „Murtschyk“ ihr Kater gemeint ist?",
+[
+"Er hat einen weißen Fleck auf der Nase",
+"Er trägt ein Halsband",
+"Er hört auf ihren Ruf",
+"Sofijka zeigt ein Foto"
+]
+],
+[
+"Warum bringt Sofijka den Kater nicht wie sonst zum Großvater hinein?",
+[
+"Petro öffnet die Tür nicht",
+"Petro ist verreist",
+"Ihre Mutter verbietet es",
+"Der Kater läuft ihr davon"
+]
+],
+[
+"Was ist dem alten Petro passiert?",
+[
+"Er ist gestürzt und kann nicht aufstehen",
+"Er ist im Sessel eingeschlafen",
+"Er hat sich ausgesperrt",
+"Er hat sich an der Hand verletzt"
+]
+],
+[
+"Wie lösen Anna und Petro die Frage, wem der Kater gehört?",
+[
+"Er lebt morgens bei Petro und abends bei Anna",
+"Petro behält ihn ganz",
+"Anna nimmt ihn mit nach Lwiw",
+"Sofijka bekommt ihn"
+]
+]
+]
 }

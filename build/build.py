@@ -1,7 +1,10 @@
 """Baut ../data/texts.json aus lexicon.txt, texts/*.txt und questions.json und prüft Wortschatz und Grammatik.
 
-Aufruf: python3 build/build.py  (-a listet mehrdeutige Formen)"""
-import json, re, sys, glob, os
+Aufruf: python3 build/build.py  (-a listet mehrdeutige Formen)
+Neue oder geänderte Texte werden erst nach der Prüfung laut PRUEFUNG.md veröffentlicht:
+  --entwurf          baut ungeprüfte Texte mit (nur auf dem Arbeitszweig)
+  --freigeben 01 02  hält fest, dass diese Texte im jetzigen Stand geprüft sind"""
+import json, re, sys, glob, os, hashlib
 import pymorphy3
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, '../tools')
@@ -116,6 +119,17 @@ for path in sorted(glob.glob('texts/*.txt')):
     total += len(words); used |= {t['k'] for t in words}
     texts.append({'id':tid,'level':'a1.1','title':title,'titleDe':titlede,'tags':[t.strip() for t in tags],
                   'blocks':blocks,'idioms':idioms,'questions':[{'q':f,'options':o} for f,o in q]})
+
+# Freigabe: der Prüfwert umfasst Text, Übersetzungen, Formangaben, Betonungen und Fragen
+frei = json.load(open('freigabe.json', encoding='utf-8')) if os.path.exists('freigabe.json') else {}
+stand = {x['id']: hashlib.sha256(json.dumps(x, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:16] for x in texts}
+if '--freigeben' in sys.argv and not errors:
+    for nr in sys.argv[sys.argv.index('--freigeben')+1:]:
+        frei['a1.1-'+nr] = stand['a1.1-'+nr]
+    json.dump(frei, open('freigabe.json','w',encoding='utf-8'), indent=1, sort_keys=True)
+offen = [t for t in stand if frei.get(t) != stand[t]]
+if offen and '--entwurf' not in sys.argv:
+    errors.extend(f"{t}: nicht geprüft (PRUEFUNG.md), vorab nur mit --entwurf" for t in offen)
 
 for e in errors: print('FEHLER', e)
 if '-a' in sys.argv: print('\n'.join(ambiguous))

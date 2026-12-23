@@ -18,7 +18,7 @@ und deshalb nicht abgeglichen werden.
 
 - Einstieg über internationale Wörter (кафе, студент, метро, парк, телефон) und Eigennamen.
 - Formen oberhalb der Stufe kommen nur als feste Wendung vor und sind als Idiom hinterlegt
-  (z. B. у мене є, як тебе звати, двісті гривень, можна карткою). Ausnahmen ohne
+  (z. B. у мене є, як тебе звати, двісті гривень, можна карткою). Imperative nur in Wendungen. Ausnahmen ohne
   Idiommarkierung: України und смачного.
 - Themen: Vorstellen, Wohnen, Café, Märchen, Stadt, Tagesablauf, Essen, Reise.
 - Verständnisfragen auf Deutsch, damit der Test das Lesen des Textes prüft und nicht das Lesen
@@ -28,6 +28,6 @@ und deshalb nicht abgeglichen werden.
 ## Neue Texte
 
 Text unter `build/texts/`, neue Wörter in `build/lexicon.txt`, Fragen in `build/questions.json`
-(richtige Antwort zuerst). Danach `python3 build/build.py` und `python3 tools/wortdaten.py`.
+(richtige Antwort zuerst). Danach gilt der Ablauf in `PRUEFUNG.md`; ohne Freigabe wird nichts veröffentlicht.
 Der Build bricht bei unbekannten Formen und bei Formen oberhalb der Stufe ab. Ob eine Form
 in ihrem Satz richtig bestimmt ist, prüft er nicht.

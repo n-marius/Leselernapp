@@ -1040,3 +1040,5 @@
 такий|Pron||so ein|така:f:so eine
 важливий|A||wichtig|важлива:f
 могти|V|uv|können|можете:2p:könnt
+рік|S|m|Jahr|рік:ns
+гість|S|m|Gast|гості:np:Gäste

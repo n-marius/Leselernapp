@@ -36,6 +36,16 @@ var fertig = (async () => {
       if (!p.length || !p.every(x => ok.has(x))) betonung.push(`${l}: ${f} > ${[...new Set(c)].join(', ')}`);
     }
   }
+  // Testfragen: Betonung gegen alle Nachschlagewerte
+  const alleIdx = {};
+  Object.values(W).flat().filter(w => w.includes(A)).forEach(w => (alleIdx[strip(w)] ??= []).push(w));
+  T.texts.flatMap(x => x.questions.flatMap(q => [q.q, ...q.options])).flatMap(s => low(s).match(/[а-яєіїґ'\u0301-]+/g) || []).forEach(f => {
+    const u = strip(f), c = alleIdx[u] || [];
+    if ((u.match(vow) || []).length < 2) return;
+    if (!c.length) { ungeprueft.push(f); return; }
+    const ok = new Set(c.flatMap(pos)), p = pos(f);
+    if (!p.length || !p.every(x => ok.has(x))) betonung.push(`Frage: ${f} > ${[...new Set(c)].join(', ')}`);
+  });
   return {betonung, form, ungeprueft: [...new Set(ungeprueft)].join(' ')};
 })();
 fertig.then(console.log);

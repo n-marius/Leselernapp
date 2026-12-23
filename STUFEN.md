@@ -54,7 +54,9 @@ Eine A6-Seite hat in der App 1000 Zeichen, das sind rund 180 Wörter.
 - Märchen: überlieferte Handlung vollständig erzählen, mit den typischen Wiederholungen. Eigene Fassung, nicht abschreiben.
 - Natürliches Ukrainisch geht vor. Klingt ein Satz nur wegen der Stufe hölzern, den Inhalt ändern.
 - `info:` ein deutscher Satz, der neugierig macht und das Ende nicht verrät.
-- Fragen auf Deutsch, über den ganzen Text verteilt, zu Handlung, Gründen und Zusammenhängen. Alle Antworten ähnlich lang
+- Fragen und Antworten auf Ukrainisch (Vorgabe Marius): Wortschatz und Grammatik wie im Text, nur Grundwörter, die
+  in den Texten vorkommen; der Build prüft das und setzt die Betonungen.
+- Fragen über den ganzen Text verteilt, zu Handlung, Gründen und Zusammenhängen. Alle Antworten ähnlich lang
   und aus der Welt des Texts; keine Scherzantworten, keine Fangfragen, keine nebensächlichen Einzelheiten.
 
 ## Wann Wörter eine Einheit bilden

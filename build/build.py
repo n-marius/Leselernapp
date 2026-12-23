@@ -135,7 +135,7 @@ def sentence_tokens(line, where, prefix=''):
     return toks, out, sonder
 
 questions = json.load(open('questions.json', encoding='utf-8'))
-texts, used, total, gesehen = [], set(), 0, set()
+texts, used, total, gesehen, fragewoerter = [], set(), 0, set(), []
 for path in sorted(glob.glob('texts/*.txt')):
     nr = os.path.basename(path)[:-4]
     tid = 'a1.1-' + nr
@@ -154,6 +154,12 @@ for path in sorted(glob.glob('texts/*.txt')):
     q = questions.get(tid, [])
     if not 4 <= len(q) <= 8 or any(len(o) != 4 for _, o in q): errors.append(f"{tid}: Fragen unvollständig")
     words = [t for x in blocks for t in x['tokens'] if isinstance(t, dict)]
+    # Fragen: gleiche Wortschatz- und Grammatikprüfung wie der Text, keine zusätzlichen Grundwörter
+    def satz(line, wo):
+        toks = sentence_tokens(line, wo)[0]
+        fragewoerter.extend((wo, t) for t in toks if isinstance(t, dict))
+        return ''.join(t if isinstance(t, str) else t.get('s', t['t']) for t in toks)
+    q = [[satz(f, f"{tid}:F{n}"), [satz(a, f"{tid}:F{n}") for a in o]] for n, (f, o) in enumerate(q, 1)]
     neu = {t['k'] for t in words if not t['k'].endswith(('|PROPN','|NUM'))} - gesehen
     gesehen |= neu
     von, bis, maxneu = ARTEN[art]
@@ -169,6 +175,9 @@ for path in sorted(glob.glob('texts/*.txt')):
                   'tags':[t.strip() for t in kopf['tags'].split(',')], **({'source':kopf['quelle']} if 'quelle' in kopf else {}),
                   'blocks':blocks,'idioms':idioms,'questions':[{'q':f,'options':o} for f,o in q],
                   'lemmas':{t['k']:lex.get(t['k'],t['de']) for t in words}})
+for wo, t in fragewoerter:
+    if t['k'] not in gesehen and not t['k'].endswith(('|PROPN','|NUM')):
+        errors.append(f"{wo}: '{t['t']}' kommt in keinem Text vor")
 if len(gesehen) > MAX_GRUNDFORMEN: errors.append(f"{len(gesehen)} Grundformen, für A1.1 höchstens {MAX_GRUNDFORMEN}")
 
 if '--lesen' in sys.argv:

@@ -1042,3 +1042,24 @@
 могти|V|uv|können|можете:2p:könnt
 рік|S|m|Jahr|рік:ns
 гість|S|m|Gast|гості:np:Gäste
+# --- Testfragen
+Анна|Name|f|Anna|Анни:g!
+робити|V|uv|machen|робить:3s:macht
+брат|S|m|Bruder|брата:as:Bruder
+новий|A||neu|новий:m.a/m нову:f.a
+коробка|S|f|Schachtel|коробці:ls
+рудий|A||rotbraun|руду:f.a
+білий|A||weiß|білу:f.a білій:f.l
+пляма|S|f|Fleck|пляму:as
+платити|V|uv|bezahlen|платить:3s:bezahlt
+звір|S|m|Tier|звірів:gp!:Tiere
+спати|V|uv|schlafen|сплять:3p:schlafen
+голодний|A||hungrig|голодний:m
+любити|V|uv|lieben|люблять:3p:mögen
+карта|S|f|Karte|карті:ls
+центр|S|m|Zentrum|центр:as/ns
+знак|S|m|Zeichen, Schild|знаку:ls:Schild
+зелений|A||grün|зеленій:f.l
+вежа|S|f|Turm|вежі:ls
+старий|A||alt|старому:m.l
+Софійка|Name|f|Sofijka|Софійку:a

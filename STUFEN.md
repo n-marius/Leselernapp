@@ -1,33 +1,87 @@
-# Stufenkonzept A1
+# Inhaltsvorgaben
 
 Ziel je Text: etwa 60–80 % der Wörter verstehen, den Rest aus dem Zusammenhang erschließen.
-Die Stufung ist eine eigene Setzung in Anlehnung an übliche A1-Progressionen. Der amtliche
-ukrainische Standard „Українська мова як іноземна“ (2024) konnte im Wortlaut nicht abgerufen
-und deshalb nicht abgeglichen werden.
+Die Stufung ist eine eigene Setzung. Der ukrainische Standard „Українська мова як іноземна“ (2024) war im
+Wortlaut nicht abrufbar und ist nicht abgeglichen.
+
+## Stufen
 
 | | A1.1 | A1.2 | A1.3 |
 |---|---|---|---|
-| Grundformen (neu / gesamt) | ca. 270 / 270 | ca. +350 / 620 | ca. +500 / 1100 |
-| Textlänge in Wörtern | 70–110 | 120–250 | 200–500 |
-| Fälle | Nominativ; Akkusativ (unbelebt); Lokativ Sg. nach в, у, на | Genitiv, Akkusativ belebt, Dativ der Pronomen, Instrumental mit з, Vokativ | alle Fälle in Sg. und Pl. |
-| Verb | Präsens, Infinitiv nach хотіти / можна / треба / любити | Präteritum, häufige Imperative | Futur, Aspektpaare, Bewegungsverben, Konditional mit б |
-| Adjektiv, Zahl | Kongruenz in den A1.1-Fällen; Zahlen nur in festen Angaben | Zahlen mit Nom./Gen., Uhrzeit, Datum | Komparativ, Superlativ |
-| Satzbau | Hauptsätze, і, а, але, або; тому що | бо, коли, де, що | який, щоб, якщо |
+| Grundformen gesamt | höchstens 500 | ca. 900 | ca. 1400 |
+| Fälle | Nominativ, Akkusativ, Vokativ; Lokativ Sg. nach в, у, на | Genitiv, Instrumental mit з, Lokativ Pl. | alle Fälle in Sg. und Pl. |
+| Verb | Präsens; Infinitiv nach хотіти, могти, любити, можна, треба | Präteritum, Imperativ | Futur, Aspektpaare, Bewegungsverben, Konditional mit б |
+| Adjektiv, Zahl | Kongruenz in den A1.1-Fällen; Zahlen nur in Angaben | Zahlen mit Nomen, Uhrzeit, Datum | Komparativ, Superlativ |
+| Satzbau | Hauptsätze mit і, а, але, або, тому що; Fragen | бо, коли, де, що | який, щоб, якщо |
 
-## A1.1 im Einzelnen
+Tragfähigkeit: Lektürereihen für Anfänger kommen mit ähnlichem Wortschatz aus. Oxford Bookworms rechnet
+für „Starter“ mit 250 Grundwörtern bei durchschnittlich 1375 Wörtern Text, für Stufe 1 mit 400 bei 5200.
+Die bisherigen 270 Grundformen tragen also kurze Geschichten, ein Buch braucht rund 400 bis 500.
 
-- Einstieg über internationale Wörter (кафе, студент, метро, парк, телефон) und Eigennamen.
-- Formen oberhalb der Stufe kommen nur als feste Wendung vor und sind als Idiom hinterlegt
-  (z. B. у мене є, як тебе звати, двісті гривень, можна карткою). Imperative nur in Wendungen. Ausnahmen ohne
-  Idiommarkierung: України und смачного.
-- Themen: Vorstellen, Wohnen, Café, Märchen, Stadt, Tagesablauf, Essen, Reise.
-- Verständnisfragen auf Deutsch, damit der Test das Lesen des Textes prüft und nicht das Lesen
-  der Frage.
-- Wortschatz: die Grundformen in `build/lexicon.txt`.
+### A1.1 im Einzelnen
+- Erzählt wird im Präsens, auch in Geschichten, Märchen und Büchern.
+- Personalpronomen in allen vorkommenden Formen (мене, тебе, його, її, нас, вас, їх, мені, тобі, йому, їй) gelten als Vokabeln.
+- Akkusativ belebt (Анна бачить кота) und Vokativ (Марку, мамо) sind frei: ohne sie klingen Gespräche falsch.
+- Andere Formen oberhalb der Stufe (Genitiv, Instrumental, Dativ der Nomen, Imperativ) nur, wenn sie im
+  Lexikon mit `!` als Vokabel zugelassen sind (`карткою:is!:mit Karte`). Höchstens 5 % der Wörter eines Texts. Lieber umformulieren.
+- Schritt 1, 2, 3 in der Kopfzeile ordnet innerhalb der Stufe: 1 = Einstieg (Sätze bis etwa 7 Wörter, viele
+  internationale Wörter), 2 = Sätze bis etwa 10 Wörter, 3 = längere Geschichten und Bücher.
 
-## Neue Texte
+## Textarten und Längen
 
-Text unter `build/texts/`, neue Wörter in `build/lexicon.txt`, Fragen in `build/questions.json`
-(richtige Antwort zuerst). Danach gilt der Ablauf in `PRUEFUNG.md`; ohne Freigabe wird nichts veröffentlicht.
-Der Build bricht bei unbekannten Formen und bei Formen oberhalb der Stufe ab. Ob eine Form
-in ihrem Satz richtig bestimmt ist, prüft er nicht.
+Eine A6-Seite hat in der App 1000 Zeichen, das sind rund 180 Wörter.
+
+| `art:` | Wörter | A6-Seiten | neue Grundformen | Fragen |
+|---|---|---|---|---|
+| `gespraech` | 120–350 | 1–2 | bis 25 | 4–5 |
+| `artikel` | 300–700 | 2–4 | bis 35 | 5–6 |
+| `geschichte` (auch Märchen) | 500–1500 | 3–8 | bis 45 | 5–7 |
+| `buch` | 3000–6000, 8–12 Kapitel zu 300–600 | 17–33 | bis 130, je Kapitel bis 15 | 8 |
+
+- Innerhalb der Spannen richtet sich die Länge nach dem Stoff; die Texte sollen sich deutlich unterscheiden.
+- Zielbestand A1.1: 3–4 Gespräche, 5–6 Artikel, 6–8 Geschichten, 2 Bücher.
+- Neue Wörter in Geschichten mindestens dreimal, in Büchern viermal verwenden, möglichst in wechselnden Sätzen.
+  Eigennamen und Zahlen zählen nicht als neue Wörter.
+- Ab etwa 600 Wörtern Zwischenüberschriften (`## …`). Im Buch ist jede Überschrift ein Kapitel.
+
+## Qualität
+
+- Geschichte: eine Figur will etwas, etwas steht im Weg, es gibt eine Wendung und einen Schluss. Keine Aneinanderreihung
+  von Alltagssätzen und keine verkleideten Vokabellisten („Hier ist ein Tisch, ein Stuhl, ein Bett“).
+- Buch: durchgehende Handlung, jedes Kapitel endet mit offener Frage oder neuer Lage. Wiederkehrende Figuren.
+- Artikel: eine Leitfrage, konkrete Tatsachen, mindestens zwei Quellen (`quelle:`), Zahlen und aktuelle Angaben nachgeschlagen.
+- Märchen: überlieferte Handlung vollständig erzählen, mit den typischen Wiederholungen. Eigene Fassung, nicht abschreiben.
+- Natürliches Ukrainisch geht vor. Klingt ein Satz nur wegen der Stufe hölzern, den Inhalt ändern.
+- `info:` ein deutscher Satz, der neugierig macht und das Ende nicht verrät.
+- Fragen auf Deutsch, über den ganzen Text verteilt, zu Handlung, Gründen und Zusammenhängen. Alle Antworten ähnlich lang
+  und aus der Welt des Texts; keine Scherzantworten, keine Fangfragen, keine nebensächlichen Einzelheiten.
+
+## Wann Wörter eine Einheit bilden
+
+Grundsatz (Vorgabe Marius): Jedes Wort ist einzeln antippbar.
+
+Eine Einheit gibt es nur, wenn die Einzelübersetzungen nebeneinandergelegt den Sinn **nicht** ergeben.
+- Einheit: `тому що` (deshalb + dass = weil), `будь ласка` (sei + Güte = bitte).
+- Keine Einheit: `його звати` (ihn + heißen/nennen), `у мене є` (bei + mir + ist), `добрий день`, `як справи`, `двісті гривень`,
+  `Майдан Незалежності`, `лягати спати`, `все добре`. Auch einzelne Wörter sind nie eine Einheit.
+- Eine Form oberhalb der Stufe ist kein Grund für eine Einheit; dafür gibt es `!` im Lexikon.
+- Die Einzelübersetzung muss an der Stelle passen (`в тебе` = bei dir). Abweichungen mit `<:bei>` am Wort angeben.
+- Zugelassene Einheiten stehen in `build/einheiten.txt`; für alles andere bricht der Build ab.
+
+## Neue Texte anlegen
+
+`build/texts/NN.txt`:
+```
+# Де Борщик?
+de: Wo ist Borschtschyk?
+art: buch
+schritt: 3
+tags: Alltag, Krimi
+info: Ein Satz auf Deutsch.
+quelle: nur bei Artikeln, mehrere mit Semikolon
+## Kapitelüberschrift
+Absatz je Zeile. Mehrdeutige Form<as> mit Merkmal, Übersetzung an der Stelle<:hier>, Einheit: тому^1 що<:dass>^1.
+```
+Neue Wörter in `build/lexicon.txt`, Fragen in `build/questions.json` (richtige Antwort zuerst). Der Build bricht bei
+unbekannten Formen, Formen oberhalb der Stufe und nicht zugelassenen Einheiten ab und meldet Umfang, neue und zu
+selten wiederholte Wörter als `HINWEIS`. Hinweise abarbeiten. Danach gilt `PRUEFUNG.md`.

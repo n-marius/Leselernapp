@@ -5,7 +5,8 @@ var ZWEIG = 'main';
 var fertig = (async () => {
   const B = `https://raw.githubusercontent.com/n-marius/Leselernapp/${ZWEIG}/data/`;
   const D = await (await fetch(B + 'woerterbuch.json', {cache: 'no-store'})).json();
-  const T = await (await fetch(B + 'texts.json', {cache: 'no-store'})).json();
+  const L = await (await fetch(B + 'texts.json', {cache: 'no-store'})).json();
+  const T = {texts: await Promise.all(L.texts.map(async x => (await fetch(`${B}texts/${x.id}.json`, {cache: 'no-store'})).json()))};
   const A = '\u0301', vow = /[аеєиіїоуюя]/g, W = {};
   const strip = s => s.split(A).join(''), low = s => s.toLowerCase().replace(/’/g, "'");
   const pos = s => { const p = []; let n = 0; for (const c of s) c === A ? p.push(n) : n++; return p; };

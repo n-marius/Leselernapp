@@ -1,4 +1,4 @@
-# Grundform|Wortart|Genus/Aspekt|Deutsch|Form:Merkmale[:Deutsch] ...
+# Grundform|Wortart|Genus/Aspekt|Deutsch|Form:Merkmale[:Deutsch] ...   ("!" = Form oberhalb der Stufe, als Vokabel zugelassen)
 привіт|Interj||hallo
 я|Pron||ich|я:n мене:a/g:mich
 ти|Pron||du|ти:n тебе:a/g:dich
@@ -22,20 +22,20 @@
 ніхто|Pron||niemand|
 який|Pron||welcher, was für ein|який:m:was für ein яка:f:was für eine
 Анна|Name|f|Anna|
-Марко|Name|m|Marko|
+Марко|Name|m|Marko|Марко:n Марку:v
 Борщик|Name|m|Borschtschyk (Katername)|
 Київ|Name|m|Kyjiw|Київ:n/a Києві:l
 Львів|Name|m|Lwiw|Львів:n/a Львові:l
-Україна|Name|f|Ukraine|Україна:n Україні:l України:g
+Україна|Name|f|Ukraine|Україна:n Україні:l України:g!:der Ukraine
 Дніпро|Name|m|Dnipro|
 ЮНЕСКО|Name|n|UNESCO|
 Арсенальна|Name|f|Arsenalna (Metrostation)|
 Майдан|Name|m|Maidan (Platz)|
-Незалежність|S|f|Unabhängigkeit|Незалежності:gs
+Незалежність|S|f|Unabhängigkeit|Незалежності:gs!:der Unabhängigkeit
 Сонце|Name|n|„Sonne“ (Café)|
 Ринок|Name|m|Rynok (Marktplatz)|
-звати|V|uv|nennen, heißen|звати:inf
-бути|V|uv|sein, es gibt|є:3s:ist, gibt будь:imp:sei
+звати|V|uv|nennen, heißen|звати:inf:heißen, nennen
+бути|V|uv|sein, es gibt|є:3s:ist, gibt будь:imp!:sei
 жити|V|uv|leben, wohnen|жити:inf живу:1s:wohne живе:3s:wohnt
 любити|V|uv|lieben, gern haben|люблю:1s:mag любить:3s:mag
 спати|V|uv|schlafen|спати:inf спить:3s:schläft
@@ -58,7 +58,7 @@
 стояти|V|uv|stehen|стоїть:3s:steht стоять:3p:stehen
 читати|V|uv|lesen|читаю:1s:lese читають:3p:lesen
 слухати|V|uv|hören, zuhören|слухаю:1s:höre слухають:3p:hören
-дивитися|V|uv|schauen, ansehen|дивлюся:1s:schaue дивимося:1p:schauen дивляться:3p:schauen дивись:imp:schau mal
+дивитися|V|uv|schauen, ansehen|дивлюся:1s:schaue дивимося:1p:schauen дивляться:3p:schauen дивись:imp!:schau
 гуляти|V|uv|spazieren|гуляємо:1p:spazieren
 їсти|V|uv|essen|їмо:1p:essen
 прокидатися|V|uv|aufwachen|прокидаюся:1s:wache auf
@@ -90,7 +90,7 @@
 кафе|S|n|Café|кафе:ns/as/ls
 музика|S|f|Musik|музика:ns музику:as
 музикант|S|m|Musiker|музиканти:np
-справа|S|f|Sache, Angelegenheit|справи:np
+справа|S|f|Sache, Angelegenheit|справи:np:Dinge, Angelegenheiten
 квартира|S|f|Wohnung|
 кімната|S|f|Zimmer|кімната:ns кімнаті:ls
 кухня|S|f|Küche|
@@ -116,8 +116,8 @@
 молоко|S|n|Milch|
 цукор|S|m|Zucker|
 пиріг|S|m|Kuchen|
-гривня|S|f|Hrywnja|гривень:gp
-картка|S|f|Karte|карткою:is
+гривня|S|f|Hrywnja|гривень:gp!
+картка|S|f|Karte|карткою:is!:mit Karte
 зима|S|f|Winter|
 ліс|S|m|Wald|лісі:ls
 дід|S|m|Opa, alter Mann|
@@ -139,12 +139,12 @@
 берег|S|m|Ufer|
 метро|S|n|U-Bahn|метро:ns/ls
 станція|S|f|Station|
-метр|S|m|Meter|метрів:gp
+метр|S|m|Meter|метрів:gp!:Meter
 ескалатор|S|m|Rolltreppe|
 людина|S|f|Mensch|люди:np:Menschen
 центр|S|m|Zentrum|центрі:ls
 площа|S|f|Platz|площа:ns площі:ls
-турист|S|m|Tourist|туристи:np
+турист|S|m|Tourist|туристи:np:Touristen
 морозиво|S|n|Eis|морозиво:ns/as
 вода|S|f|Wasser|воду:as
 каша|S|f|Brei|
@@ -172,7 +172,7 @@
 сметана|S|f|saure Sahne|
 часник|S|m|Knoblauch|
 культура|S|f|Kultur|
-рік|S|m|Jahr|року:gs
+рік|S|m|Jahr|року:gs!:Jahr
 список|S|m|Liste|списку:ls
 вихідні|S|p|Wochenende|вихідні:np
 захід|S|m|Westen|заході:ls
@@ -191,7 +191,7 @@
 добрий|A||gut|добрий:m.n/m.a
 лимонний|A||Zitronen-|лимонний:m
 зелений|A||grün|зелений:m.n/m.a
-смачний|A||lecker|смачний:m.n/m.a смачного:m.g:Leckeres
+смачний|A||lecker|смачний:m.n/m.a смачного:m.g!:guten Appetit
 старий|A||alt|старе:n старі:p
 широкий|A||breit|широка:f
 вузький|A||eng, schmal|вузькі:p

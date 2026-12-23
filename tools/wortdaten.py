@@ -31,8 +31,34 @@ GENDERS = [("masc", "maskulin", "Masc"), ("neut", "neutral", "Neut"), ("femn", "
 # Betonung, die das Lexikon offenlässt: betonter Wortanfang je Eintrag
 STAMM = {"брати|VERB": "бра́т", "гроші|NOUN": "гро́ш", "дякувати|VERB": "дя́ку", "зараз|ADV": "за́раз",
          "захід|NOUN": "за́х", "музика|NOUN": "му́зи", "правий|ADJ": "пра́в",
-         "прокидатися|VERB": "прокида́", "тікати|VERB": "тіка́",
-         "Марко|PROPN": "Ма́р"}
+         "прокидатися|VERB": "прокида́", "тікати|VERB": "тіка́"}
+# Gegen Wiktionary geprüfte Betonungen; gilt für Texte und Tabellen (je Schreibung nur eine Betonung)
+BETONT = {
+    "Київ|PROPN": "Ки́їв", "Марко|PROPN": "Марко́ Марка́ Марко́ві Марку́ Марко́м", "Дніпро|PROPN": "Дні́пре",
+    "Борщик|PROPN": "Бо́рщика", "великий|ADJ": "вели́ка", "ви|PRON": "ва́ми", "вода|NOUN": "во́ду",
+    "все|PRON": "всього́ всьому́", "він|PRON": "його́ йому́ ньо́му", "головний|ADJ": "головні́",
+    "добрий|ADJ": "до́брий до́бра до́брі", "дід|NOUN": "діди́ діді́в діда́м діда́ми діда́х",
+    "зелений|ADJ": "зеле́не зеле́на зеле́ні", "кабан|NOUN": "кабана́ кабано́ві кабану́ кабано́м кабані́",
+    "ліс|NOUN": "ліси́ ліса́м ліса́ми ліса́х", "ми|PRON": "на́ми", "ніхто|PRON": "ніко́го ніко́му ніки́м нікі́м",
+    "по-своєму|ADV": "по-сво́єму", "спати|VERB": "спі́те", "хатка|NOUN": "ха́тки ха́ток ха́ткам ха́тками ха́тках",
+    "хліб|NOUN": "хлі́ба", "хто|PRON": "кого́",
+}
+# Plural bei Anfängern unnötig und nicht sicher belegbar
+NUR_SG = {"капуста|NOUN", "квасоля|NOUN", "морква|NOUN", "м'ясо|NOUN", "морозиво|NOUN", "часник|NOUN",
+          "Незалежність|PROPN", "Незалежність|NOUN", "Ринок|PROPN", "Сонце|PROPN", "Україна|PROPN"}
+UNVERAENDERLICH = {"фото|NOUN"}
+TIERE = {"звір", "кабан", "зайчик", "жабка"}
+
+
+def richtig(key, form):
+    """Geprüfte Betonung einsetzen, Groß- und Kleinschreibung der Vorlage behalten."""
+    for soll in BETONT.get(key, "").split():
+        if soll.replace(ACUTE, "").lower() == form.replace(ACUTE, "").lower():
+            zeichen = iter(form.replace(ACUTE, ""))
+            return "".join(c if c == ACUTE else next(zeichen) for c in soll)
+    return form
+
+
 # Formen, die für Anfänger irreführend sind
 WEG = {"друг|NOUN": {"друга"}, "мама|NOUN": {"ма", "мамів"}}
 # Verben, deren Formen pymorphy auf zwei Grundformen verteilt
@@ -82,7 +108,8 @@ def veraltet(form, g):
 
 def formen(lexeme, *need, ohne=(), gross=False):
     """Alle gebräuchlichen Formen mit den verlangten Merkmalen, betont, höchstens zwei."""
-    hits = [f for f in lexeme if set(need) <= grams(f.tag) and not set(ohne) & grams(f.tag)
+    kasus = {c for c, _, _ in CASES}
+    hits = [f for f in lexeme if set(need) <= grams(f.tag) | (set() if kasus & grams(f.tag) else {"nomn"}) and not set(ohne) & grams(f.tag)
             and not veraltet(f.word, grams(f.tag))]
     words = [f.word for f in hits]
     out = []
@@ -183,8 +210,12 @@ def lookup(lemma, wortart):
     def rang(p):
         g = grams(p.tag)
         name = bool(g & {"Name", "Surn", "Patr", "Geox"})
-        return ("Arch" in g, "Fixd" in g, name != (wortart == "PROPN"), not g & {"nomn", "infn"} and p.tag.POS in ("NOUN", "VERB"))
-    return min(cands, key=rang) if cands else None
+        return ("Arch" in g, "Fixd" in g, name != (wortart == "PROPN"), not g & {"nomn", "infn"} and bool(g & {c for c, _, _ in CASES} or p.tag.POS == "VERB") and p.tag.POS in ("NOUN", "VERB"))
+    if not cands:
+        return None
+    def voll(p):
+        return (lemma in TIERE and "anim" not in grams(p.tag), rang(p), not any("plur" in grams(f.tag) for f in p.lexeme))
+    return min(cands, key=voll)
 
 
 def eintrag(key):
@@ -197,6 +228,14 @@ def eintrag(key):
         if "Fixd" not in grams(parse.tag):
             e["tabellen"] = tabellen(parse, gross=lemma[:1].isupper())
     # Unveränderliche Wortarten brauchen keine Formen; ihr Fehlen ist kein Fehler
+    if key in NUR_SG:
+        for t in e["tabellen"]:
+            t["spalten"] = t["spalten"][:1]
+            for z in t["zeilen"]:
+                z["formen"] = z["formen"][:1]
+    if key in UNVERAENDERLICH:
+        e["tabellen"] = []
+        e["eigenschaften"].append(["Deklination", "unveränderlich"])
     korrigieren(key, e)
     return e, parse is not None or lemma.isdigit() or wortart in ("ADV", "ADP", "CONJ", "PART", "INTJ", "PRED")
 
@@ -210,14 +249,12 @@ def korrigieren(key, e):
             # Varianten: die erste gilt, bei рік die Endbetonung (роки́)
             i = w.rindex(ACUTE) if key == "рік|NOUN" else w.index(ACUTE)
             w = w[:i].replace(ACUTE, "") + ACUTE + w[i + 1:].replace(ACUTE, "")
-        if key == "Марко|PROPN":
-            w = w.replace(ACUTE, "")
         if stamm and ACUTE not in w:
             kurz = stamm.replace(ACUTE, "")
             if w.lower().startswith(kurz.lower()):
                 i = stamm.index(ACUTE)
                 w = w[:i] + ACUTE + w[i:]
-        return w
+        return richtig(key, w)
 
     def ohne_weg(varianten):
         # nur streichen, wenn eine andere Variante übrig bleibt

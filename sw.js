@@ -1,5 +1,5 @@
 // Netz zuerst, sonst Zwischenspeicher: Updates kommen an, offline bleibt alles lesbar.
-const CACHE = 'chytay-v2';
+const CACHE = 'chytay-v3';
 const FILES = ['./', 'index.html', 'app.css', 'app.js', 'manifest.webmanifest', 'data/texts.json', 'data/woerterbuch.json', 'icons/icon-180.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));

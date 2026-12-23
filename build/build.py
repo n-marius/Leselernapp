@@ -32,7 +32,7 @@ UPOS_CASE = {'n':'nomn','a':'accs','l':'loct','g':'gent','i':'ablt'}
 morph = pymorphy3.MorphAnalyzer(lang='uk')
 # Handkorrekturen, wo die automatische Betonung fehlt oder falsch ist
 AC = '\u0301'
-FIX = {f.replace("'", '', 0).replace('*', ''): f.replace('*', AC) for f in
+FIX = {f.replace('*', ''): f.replace('*', AC) for f in
        ['му*зика','му*зику','ко*штує','завжди*','це*ркви','дя*кую','за*раз','тому*','тіка*ють','пра*вий','юне*ско','за*ході','гав-га*в']}
 
 def stressed(w, lemma, pos, tag):

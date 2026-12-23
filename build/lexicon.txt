@@ -576,3 +576,119 @@
 прямо|Adv||direkt|
 інший|A||anderer|інший:m інша:f
 шукати|V|uv|suchen|шукати:inf
+# --- Märchen „Рукавичка“
+боятися|V|uv|sich fürchten|боятися:inf
+бігти|V|uv|laufen|біжу:1s:laufe
+ведмідь-набрідь|S|m|Bär Herumtreiber|
+вовчик-братик|S|m|Wölflein Brüderchen|
+ворона|S|f|Krähe|ворону:as
+вухо|S|n|Ohr|вуха:np/ap:Ohren
+гав|Interj||wau|
+гав-гав-гав|Interj||wau, wau, wau|
+голова|S|f|Kopf|голові:ls
+голодний|A||hungrig|голодна:f
+голос|S|m|Stimme|голоси:ap:Stimmen
+далі|Adv||weiter|
+двоє|Num||zwei, zu zweit|
+троє|Num||drei, zu dritt|
+четверо|Num||vier, zu viert|
+п'ятеро|Num||fünf, zu fünft|
+шестеро|Num||sechs, zu sechst|
+семеро|Num||sieben, zu siebt|
+дерево|S|n|Baum|дерево:as деревах:lp!:Bäumen
+дихати|V|uv|atmen|дихати:inf
+дивно|Adv||seltsam|
+добрий|A||gut|добра:f
+довгий|A||lang|довгі:p
+дім|S|m|Zuhause|дім:ns дому:gs!:Zuhause
+дрова|S|p|Brennholz|дрова:np/ap
+другий|A||zweiter|другу:f.a
+жабка-скрекотушка|S|f|Fröschlein Quakerin|
+жабка|S|f|Fröschlein|жабку:as
+живіт|S|m|Bauch|
+задоволений|A||zufrieden|задоволені:p
+зайчик-побігайчик|S|m|Häschen Springinsfeld|
+зайчик|S|m|Häschen|зайчика:as
+закривати|V|uv|schließen|закриває:3s:schließt
+заходити|V|uv|hereinkommen|заходь:imp!:komm rein
+згадувати|V|uv|sich erinnern|згадують:3p:erinnern sich an
+зелений|A||grün|зелена:f
+земля|S|f|Erde, Boden|землі:ls
+знаходити|V|uv|finden|знаходить:3s:findet
+зовсім|Adv||ganz, völlig|
+зуб|S|m|Zahn|зуби:np/ap:Zähne
+зупинятися|V|uv|anhalten|зупиняється:3s:bleibt stehen
+казка|S|f|Märchen|казку:as
+кабан-іклан|S|m|Wildschwein Hauer|
+короткий|A||kurz|короткий:m
+круглий|A||rund|кругла:f
+куток|S|m|Ecke|кутку:ls
+кущ|S|m|Strauch|кущі:np/ap:Sträucher кущах:lp!:Sträuchern
+кістка|S|f|Knochen|кістку:as
+лапа|S|f|Pfote|лапу:as
+лисичка-сестричка|S|f|Füchslein Schwesterchen|
+лізти|V|uv|kriechen, klettern|лізе:3s:kriecht
+ліс|S|m|Wald|ліс:ns/as лісу:ls
+літо|S|n|Sommer|літо:as
+м'яч|S|m|Ball|
+м'який|A||weich|м'яка:f
+мед|S|m|Honig|мед:ns/as
+мерзнути|V|uv|frieren|мерзнуть:3p:frieren
+мишка-шкряботушка|S|f|Mäuschen Kratzerin|
+мовчати|V|uv|schweigen|мовчать:3p:schweigen
+могти|V|uv|können|можуть:3p:können
+морква|S|f|Karotte|моркву:as
+мороз|S|m|Frost|
+місце|S|n|Platz|місце:ns місця:gs!:Platz
+надворі|Adv||draußen|
+надягати|V|uv|anziehen|надягає:3s:zieht an
+небо|S|n|Himmel|небі:ls
+новий|A||neu|нова:f
+нора|S|f|Loch (Bau)|нору:as
+нюхати|V|uv|schnuppern|нюхає:3s:schnuppert an
+один|Num||ein|одному:m.l:auf dem anderen одну:f.a:eine
+падати|V|uv|fallen|падає:3s:fällt
+пес|S|m|Hund|песику:vs:Hündchen псові:ds!:dem Hund
+по|Präp||durch|
+повернутися|V|v|sich umdrehen|повернутися:inf
+повільно|Adv||langsam|
+порожній|A||leer|порожній:m
+починатися|V|uv|beginnen|починається:3s:geht los
+просити|V|uv|bitten|прошу:1s:bitte
+пустити|V|v|lassen|пусти:imp!:lass rein пустіть:imp!:lasst rein
+під|Präp||unter|
+піч|S|f|Ofen|
+розповідати|V|uv|erzählen|розповідає:3s:erzählt
+рот|S|m|Maul, Mund|роті:ls
+рудий|A||rot (Fell)|руда:f
+рукавичка|S|f|Fäustling|рукавички:ap/np:Fäustlinge
+рухатися|V|uv|sich bewegen|рухається:3s:bewegt sich
+річка|S|f|Fluss|річку:as
+серце|S|n|Herz|
+сидіти|V|uv|sitzen|сидіти:inf
+співати|V|uv|singen|співає:3s:singt
+сніг|S|m|Schnee|сніг:ns/as снігом:is!:dem Schnee
+солодко|Adv||süß|
+спина|S|f|Rücken|спині:ls
+справді|Adv||wirklich|
+сумний|A||traurig|сумні:p
+теплий|A||warm|тепла:f теплу:f.a теплі:p
+тримати|V|uv|halten|тримати:inf
+тріщати|V|uv|knacken|тріщать:3p:knacken тріщить:3s:ächzt
+той|Pron||jener|ту:f.a:jene
+увесь|Pron||ganz|увесь:m
+унизу|Adv||unten|
+усміхатися|V|uv|lächeln|усміхається:3s:lächelt
+хатка|S|f|Häuschen|хатку:as
+хвіст|S|m|Schwanz|
+холодний|A||kalt|холодні:p
+хро-хро|Interj||grunz, grunz|
+хропіти|V|uv|schnarchen|хропе:3s:schnarcht
+цей|Pron||dieser|цій:f.l:diesem
+чути|V|uv|hören|чути:inf:(ist) zu hören
+шукати|V|uv|suchen|шукай:imp!:such
+вони|Pron||sie (Pl.)|їх:a:sie
+мій|Pron||mein|моє:n
+він|Pron||er|них:a:sie
+лапа|S|f|Pfote|лапа:ns
+око|S|n|Auge|очі:ap

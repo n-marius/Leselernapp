@@ -114,6 +114,20 @@ for _k, _f in {
 }.items():
     BETONT[_k] = f"{BETONT.get(_k, '')} {_f}".strip()
 
+# Ergänzungen aus dem Wiktionary-Abgleich (Artikel 05, 07)
+for _k, _f in {
+    "Торонто|PROPN": "торо́нта торо́нту торо́нтом торо́нті",
+    "виходити|VERB": "вихо́дити вихо́джу вихо́димо вихо́диш вихо́дите вихо́дить вихо́дять вихо́див вихо́дила вихо́дило вихо́дили",
+    "правий|ADJ": "пра́вому",
+    "пробувати|VERB": "про́бувати про́бував про́бувала про́бувало про́бували",
+    "роль|NOUN": "ро́лі ро́ле",
+    "саме|PRON": "са́ме",
+    "синій|ADJ": "си́ній",
+    "транспорт|NOUN": "тра́нспорт тра́нспорти тра́нспорту тра́нспортів тра́нспортові тра́нспортам тра́нспортом тра́нспортами тра́нспортах тра́нспорте",
+}.items():
+    BETONT[_k] = f"{BETONT.get(_k, '')} {_f}".strip()
+
+
 def richtig(key, form):
     """Geprüfte Betonung einsetzen, Groß- und Kleinschreibung der Vorlage behalten."""
     for soll in BETONT.get(key, "").split():

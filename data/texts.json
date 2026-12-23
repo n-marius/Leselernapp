@@ -1,5 +1,121 @@
-{"levels":[{"id":"a1.1","name":"A1.1","group":"A1","desc":"Erste Sätze: Nominativ, Präsens, viele internationale Wörter."},{"id":"a1.2","name":"A1.2","group":"A1","desc":"Folgt."},{"id":"a1.3","name":"A1.3","group":"A1","desc":"Folgt."},{"id":"a2","name":"A2","group":"A2","desc":"Folgt."},{"id":"b1","name":"B1","group":"B1","desc":"Folgt."}],
-"texts":[{"id":"demo","level":"a1.1","title":"Привіт!","titleDe":"Hallo!","tags":["Beispiel"],
-"blocks":[{"type":"p","tokens":[{"t":"Мене","s":"Мене́","k":"я|pron","m":"Akk.","i":"i1"}," ",{"t":"звати","k":"звати|v","i":"i1"}," ",{"t":"Олена","k":"Олена|name"},". ",{"t":"Я","k":"я|pron"}," ",{"t":"п'ю","k":"пити|v","de":"trinke","m":"1. Pers. Sg. Präsens"}," ",{"t":"каву","s":"ка́ву","k":"кава|n","m":"Akk. Sg."},"."]}],
-"idioms":{"i1":{"de":"ich heiße","info":"wörtlich: mich nennt man"}},
-"questions":[{"q":"Що п'є Олена?","options":["Каву","Чай","Сік","Воду"]},{"q":"Як її звати?","options":["Олена","Ірина","Софія","Марко"]}]}]}
+{
+ "levels": [
+  {
+   "id": "a1.1",
+   "name": "A1.1",
+   "group": "A1",
+   "desc": "Erste Sätze: Nominativ, Präsens, viele internationale Wörter."
+  },
+  {
+   "id": "a1.2",
+   "name": "A1.2",
+   "group": "A1",
+   "desc": "Folgt."
+  },
+  {
+   "id": "a1.3",
+   "name": "A1.3",
+   "group": "A1",
+   "desc": "Folgt."
+  },
+  {
+   "id": "a2",
+   "name": "A2",
+   "group": "A2",
+   "desc": "Folgt."
+  },
+  {
+   "id": "b1",
+   "name": "B1",
+   "group": "B1",
+   "desc": "Folgt."
+  }
+ ],
+ "texts": [
+  {
+   "id": "demo",
+   "level": "a1.1",
+   "title": "Привіт!",
+   "titleDe": "Hallo!",
+   "tags": [
+    "Beispiel"
+   ],
+   "blocks": [
+    {
+     "type": "p",
+     "tokens": [
+      {
+       "t": "Мене",
+       "s": "Мене́",
+       "k": "я|PRON",
+       "m": "Akk.",
+       "i": "i1",
+       "de": "mich"
+      },
+      " ",
+      {
+       "t": "звати",
+       "k": "звати|VERB",
+       "i": "i1",
+       "de": "nennen"
+      },
+      " ",
+      {
+       "t": "Олена",
+       "k": "Олена|PROPN",
+       "de": "Olena"
+      },
+      ". ",
+      {
+       "t": "Я",
+       "k": "я|PRON",
+       "de": "ich"
+      },
+      " ",
+      {
+       "t": "п'ю",
+       "k": "пити|VERB",
+       "de": "trinke",
+       "m": "1. Pers. Sg. Präsens"
+      },
+      " ",
+      {
+       "t": "каву",
+       "s": "ка́ву",
+       "k": "кава|NOUN",
+       "m": "Akk. Sg.",
+       "de": "den Kaffee"
+      },
+      "."
+     ]
+    }
+   ],
+   "idioms": {
+    "i1": {
+     "de": "ich heiße",
+     "info": "wörtlich: mich nennt man"
+    }
+   },
+   "questions": [
+    {
+     "q": "Що п'є Олена?",
+     "options": [
+      "Каву",
+      "Чай",
+      "Сік",
+      "Воду"
+     ]
+    },
+    {
+     "q": "Як її звати?",
+     "options": [
+      "Олена",
+      "Ірина",
+      "Софія",
+      "Марко"
+     ]
+    }
+   ]
+  }
+ ]
+}

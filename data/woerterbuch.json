@@ -1,0 +1,90 @@
+{
+ "я|PRON": {
+  "lemma": "я",
+  "betont": "я",
+  "wortart": "Pronomen",
+  "eigenschaften": [
+   [
+    "Typ",
+    "Personalpronomen"
+   ]
+  ],
+  "tabellen": []
+ },
+ "звати|VERB": {
+  "lemma": "звати",
+  "betont": "звати",
+  "wortart": "Verb",
+  "eigenschaften": [
+   [
+    "Aspekt",
+    "unvollendet"
+   ]
+  ],
+  "tabellen": []
+ },
+ "Олена|PROPN": {
+  "lemma": "Олена",
+  "betont": "Олена",
+  "wortart": "Eigenname",
+  "eigenschaften": [
+   [
+    "Geschlecht",
+    "feminin"
+   ]
+  ],
+  "tabellen": []
+ },
+ "пити|VERB": {
+  "lemma": "пити",
+  "betont": "пити",
+  "wortart": "Verb",
+  "eigenschaften": [
+   [
+    "Aspekt",
+    "unvollendet"
+   ]
+  ],
+  "tabellen": []
+ },
+ "кава|NOUN": {
+  "lemma": "кава",
+  "betont": "кава",
+  "wortart": "Substantiv",
+  "eigenschaften": [
+   [
+    "Geschlecht",
+    "feminin"
+   ],
+   [
+    "Belebtheit",
+    "unbelebt"
+   ]
+  ],
+  "tabellen": [
+   {
+    "titel": "Deklination",
+    "spalten": [
+     "Singular",
+     "Plural"
+    ],
+    "zeilen": [
+     {
+      "name": "Nominativ",
+      "formen": [
+       "ка́ва",
+       "ка́ви"
+      ]
+     },
+     {
+      "name": "Akkusativ",
+      "formen": [
+       "ка́ву",
+       "ка́ви"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

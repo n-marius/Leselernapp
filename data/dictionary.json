@@ -1,5 +1,0 @@
-{"я|pron":{"lemma":"я","pos":"pron","de":"ich","info":"Personalpronomen"},
-"звати|v":{"lemma":"звати","pos":"v","de":"rufen, nennen","info":"unvollendet"},
-"Олена|name":{"lemma":"Олена","pos":"name","de":"Olena","info":"Vorname"},
-"пити|v":{"lemma":"пити","pos":"v","de":"trinken","info":"unvollendet"},
-"кава|n":{"lemma":"кава","s":"ка́ва","pos":"n","de":"der Kaffee","info":"feminin","tables":[{"title":"Deklination","cols":["Singular","Plural"],"rows":[["Nominativ","ка́ва","ка́ви"],["Akkusativ","ка́ву","ка́ви"]]}]}}

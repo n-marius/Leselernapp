@@ -1,0 +1,274 @@
+# Grundform|Wortart|Genus/Aspekt|Deutsch|Form:Merkmale[:Deutsch] ...
+привіт|Interj||hallo
+я|Pron||ich|я:n мене:a:mich
+ти|Pron||du|ти:n тебе:a/g:dich
+він|Pron||er|він:n його:a:ihn
+вона|Pron||sie|вона:n
+ми|Pron||wir|ми:n
+ви|Pron||ihr, Sie|ви:n вас:a/g:euch
+вони|Pron||sie (Pl.)|
+це|Pron||das (ist)|
+мій|Pron||mein|мій:m моя:f:meine мої:p:meine
+ваш|Pron||euer, Ihr|ваш:m ваша:f:Ihre
+наш|Pron||unser|наша:f:unsere
+його|Pron|poss|sein|
+такий|Pron||so ein, so|такий:m
+весь|Pron||ganz|вся:f:die ganze
+все|Pron||alles|
+кожний|Pron||jeder|кожна:f:jede
+по-своєму|Adv||auf eigene Art|
+хто|Pron||wer|
+що|Pron||was|
+ніхто|Pron||niemand|
+який|Pron||welcher, was für ein|який:m:was für ein яка:f:was für eine
+Анна|Name|f|Anna|
+Марко|Name|m|Marko|
+Борщик|Name|m|Borschtschyk (Katername)|
+Київ|Name|m|Kyjiw|Київ:n/a Києві:l
+Львів|Name|m|Lwiw|Львів:n/a Львові:l
+Україна|Name|f|Ukraine|Україна:n Україні:l України:g
+Дніпро|Name|m|Dnipro|
+ЮНЕСКО|Name|n|UNESCO|
+Арсенальна|Name|f|Arsenalna (Metrostation)|
+Майдан|Name|m|Maidan (Platz)|
+Незалежність|S|f|Unabhängigkeit|Незалежності:gs
+Сонце|Name|n|„Sonne“ (Café)|
+Ринок|Name|m|Rynok (Marktplatz)|
+звати|V|uv|nennen, heißen|звати:inf
+бути|V|uv|sein, es gibt|є:3s:ist, gibt будь:imp:sei
+жити|V|uv|leben, wohnen|жити:inf живу:1s:wohne живе:3s:wohnt
+любити|V|uv|lieben, gern haben|люблю:1s:mag любить:3s:mag
+спати|V|uv|schlafen|спати:inf спить:3s:schläft
+розуміти|V|uv|verstehen|розуміти:inf розуміє:3s:versteht
+хотіти|V|uv|wollen|хочу:1s:will хоче:3s:will хочете:2p:wollen (Sie)
+коштувати|V|uv|kosten|коштує:3s:kostet
+іти|V|uv|gehen|іде:3s:geht йде:3s:geht йдемо:1p:gehen
+губити|V|uv|verlieren|губить:3s:verliert
+лежати|V|uv|liegen|лежить:3s:liegt
+бігти|V|uv|laufen|біжить:3s:läuft
+бачити|V|uv|sehen|бачить:3s:sieht бачу:1s:sehe
+відповідати|V|uv|antworten|відповідає:3s:antwortet
+стрибати|V|uv|springen, hüpfen|стрибає:3s:hüpft
+гавкати|V|uv|bellen|гавкає:3s:bellt
+тікати|V|uv|fliehen|тікають:3p:laufen davon
+брати|V|uv|nehmen|бере:3s:nimmt
+називатися|V|uv|heißen|називається:3s:heißt
+їхати|V|uv|fahren|їхати:inf їду:1s:fahre їде:3s:fährt їдемо:1p:fahren
+приїхати|V|v|(an)kommen|приїхати:inf
+стояти|V|uv|stehen|стоїть:3s:steht стоять:3p:stehen
+читати|V|uv|lesen|читаю:1s:lese читають:3p:lesen
+слухати|V|uv|hören, zuhören|слухаю:1s:höre слухають:3p:hören
+дивитися|V|uv|schauen, ansehen|дивлюся:1s:schaue дивимося:1p:schauen дивляться:3p:schauen дивись:imp:schau mal
+гуляти|V|uv|spazieren|гуляємо:1p:spazieren
+їсти|V|uv|essen|їмо:1p:essen
+прокидатися|V|uv|aufwachen|прокидаюся:1s:wache auf
+пити|V|uv|trinken|пити:inf п'ю:1s:trinke
+снідати|V|uv|frühstücken|снідаю:1s:frühstücke
+обідати|V|uv|zu Mittag essen|обідаю:1s:esse zu Mittag
+писати|V|uv|schreiben|пишу:1s:schreibe
+вивчати|V|uv|lernen, studieren|вивчаю:1s:lerne
+говорити|V|uv|sprechen|говоримо:1p:reden
+сміятися|V|uv|lachen|сміємося:1p:lachen
+готувати|V|uv|kochen, zubereiten|готую:1s:koche готує:3s:kocht
+дзвонити|V|uv|anrufen|дзвонить:3s:ruft an
+робити|V|uv|machen|робиш:2s:machst
+лягати|V|uv|sich hinlegen|лягаю:1s:lege mich
+казати|V|uv|sagen|кажу:1s:sage каже:3s:sagt
+поспішати|V|uv|sich beeilen|поспішати:inf
+знати|V|uv|wissen, kennen|знає:3s:weiß
+показувати|V|uv|zeigen|показує:3s:zeigt
+сидіти|V|uv|sitzen|сидимо:1p:sitzen
+чекати|V|uv|warten|чекає:3s:wartet
+студент|S|m|Student|студент:ns студенти:np:Studenten
+студентка|S|f|Studentin|
+місто|S|n|Stadt|місто:ns/as
+столиця|S|f|Hauptstadt|
+друг|S|m|Freund|друг:ns друзі:np:Freunde
+програміст|S|m|Programmierer|
+кава|S|f|Kaffee|кава:ns каву:as
+чай|S|m|Tee|чай:ns/as
+кафе|S|n|Café|кафе:ns/as/ls
+музика|S|f|Musik|музика:ns музику:as
+музикант|S|m|Musiker|музиканти:np
+справа|S|f|Sache, Angelegenheit|справи:np
+квартира|S|f|Wohnung|
+кімната|S|f|Zimmer|кімната:ns кімнаті:ls
+кухня|S|f|Küche|
+ванна|S|f|Bad|
+стіл|S|m|Tisch|стіл:ns столі:ls
+стілець|S|m|Stuhl|
+диван|S|m|Sofa|диван:ns дивані:ls
+ліжко|S|n|Bett|
+лампа|S|f|Lampe|
+телефон|S|m|Telefon, Handy|телефон:ns/as
+комп'ютер|S|m|Computer|
+стіна|S|f|Wand|стіні:ls
+фото|S|n|Foto|
+сім'я|S|f|Familie|
+тато|S|m|Papa|
+мама|S|f|Mama|
+брат|S|m|Bruder|
+кіт|S|m|Kater, Katze|
+субота|S|f|Samstag|
+неділя|S|f|Sonntag|
+день|S|m|Tag|
+тістечко|S|n|Törtchen, Gebäck|тістечко:ns/as
+молоко|S|n|Milch|
+цукор|S|m|Zucker|
+пиріг|S|m|Kuchen|
+гривня|S|f|Hrywnja|гривень:gp
+картка|S|f|Karte|карткою:is
+зима|S|f|Winter|
+ліс|S|m|Wald|лісі:ls
+дід|S|m|Opa, alter Mann|
+дідусь|S|m|Opa|
+бабуся|S|f|Oma|
+рукавичка|S|f|Fäustling, Handschuh|рукавичка:ns рукавичку:as рукавичці:ls
+сніг|S|m|Schnee|снігу:ls
+мишка|S|f|Mäuschen|
+жабка|S|f|Fröschlein|
+зайчик|S|m|Häschen|
+лисичка|S|f|Füchslein|
+вовк|S|m|Wolf|
+кабан|S|m|Wildschwein|
+ведмідь|S|m|Bär|
+пес|S|m|Hund|
+звір|S|m|Tier|звірі:np:Tiere
+хатка|S|f|Häuschen|хатка:ns хатці:ls
+річка|S|f|Fluss|
+берег|S|m|Ufer|
+метро|S|n|U-Bahn|метро:ns/ls
+станція|S|f|Station|
+метр|S|m|Meter|метрів:gp
+ескалатор|S|m|Rolltreppe|
+людина|S|f|Mensch|люди:np:Menschen
+центр|S|m|Zentrum|центрі:ls
+площа|S|f|Platz|площа:ns площі:ls
+турист|S|m|Tourist|туристи:np
+морозиво|S|n|Eis|морозиво:ns/as
+вода|S|f|Wasser|воду:as
+каша|S|f|Brei|
+хліб|S|m|Brot|
+масло|S|n|Butter|
+університет|S|m|Universität|університет:ns/as університеті:ls
+лекція|S|f|Vorlesung|лекції:ap:Vorlesungen
+історія|S|f|Geschichte|історію:as
+мова|S|f|Sprache|мову:as
+вечеря|S|f|Abendessen|вечерю:as
+фільм|S|m|Film|фільм:ns/as
+книга|S|f|Buch|книгу:as
+суп|S|m|Suppe|
+борщ|S|m|Borschtsch|борщ:ns/as
+традиція|S|f|Tradition|
+буряк|S|m|Rote Bete|
+капуста|S|f|Kohl|
+картопля|S|f|Kartoffeln|
+морква|S|f|Karotten|
+цибуля|S|f|Zwiebel|
+помідор|S|m|Tomate|помідори:np:Tomaten
+м'ясо|S|n|Fleisch|
+квасоля|S|f|Bohnen|
+родина|S|f|Familie|
+сметана|S|f|saure Sahne|
+часник|S|m|Knoblauch|
+культура|S|f|Kultur|
+рік|S|m|Jahr|року:gs
+список|S|m|Liste|списку:ls
+вихідні|S|p|Wochenende|вихідні:np
+захід|S|m|Westen|заході:ls
+будинок|S|m|Haus|будинки:np:Häuser
+вулиця|S|f|Straße|вулиці:np:Straßen
+церква|S|f|Kirche|церкви:np:Kirchen
+кав'ярня|S|f|Café|кав'ярні:np/ls:Cafés
+ратуша|S|f|Rathaus|
+театр|S|m|Theater|
+офіціант|S|m|Kellner|
+легенда|S|f|Legende|
+гарний|A||schön|гарний:m гарна:f гарне:n гарні:p
+великий|A||groß|великий:m велика:f велике:n великі:p
+маленький|A||klein|маленька:f маленьке:n
+добрий|A||gut|добрий:m.n/m.a
+лимонний|A||Zitronen-|лимонний:m
+зелений|A||grün|зелений:m.n/m.a
+смачний|A||lecker|смачний:m.n/m.a смачного:m.g:Leckeres
+старий|A||alt|старе:n старі:p
+широкий|A||breit|широка:f
+вузький|A||eng, schmal|вузькі:p
+лівий|A||link|лівий:m
+правий|A||recht|правий:m
+глибокий|A||tief|глибока:f
+головний|A||Haupt-|головна:f
+червоний|A||rot|червоний:m
+український|A||ukrainisch|український:m
+спеціальний|A||speziell|спеціальному:m.l
+англійський|A||englisch|англійську:f.a
+оперний|A||Opern-|оперний:m
+один|Num||ein|одна:f:eine
+двісті|Num||zweihundert|
+дуже|Adv||sehr|
+добре|Adv||gut|
+теж|Adv||auch|
+зараз|Adv||jetzt|
+тут|Adv||hier|
+там|Adv||dort|
+вдома|Adv||zu Hause|
+додому|Adv||nach Hause|
+іноді|Adv||manchmal|
+погано|Adv||schlecht|
+так|Part||ja, so|
+ні|Part||nein|
+не|Part||nicht|
+ось|Part||hier (ist)|
+ж|Part||doch, ja|
+ще|Adv||noch|
+тоді|Adv||dann|
+потім|Adv||danach, dann|
+тепер|Adv||jetzt, nun|
+звичайно|Adv||natürlich|
+разом|Adv||zusammen|
+скільки|Adv||wie viel|
+холодно|Adv||kalt|
+тісно|Adv||eng|
+раптом|Adv||plötzlich|
+швидко|Adv||schnell|
+дешево|Adv||billig|
+приблизно|Adv||ungefähr|
+довго|Adv||lange|
+глибоко|Adv||tief|
+завжди|Adv||immer|
+увечері|Adv||abends|
+вдень|Adv||tagsüber|
+вранці|Adv||morgens|
+рано|Adv||früh|
+пізно|Adv||spät|
+спочатку|Adv||zuerst|
+знову|Adv||wieder|
+цікаво|Adv||interessant|
+легко|Adv||leicht|
+просто|Adv||einfach|
+сьогодні|Adv||heute|
+завтра|Adv||morgen|
+всюди|Adv||überall|
+смачно|Adv||lecker|
+як|Adv||wie|
+де|Adv||wo|
+можна|Pred||man darf, kann|
+треба|Pred||man muss|
+а|Konj||und, aber|
+і|Konj||und|
+але|Konj||aber|
+або|Konj||oder|
+чи|Konj||oder|
+тому|Adv||deshalb|
+в|Präp||in|
+у|Präp||in; bei|
+на|Präp||auf, an, in|
+з|Präp||aus, von, seit|
+до|Präp||zu, bis|
+добраніч|Interj||gute Nacht|
+дякувати|V|uv|danken|дякую:1s:danke
+ласка|S|f|Güte|
+гав-гав|Interj||wau, wau|
+ой|Interj||oh|
+ну|Interj||na|
+навіть|Adv||sogar|

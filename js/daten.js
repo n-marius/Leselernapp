@@ -18,9 +18,15 @@ export async function ladeText(id) {
   if (!texte.has(id)) texte.set(id, { ...t, ...await json(adresse(t)) });
   return texte.get(id);
 }
+const dialoge = new Map();
+const dialogAdresse = d => `data/dialoge/${encodeURIComponent(d.id)}.json?v=${d.v}`;
+export async function ladeDialog(id) {
+  if (!dialoge.has(id)) dialoge.set(id, await json(dialogAdresse(DB.dialogs.find(d => d.id === id))));
+  return dialoge.get(id);
+}
 /** Alle Texte für das Lesen ohne Netz in den Zwischenspeicher holen (macht der Service Worker). */
 export async function vorladen() {
-  for (const u of ['data/texts.json', woerterbuch(), ...DB.texts.map(adresse)]) try { await fetch(u); } catch { return; }
+  for (const u of ['data/texts.json', woerterbuch(), ...DB.texts.map(adresse), ...(DB.dialogs || []).map(dialogAdresse)]) try { await fetch(u); } catch { return; }
 }
 
 export const entry = k => DICT[k] || { lemma: bare(k), wortart: '', eigenschaften: [], tabellen: [] };

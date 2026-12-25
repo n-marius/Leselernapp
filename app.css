@@ -188,4 +188,24 @@ body[data-theme=grey],body[data-theme=black]{--orange:#f0a04b}
 .knoepfe{margin-top:18px}
 .fehler{list-style:none;margin:18px 0;font:19px var(--buch)}.fehler li{display:flex;justify-content:center;gap:16px;padding:6px 0}.fehler s{color:var(--muted)}
 
+/* Dialoge */
+.dialoge{list-style:none;margin-top:8px}.dialoge li{border-bottom:1px solid var(--line)}.dialoge a{display:block;padding:14px 0}
+.dialoge strong{display:block;font:600 21px/1.25 var(--buch)}.dialoge span{color:var(--muted)}.dialoge p{margin:4px 0}.dialoge em{font-style:normal;font-size:13px;color:var(--muted)}
+.gespraech{height:100%;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.gespraech .stage{display:flex;flex-direction:column;padding:0;touch-action:auto}
+.gespraech .bar button:disabled{opacity:.3}
+.verlauf{position:relative;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:8px max(var(--rand),calc(50% - 320px)) 40vh;display:flex;flex-direction:column;gap:10px;font:var(--fs)/var(--lh) var(--ff)}
+.verlauf>*{flex:none}
+.lage-de{font:14px/1.45 var(--sans);color:var(--muted);text-align:center;margin-bottom:8px}
+.rede{align-self:flex-start;display:flex;align-items:flex-end;max-width:88%;padding:8px 14px;border-radius:18px 18px 18px 5px;background:var(--flaeche);overflow-wrap:anywhere}
+.rede.ich{align-self:flex-end;border-radius:18px 18px 5px 18px;background:color-mix(in srgb,var(--akzent) 13%,var(--bg))}
+.rede .ton{flex:none;width:34px;height:34px;display:grid;place-items:center;color:var(--muted);margin:0 -8px -3px 4px}.ton .ic{width:18px}
+.wahl{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.antwort{display:flex;align-items:stretch;border:2px solid var(--line);border-radius:15px;overflow-wrap:anywhere}
+.antwort p{flex:1;min-width:0;padding:8px 14px}
+.antwort button{flex:none;width:52px;display:grid;place-items:center;border-left:1px solid var(--line);color:var(--akzent)}
+.antwort.no{border-color:#d0383c;background:color-mix(in srgb,#d0383c 14%,var(--bg))}.antwort.no button{opacity:.3}
+.schluss{text-align:center;font:16px/1.45 var(--sans);padding-top:20px}.schluss h2{font:600 30px var(--buch);margin-bottom:6px}
+.frisch{animation:auf .25s ease-out}
+
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

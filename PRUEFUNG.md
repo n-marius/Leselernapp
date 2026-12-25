@@ -11,6 +11,8 @@ Gilt für jeden neuen oder geänderten Text und Dialog (Vorgabe Marius); für Di
      Nach `у, в, до, з` stehen Pronomen im Genitiv (`ме́не, те́бе`).
    - Wortgruppen nur nach der Regel in `STUFEN.md`; Stufe eingehalten, Hinweise des Builds abgearbeitet.
    - Handlung schlüssig, Namen, Orte und Tatsachen über alle Kapitel hinweg gleich; Artikel gegen die Quellen geprüft.
+   - Verdeckte Fehler: maskuline Akkusative, die wie der Nominativ aussehen (`хочу чай<as>`), `вас` als „Sie/Ihnen“ statt „euch“,
+     `з` als „mit/aus/seit“, gleichlautende Wörter (`друга` = Freund oder zweite). Der Build erkennt sie nicht.
    - Betonung jeder mehrsilbigen Form. Namen und Ortsnamen besonders.
    - Fragen: genau eine richtige Antwort, aus dem Text belegbar.
    - Schreibübungen (`Ü` in der Ausgabe): Regeln in `SCHREIBEN.md`. Jede Lücke auf andere sinnvolle Wörter prüfen

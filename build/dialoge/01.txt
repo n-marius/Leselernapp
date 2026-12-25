@@ -7,57 +7,57 @@ lage: Es ist Mittag. Du kommst allein in ein kleines Restaurant und hast Hunger.
 partner: Оксана | Kellnerin
 
 == ankunft
-< Добрий день! У нас є вільний столик біля вікна і вільний столик надворі. Де ви хочете сидіти?
+< Добрий день! У нас<g:uns> є вільний столик біля вікна і вільний столик надворі. Де ви<:Sie> хочете сидіти?
 + Біля вікна, будь^1 ласка^1. -> karte [platz=fenster]
   < Так. Там тепло, і там багато світла.
 + А можна сидіти надворі? -> karte [platz=draussen]
   < Звичайно! Сьогодні сонце<:die Sonne> і дуже тепло.
-+ А де у вас тихо? -> ecke
-  < Тихо в кутку. Там один маленький столик.
-- Дякую, тут дуже смачно! !kontext Man ist gerade angekommen und hat noch nichts gegessen.
++ А де у вас<g:Ihnen> тихо? -> ecke
+  < Тихо в кутку. Там один<:ein> маленький столик.
+- Так, столик біля вікна вільний. !rolle Ob ein Tisch frei ist, weiß und sagt die Kellnerin; gefragt ist, wo der Gast sitzen will.
 
 == ecke
-< Ось тут, у кутку, є маленький столик. Вам тут добре?
+< Ось тут, у<:in> кутку, є маленький столик. Вам<:Ihnen> тут добре?
 + Так, тут дуже добре. -> karte [platz=ecke]
   < Я рада. Тут завжди тихо.
 + А є вільний столик біля вікна? -> karte [platz=fenster]
   < Так, є. Ось він, тут квіти.
 + Тоді я хочу сидіти надворі. -> karte [platz=draussen]
   < Добре. Надворі також є вільний столик.
-- Ось ваш столик тут. !rolle Das sagt die Kellnerin, nicht der Gast.
+- Ось ваш<:Ihr> столик тут. !rolle Das sagt die Kellnerin, nicht der Gast.
 
 == karte
-< Ось наше меню. Що ви хочете пити?
-+ Я хочу сік, будь^1 ласка^1. -> saft [trinken=saft]
-  < Чудово. У нас свіжий сік.
-+ Я хочу чай. -> tee [trinken=tee]
+< Ось наше меню. Що ви<:Sie> хочете пити?
++ Я хочу сік<as>, будь^1 ласка^1. -> saft [trinken=saft]
+  < Чудово. У нас<g:uns> свіжий сік.
++ Я хочу чай<as>. -> tee [trinken=tee]
   < Звичайно, чай.
 + Тільки воду, будь^1 ласка^1. -> wasser [trinken=wasser]
   < Звичайно, вода.
 - Дякую, сік дуже смачний. !kontext Es wurde noch nichts serviert.
 
 == saft
-< Ви хочете великий сік чи маленький?
-+ Великий, я дуже хочу пити. -> essen
-  < Великий сік, добре. Я несу.
-+ Маленький, дякую. -> essen
+< Ви<:Sie> хочете великий<m.a> сік<as> чи маленький<m.a>?
++ Великий<m.a>, я дуже хочу пити. -> essen
+  < Великий сік, добре. Я несу<:bringe>.
++ Маленький<m.a>, дякую. -> essen
   < Так, маленький сік.
-+ А сік свіжий? -> essen
-  < Так, дуже свіжий. Я несу великий.
-- Сік, дякую. !frage Der Saft ist schon bestellt, gefragt ist die Größe.
++ А скільки коштує великий? -> essen
+  < Тільки 50. Я несу<:bringe> великий<m.a>.
+- Так, я дуже люблю сік<as>. !bezug „Ja“ auf eine Entweder-oder-Frage; gefragt ist die Größe, nicht ob man Saft mag.
 
 == tee
-< Який чай ви хочете: чорний чи зелений?
-+ Зелений, дякую. -> essen
+< Який<m.a> чай<as> ви<:Sie> хочете: чорний<m.a> чи зелений<m.a>?
++ Зелений<m.a>, дякую. -> essen
   < Чудово, зелений чай. Він дуже гарячий.
-+ Чорний, і цукор теж. -> essen
++ Чорний<m.a>, і цукор<as> теж. -> essen
   < Чорний чай і цукор, добре.
-+ А який чай у вас смачний? -> essen
-  < Зелений. Я несу зелений чай.
-- Чай, дякую. !frage Der Tee ist schon bestellt, gefragt ist die Sorte.
++ А який чай у вас<g:Ihnen> смачний? -> essen
+  < Зелений. Я несу<:bringe> зелений<m.a> чай<as>.
+- Ні, я не хочу каву. !frage Kaffee hat niemand angeboten, gefragt ist die Teesorte.
 
 == wasser
-< Ви хочете холодну воду чи теплу?
+< Ви<:Sie> хочете холодну воду чи теплу?
 + Холодну, дякую. -> essen
   < Добре. Надворі тепло, а вода холодна.
 + Теплу, якщо можна. -> essen
@@ -67,121 +67,121 @@ partner: Оксана | Kellnerin
 - Ось ваша холодна вода. !rolle Das sagt die Bedienung beim Servieren, nicht der Gast.
 
 == essen
-< А що ви замовляєте? Сьогодні в меню є свіжий борщ, смачна риба і картопля з<:mit> м'ясом.
-+ Я хочу борщ, будь^1 ласка^1. -> borschtsch_1 [essen=borschtsch]
+< А що ви<:Sie> замовляєте? Сьогодні в меню є свіжий борщ, смачна риба і картопля з<:mit> м'ясом.
++ Я хочу борщ<as>, будь^1 ласка^1. -> borschtsch_1 [essen=borschtsch]
   < Дуже добре. Наш борщ тут дуже смачний, його готує моя мама.
 + Тоді я замовляю рибу. -> fisch_1 [essen=fisch]
-  < Чудово, ви замовляєте рибу.
+  < Чудово, ви<:Sie> замовляєте рибу.
 + А що тут смачне? -> empfehlung
   < Тут усе смачне. Але картопля з<:mit> м'ясом дуже добра.
-- Сік, дякую. !frage Antwortet auf die Frage nach dem Getränk, gefragt ist nach dem Essen.
+- Сьогодні у нас<g:uns> є свіжа риба. !rolle So stellt die Bedienung das Essen vor, nicht der Gast.
 
 == empfehlung
-< Ви їсте м'ясо?
+< Ви<:Sie> їсте м'ясо<as>?
 + Так, тоді картоплю з<:mit> м'ясом. -> fleisch_1 [essen=fleisch]
   < Чудово. Це дуже смачно.
-+ Ні. Тоді борщ без м'яса. -> borschtsch_1 [essen=borschtsch]
++ Ні. Тоді борщ<as> без м'яса. -> borschtsch_1 [essen=borschtsch]
   < Звичайно, борщ без м'яса. Це теж смачно.
 + Краще рибу, будь^1 ласка^1. -> fisch_1 [essen=fisch]
   < Добре, тоді риба.
 - Так, м'ясо дуже м'яке. !kontext Es wurde noch kein Essen serviert.
 
 == borschtsch_1
-< Ви хочете ще сметану і свіжий хліб?
-+ Так, і сметану, і хліб. -> borschtsch_2
+< Ви<:Sie> хочете ще сметану і свіжий<m.a> хліб<as>?
++ Так, і сметану, і хліб<as>. -> borschtsch_2
   < Чудово, сметана і свіжий хліб.
-+ Тільки хліб, дякую. -> borschtsch_2
++ Тільки хліб<as>, дякую. -> borschtsch_2
   < Так, тільки хліб.
 + Дякую, тільки сметану. -> borschtsch_2
   < Добре, сметана вже тут.
-- Борщ, дякую. !frage Der Borschtsch ist schon bestellt, gefragt ist nach den Beilagen.
+- Так, я несу<:bringe> сметану і хліб<as>. !rolle Die Beilagen bringt die Bedienung, nicht der Gast.
 
 == borschtsch_2
 < Ось ваша риба. Смачного!
-+ Це не моє. Я чекаю на борщ. -> borschtsch_3
++ Це не моє. Я чекаю на<:auf> борщ<as>. -> borschtsch_3
   < Ой, так, борщ! Ось він, гарячий.
-+ Але я хочу борщ, а не рибу. -> borschtsch_3
-  < Ой! Ця риба не ваша. Зараз я несу борщ.
-+ Нічого, риба теж добре. -> borschtsch_3 [essen=fisch]
++ Але я хочу борщ<as>, а не рибу. -> borschtsch_3
+  < Ой! Ця риба не ваша. Зараз я несу<:bringe> борщ<as>.
++ Нічого<:macht nichts>, риба теж добре. -> borschtsch_3 [essen=fisch]
   < Дякую! Тоді їжте рибу. Вона дуже свіжа.
 - Дякую, гарний борщ! !kontext Serviert wurde gerade Fisch, kein Borschtsch.
 
 == borschtsch_3
-< {essen=borschtsch} Як вам борщ? Все добре?
-< {essen=fisch} Як вам риба? Все добре?
+< {essen=borschtsch} Як вам<:Ihnen> борщ? Все добре?
+< {essen=fisch} Як вам<:Ihnen> риба? Все добре?
 + Дуже смачно, дякую! -> woher
   < Я дуже рада!
 + Смачно, але дуже гаряче. -> woher
-  < {essen=borschtsch} Нехай борщ трохи стоїть.
-  < {essen=fisch} Нехай риба трохи лежить.
-+ Добре. А можна ще хліб? -> woher
+  < {essen=borschtsch} Нехай<:soll> борщ трохи стоїть.
+  < {essen=fisch} Нехай<:soll> риба трохи лежить.
++ Добре. А можна ще хліб<as>? -> woher
   < Звичайно, ось ще хліб.
-- Я ще чекаю на борщ. !kontext Das Essen steht schon auf dem Tisch.
+- Я ще чекаю на<:auf> борщ<as>. !kontext Das Essen steht schon auf dem Tisch.
 
 == fisch_1
-< А що ви хочете: салат<as> чи картоплю?
-+ Я хочу салат, будь^1 ласка^1. -> fisch_2 [beilage=salat]
+< А що ви<:Sie> хочете: салат<as> чи картоплю?
++ Я хочу салат<as>, будь^1 ласка^1. -> fisch_2 [beilage=salat]
   < Чудово, салат і помідори. Це смачно.
 + Картоплю, дякую. -> fisch_2 [beilage=kartoffel]
   < Добре, картопля тепла і смачна.
-+ А який у вас салат? -> fisch_2 [beilage=salat]
-  < Зелений салат і помідори. Я несу салат.
-- Рибу, дякую. !frage Der Fisch ist schon bestellt, gefragt ist nach der Beilage.
++ А який у вас<g:Ihnen> салат? -> fisch_2 [beilage=salat]
+  < Зелений салат і помідори. Я несу<:bringe> салат<as>.
+- Ні, риба вже на<:auf> столі. !kontext Der Fisch ist erst bestellt und noch nicht serviert; gefragt ist nach der Beilage.
 
 == fisch_2
 < Ой, свіжої риби вже немає. Є тільки борщ, картопля з<:mit> м'ясом і салат.
-+ Нічого, тоді борщ. -> fisch_3 [essen=borschtsch]
-  < Так, борщ уже йде.
++ Нічого<:macht nichts>, тоді борщ<as>. -> fisch_3 [essen=borschtsch]
+  < Так, борщ уже йде<:kommt>.
 + Тоді картоплю з<:mit> м'ясом. -> fisch_3 [essen=fleisch]
   < Добре, це теж дуже смачно.
-+ Тоді тільки великий салат. -> fisch_3 [essen=salat]
++ Тоді тільки великий<m.a> салат<as>. -> fisch_3 [essen=salat]
   < Звичайно. Великий салат і хліб.
 - Добре, тоді велику рибу. !kontext Gerade wurde gesagt, dass es keinen Fisch mehr gibt.
 
 == fisch_3
-< {essen=borschtsch} Ось ваш борщ.
+< {essen=borschtsch} Ось ваш<:Ihr> борщ.
 < {essen=fleisch} Ось ваша картопля з<:mit> м'ясом.
-< {essen=salat} Ось ваш великий салат.
-< {beilage=salat;essen=borschtsch,fleisch} І ваш маленький салат.
-< Вам ще щось треба?
+< {essen=salat} Ось ваш<:Ihr> великий салат.
+< {beilage=salat;essen=borschtsch,fleisch} І ваш<:Ihr> маленький салат.
+< Вам<:Ihnen> ще щось треба?
 + Ні, все добре, дякую. -> woher
   < Добре. Тоді смачного!
-+ Так, ще хліб, будь^1 ласка^1. -> woher
++ Так, ще хліб<as>, будь^1 ласка^1. -> woher
   < Ось хліб. Він дуже свіжий.
 + А можна ще воду? -> woher
   < Звичайно, ось вода.
-- Так, ось ваш хліб. !rolle Das Brot bringt die Bedienung, nicht der Gast.
+- Так, ось ваш<:Ihr> хліб. !rolle Das Brot bringt die Bedienung, nicht der Gast.
 
 == fleisch_1
-< Ви хочете також наш свіжий салат?
-+ Так, маленький салат. -> fleisch_2 [beilage=salat]
+< Ви<:Sie> хочете також наш<m.a> свіжий<m.a> салат<as>?
++ Так, маленький<m.a> салат<as>. -> fleisch_2 [beilage=salat]
   < Звичайно, маленький салат.
-+ Ні, тільки картоплю і м'ясо. -> fleisch_2
++ Ні, тільки картоплю і м'ясо<as>. -> fleisch_2
   < Добре, тоді тільки це.
 + А салат великий? -> fleisch_2 [beilage=salat]
-  < Ні, він маленький. Я несу один.
-- Картоплю, дякую. !frage Die Kartoffeln sind schon bestellt, gefragt ist nach dem Salat.
+  < Ні, він маленький. Я несу<:bringe> один<:einen>.
+- Так, салат дуже свіжий. !bezug Lobt einen Salat, den es noch gar nicht gab; gefragt ist, ob man einen will.
 
 == fleisch_2
-< {trinken=saft} Ось ваш чай.
-< {trinken=tee,wasser} Ось ваш сік.
-+ Це не для мене. -> fleisch_3
-  < {trinken=saft} Ой, так! Ось ваш сік.
-  < {trinken=tee} Ой, так! Ось ваш чай.
+< {trinken=saft} Ось ваш<:Ihr> чай.
+< {trinken=tee,wasser} Ось ваш<:Ihr> сік.
++ Це не для мене<g:mich>. -> fleisch_3
+  < {trinken=saft} Ой, так! Ось ваш<:Ihr> сік.
+  < {trinken=tee} Ой, так! Ось ваш<:Ihr> чай.
   < {trinken=wasser} Ой, так! Ось ваша вода.
-+ Нічого, я п'ю і це. -> fleisch_3
-  < {trinken=saft} Тоді чай нічого не коштує. А ось ваш сік.
-  < {trinken=tee} Тоді сік нічого не коштує. А ось ваш чай.
++ Нічого<:macht nichts>, я п'ю і це. -> fleisch_3
+  < {trinken=saft} Тоді чай нічого не коштує. А ось ваш<:Ihr> сік.
+  < {trinken=tee} Тоді сік нічого не коштує. А ось ваш<:Ihr> чай.
   < {trinken=wasser} Тоді сік нічого не коштує. А ось ваша вода.
 + А що це? -> fleisch_3
-  < {trinken=saft} Це чай. Ой! Ось ваш сік.
-  < {trinken=tee} Це сік. Ой! Ось ваш чай.
+  < {trinken=saft} Це чай. Ой! Ось ваш<:Ihr> сік.
+  < {trinken=tee} Це сік. Ой! Ось ваш<:Ihr> чай.
   < {trinken=wasser} Це сік. Ой! Ось ваша вода.
-- Так, я вам несу сік. !rolle Die Getränke bringt die Bedienung, nicht der Gast.
+- Так, я вам<:Ihnen> несу<:bringe> сік<as>. !rolle Die Getränke bringt die Bedienung, nicht der Gast.
 
 == fleisch_3
-< {beilage=salat} І ось ваш маленький салат.
-< Як вам картопля? Все добре?
+< {beilage=salat} І ось ваш<:Ihr> маленький салат.
+< Як вам<:Ihnen> картопля? Все добре?
 + Дуже смачно, дякую! -> woher
   < Дякую! Моя мама готує тут.
 + Добре, а м'ясо дуже м'яке. -> woher
@@ -191,101 +191,101 @@ partner: Оксана | Kellnerin
 - Так, картоплю, дякую. !kontext Die Kartoffeln stehen schon auf dem Tisch, gefragt ist nach dem Geschmack.
 
 == woher
-< А ви живете тут, у місті?
-+ Ні, я з Німеччини. -> abend
-  < О, з Німеччини! Ви наш гість!
+< А ви<:Sie> живете тут, у<:in> місті?
++ Ні, я з<:aus> Німеччини. -> abend
+  < Справді, з<:aus> Німеччини? Ви<:Sie> наш гість!
 + Так, я живу поруч. -> abend
   < Справді? Тоді ми сусіди!
-+ Ні, я живу у Львові. -> abend
++ Ні, я живу у<:in> Львові. -> abend
   < Львів дуже гарний! Там смачна кава.
 - Так, тут дуже свіжа риба. !bezug Greift „hier“ auf, sagt aber nichts darüber, wo man wohnt.
 
 == abend
-< Сьогодні такий гарний день. Надворі сонце<:die Sonne> і дуже тепло. А що ви робите сьогодні увечері?
-+ Я хочу бачити старі церкви. -> erstes [abend=kirchen]
+< Сьогодні такий гарний день. Надворі сонце<:die Sonne> і дуже тепло. А що ви<:Sie> робите сьогодні увечері?
++ Я хочу бачити старі<p.a> церкви<ap>. -> erstes [abend=kirchen]
   < Біля річки є дуже стара церква. Вона гарна.
-+ Я йду в парк. -> erstes [abend=park]
-  < О! У парку увечері грає музика.
++ Я йду в парк<as>. -> erstes [abend=park]
+  < Чудово! У<:in> парку увечері грає музика.
 + Я ще не знаю. -> erstes [abend=park]
-  < Тоді йдіть у парк: там увечері грає музика.
+  < Тоді йдіть у<:in> парк<as>: там увечері грає музика.
 - Сьогодні увечері є свіжий борщ. !rolle So kündigt die Bedienung das Essen an; über den Abend des Gastes sagt es nichts.
 
 == erstes
-< А тут, у нас, ви перший раз? Я вас ще не знаю.
+< А тут, у нас<g:uns>, ви<:Sie> перший раз? Я вас<a:Sie> ще не знаю<:kenne>.
 + Так, це мій перший раз. -> nachtisch
-  < Тоді ви наш новий гість!
+  < Тоді ви<:Sie> наш новий<m> гість!
 + Ні, вже другий раз. -> nachtisch
-  < Так? А я тут тільки з понеділка.
+  < Так? А я тут тільки з<:seit> понеділка.
 + Так, і тут дуже добре. -> nachtisch
   < Дякую! Я дуже рада.
-- Так, це ваш перший раз. !bezug Verdreht „Sie“ und „ich“: gefragt ist nach dem ersten Besuch des Gastes.
+- Так, це ваш<:Ihr> перший раз. !bezug Verdreht „Sie“ und „ich“: gefragt ist nach dem ersten Besuch des Gastes.
 
 == nachtisch
-< Моя мама готує дуже смачний пиріг. Ви ще хочете десерт чи каву? Чи я вже несу рахунок?
-+ А який у вас десерт? -> dessert
-  < Десерт у нас дуже смачний.
+< Моя мама готує дуже смачний<m.a> пиріг<as>. Ви<:Sie> ще хочете десерт<as> чи каву? Чи я вже несу<:bringe> рахунок<as>?
++ А який у вас<g:Ihnen> десерт? -> dessert
+  < Десерт у нас<g:uns> дуже смачний.
 + Каву, будь^1 ласка^1. -> kaffee [nach=kaffee]
   < Звичайно, каву.
-+ Рахунок, будь^1 ласка^1. -> ohne_kaffee
++ Рахунок<as>, будь^1 ласка^1. -> ohne_kaffee
   < Добре, рахунок.
-- Ось ваш десерт, їжте! !rolle Das sagt die Bedienung beim Servieren.
+- Ось ваш<:Ihr> десерт, їжте! !rolle Das sagt die Bedienung beim Servieren.
 
 == dessert
 < Сьогодні є теплий пиріг з сиром і холодне морозиво.
-+ Теплий пиріг, дякую. -> dessert_essen [nach=kuchen]
++ Теплий<m.a> пиріг<as>, дякую. -> dessert_essen [nach=kuchen]
   < Чудово, пиріг. Він ще теплий.
-+ Я хочу морозиво. -> dessert_essen [nach=eis]
++ Я хочу морозиво<as>. -> dessert_essen [nach=eis]
   < Звичайно, морозиво. Воно дуже холодне.
-+ А пиріг можна взяти додому? -> mitnehmen [nach=mit]
++ А пиріг<as> можна взяти додому? -> mitnehmen [nach=mit]
   < Так, звичайно можна.
 - Так, сир дуже свіжий. !bezug Greift den Quark im Kuchen auf, wählt aber keinen Nachtisch.
 
 == dessert_essen
-< {nach=kuchen} Ось ваш пиріг. Смачно?
+< {nach=kuchen} Ось ваш<:Ihr> пиріг. Смачно?
 < {nach=eis} Ось ваше морозиво. Смачно?
 + Дуже! Хто його готує? -> rechnung
-  < Моя мама. Вона тут на кухні.
+  < Моя мама. Вона тут на<:in> кухні.
 + Смачно, але дуже багато. -> rechnung
-  < Нічого, не треба їсти все.
-+ Так! А тепер рахунок, будь^1 ласка^1. -> rechnung
+  < Нічого<:macht nichts>, не треба їсти все.
++ Так! А тепер рахунок<as>, будь^1 ласка^1. -> rechnung
   < Звичайно, зараз.
-- Ще ні, я чекаю на десерт. !kontext Der Nachtisch wurde gerade serviert.
+- Ще ні, я чекаю на<:auf> десерт<as>. !kontext Der Nachtisch wurde gerade serviert.
 
 == kaffee
-< Кава у нас дуже смачна. Ви хочете каву з молоком чи чорну?
+< Кава у нас<g:uns> дуже смачна. Ви<:Sie> хочете каву з молоком чи чорну?
 + З молоком, якщо можна. -> kaffee_trinken
   < Добре, з молоком.
 + Чорну, дякую. -> kaffee_trinken
   < Так, чорну.
 + А як краще? -> kaffee_trinken
-  < З молоком. Я несу каву з молоком.
-- Каву, дякую. !frage Der Kaffee ist schon bestellt, gefragt ist: mit Milch oder schwarz.
+  < З молоком. Я несу<:bringe> каву з молоком.
+- Я часто п'ю каву вдома. !frage Sagt, wo man Kaffee trinkt; gefragt ist, ob mit Milch oder schwarz.
 
 == ohne_kaffee
-< А каву ви не хочете?
+< А каву ви<:Sie> не хочете?
 + Ні, дякую, я поспішаю. -> rechnung
   < Так, тоді швидко.
 + Добре, тоді маленьку каву. -> kaffee_trinken [nach=kaffee]
   < Добре, маленьку каву.
 + Дякую, але я вже не можу. -> rechnung
-  < Нічого, я розумію.
+  < Нічого<:macht nichts>, я розумію.
 - Дякую, кава дуже смачна. !kontext Es wurde noch kein Kaffee serviert.
 
 == kaffee_trinken
 < Ось ваша кава.
 < {platz=draussen} Надворі так тепло, правда?
 < {platz=fenster} Біля вікна так тепло, правда?
-< {platz=ecke} У кутку так тихо, правда?
+< {platz=ecke} У<:in> кутку так тихо, правда?
 + Так, дуже добре. -> rechnung
   < Я рада.
 + Так, я хочу довго тут сидіти. -> rechnung
   < Сидіть, ніхто не поспішає.
 + Так. Я читаю і п'ю каву. -> rechnung
   < Добре, читайте.
-- Так, я несу вам каву. !rolle Den Kaffee bringt die Bedienung, nicht der Gast.
+- Так, я несу<:bringe> вам<:Ihnen> каву. !rolle Den Kaffee bringt die Bedienung, nicht der Gast.
 
 == rechnung
-< Ось ваш рахунок.
+< Ось ваш<:Ihr> рахунок.
 < {essen=borschtsch} Борщ — 90 гривень.
 < {essen=fisch} Риба — 150 гривень.
 < {essen=fleisch} Картопля з<:mit> м'ясом — 120 гривень.
@@ -301,31 +301,31 @@ partner: Оксана | Kellnerin
   < Так, звичайно. Дякую!
 + Ось мої гроші. -> abschied
   < Дякую! Все добре.
-+ Ось гроші. І трохи для вас. -> abschied
++ Ось гроші. І трохи для вас<g:Sie>. -> abschied
   < Ой, дуже дякую!
-- Я ще чекаю на меню. !kontext Das Essen ist vorbei, jetzt kommt die Rechnung.
+- Я ще чекаю на<:auf> меню<as>. !kontext Das Essen ist vorbei, jetzt kommt die Rechnung.
 
 == abschied
-< {abend=park} У парку увечері дуже добре.
+< {abend=park} У<:in> парку увечері дуже добре.
 < {abend=kirchen} Церква увечері дуже гарна.
 < Ми завжди раді!
-+ Дякую вам! Все дуже смачно. -> ende_danke
++ Дякую вам<:Ihnen>! Все дуже смачно. -> ende_danke
   < Дякую! Ми дуже раді.
-+ До завтра! Мені тут добре. -> ende_morgen
++ До<:bis> завтра! Мені тут добре. -> ende_morgen
   < Чудово! Завтра є свіжа риба.
 + Можна приходити з другом? -> ende_freund
-  < Звичайно! У нас є великий столик.
+  < Звичайно! У нас<g:uns> є великий столик.
 - Добрий вечір! Де мій столик? !kontext Das Essen ist vorbei und bezahlt.
 
 == mitnehmen
-< Один шматок чи два?
-+ Один шматок, дякую. -> rechnung_mit [stueck=1]
-  < Так, один шматок.
-+ Два! Для мене і для друга. -> rechnung_mit [stueck=2]
-  < Чудово, два шматки. Ваш друг буде радий.
+< Один<:ein> шматок<as> чи два?
++ Один<:ein> шматок<as>, дякую. -> rechnung_mit [stueck=1]
+  < Так, один<:ein> шматок.
++ Два! Для мене<g:mich> і для друга<gs>. -> rechnung_mit [stueck=2]
+  < Чудово, два шматки. Ваш<:Ihr> друг буде радий.
 + А скільки це коштує? -> rechnung_mit [stueck=1]
-  < Один шматок — 60 гривень. Я несу один.
-- Пиріг, дякую. !frage Der Kuchen ist schon bestellt, gefragt ist die Menge.
+  < Один<:ein> шматок — 60 гривень. Я несу<:bringe> один<:einen>.
+- Так, пиріг ще теплий. !bezug Spricht über den Kuchen, nicht über die Menge.
 
 == rechnung_mit
 < Ось пиріг і рахунок.
@@ -345,16 +345,16 @@ partner: Оксана | Kellnerin
   < Дякую! Все добре.
 + А холодний пиріг теж смачний? -> abschied_mit
   < Так, дуже. Він смачний і завтра.
-- Ось ваш великий рахунок. !rolle Die Rechnung bringt die Bedienung, nicht der Gast.
+- Ось ваш<:Ihr> великий рахунок. !rolle Die Rechnung bringt die Bedienung, nicht der Gast.
 
 == abschied_mit
 < Ми завжди раді!
-+ Дякую, до завтра! -> ende_kuchen
-  < До завтра!
-+ Мій друг дуже любить пиріг. -> ende_kuchen
++ Дякую, до<:bis> завтра! -> ende_kuchen
+  < До<:bis> завтра!
++ Мій друг дуже любить пиріг<as>. -> ende_kuchen
   < Тоді приходьте разом!
-+ А коли ви тут працюєте? -> ende_kuchen
-  < Я тут кожний день.
++ А коли<:wann> ви<:Sie> тут працюєте? -> ende_kuchen
+  < Я тут кожний<m.a> день<as>.
 - Добрий день! Є вільний столик? !kontext Man ist gerade am Gehen.
 
 == ende_danke
@@ -362,11 +362,11 @@ partner: Оксана | Kellnerin
 ende: Satt und zufrieden
 
 == ende_morgen
-< До завтра! Ваш столик чекає.
+< До<:bis> завтра! Ваш<:Ihr> столик чекає.
 ende: Bis morgen
 
 == ende_freund
-< Тоді ми чекаємо на вас. До завтра!
+< Тоді ми чекаємо на<:auf> вас<a:Sie>. До<:bis> завтра!
 ende: Bald zu zweit
 
 == ende_kuchen

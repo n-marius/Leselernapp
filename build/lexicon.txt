@@ -1249,3 +1249,14 @@
 риба|S|f|Fisch|риби:np:Fische
 великий|A||groß|велику:f.a
 приходити|V|uv|kommen|приходити:inf
+великий|A||groß|великий:m.a
+маленький|A||klein|маленький:m.a
+який|Pron||welcher, was für ein|який:m.a:was für ein
+чорний|A||schwarz|чорний:m.a
+цукор|S|m|Zucker|цукор:as
+свіжий|A||frisch|свіжий:m.a
+наш|Pron||unser|наш:m.a
+старий|A||alt|старі:p.a
+церква|S|f|Kirche|церкви:ap:Kirchen
+теплий|A||warm|теплий:m.a
+кожний|Pron||jeder|кожний:m.a:jeden

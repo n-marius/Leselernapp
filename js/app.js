@@ -3,7 +3,9 @@ import { $, $$, esc, icon, bare, ohne, speak, kannSprechen, openSheet, closeShee
 import { DB, ART, ladeDaten, ladeText, vorladen, entry, seiten, istFertig, begonnen, anteil, bekannt, sortiert, zuletztGelesen, eintragVon } from './daten.js';
 import { cover, farben } from './cover.js';
 import { schrift } from './einstellungen.js';
-import { reader, verlassen, ladeBekannte, fernPosition } from './reader.js';
+import { reader, verlassen, auffrischen, fernPosition } from './reader.js';
+import { hideBubble } from './wort.js';
+import { dialoge, dialog, verlasseDialog, eintrag, auffrischen as dialogAuffrischen } from './dialog.js';
 import { schreiben, faellig } from './schreiben.js';
 import * as gist from './sync.js';
 
@@ -73,7 +75,7 @@ gist.onSync(neu => {
   if (b && !$('#sheet').hidden && !$('form', b)) datenBlatt();
   if (!neu) return;
   const [, seite] = location.hash.split('/');
-  if (seite === 'read') { ladeBekannte(); fernPosition(); } else if (seite !== 'test' && seite !== 'write') route(true);
+  if (seite === 'read') { auffrischen(); fernPosition(); } else if (seite === 'dialog') dialogAuffrischen(); else if (seite !== 'test' && seite !== 'write') route(true);
 });
 
 /* ---------- Verständnistest ---------- */
@@ -142,16 +144,18 @@ function detail(k) {
 function route(ruhig) {
   const [, seite, arg] = location.hash.split('/'), id = arg && decodeURIComponent(arg), oben = view.scrollTop;
   if (['read', 'test', 'write'].includes(seite) && !eintragVon(id)) { location.replace('#/'); return; }
-  verlassen(); if (ruhig !== true) closeSheet();
-  $('#tabs').hidden = ['read', 'test', 'write'].includes(seite);
-  $$('#tabs a').forEach(a => a.toggleAttribute('aria-current', a.dataset.tab === (seite === 'words' ? 'words' : 'lib')));
+  if ((seite === 'dialog' && !eintrag(id)) || (seite === 'dialoge' && !DB.dialogs?.length)) { location.replace('#/'); return; }
+  verlassen(); verlasseDialog(); hideBubble(); if (ruhig !== true) closeSheet();
+  $('#tabs').hidden = ['read', 'test', 'write', 'dialog'].includes(seite);
+  $$('#tabs a').forEach(a => a.toggleAttribute('aria-current', a.dataset.tab === (seite === 'words' ? 'words' : seite === 'dialoge' ? 'dialoge' : 'lib')));
   const fehler = () => view.innerHTML = '<div class="page"><p>Dieser Text ist noch nicht auf dem Gerät. Bitte einmal mit Internetverbindung öffnen.</p><a class="btn" href="#/">Zur Bibliothek</a></div>';
-  if (seite === 'read') reader(id).catch(e => { console.error(e); fehler(); }); else if (seite === 'test') test(id).catch(fehler); else if (seite === 'write') schreiben(id).catch(e => { console.error(e); fehler(); }); else if (seite === 'words') words(); else library();
+  if (seite === 'read') reader(id).catch(e => { console.error(e); fehler(); }); else if (seite === 'test') test(id).catch(fehler); else if (seite === 'write') schreiben(id).catch(e => { console.error(e); fehler(); }); else if (seite === 'dialoge') dialoge(); else if (seite === 'dialog') dialog(id).catch(e => { console.error(e); fehler(); }); else if (seite === 'words') words(); else library();
   view.scrollTop = ruhig === true ? oben : 0;
 }
-$$('#tabs a').forEach(a => a.insertAdjacentHTML('afterbegin', icon(a.dataset.tab === 'lib' ? 'buch' : 'liste')));
+$$('#tabs a').forEach(a => a.insertAdjacentHTML('afterbegin', icon({ lib: 'buch', dialoge: 'blasen', words: 'liste' }[a.dataset.tab])));
 load(); schrift();
 ladeDaten().then(() => {
+  $('[data-tab=dialoge]').hidden = !DB.dialogs?.length;
   addEventListener('hashchange', route); route();
   gist.sync();
   navigator.serviceWorker?.ready.then(() => setTimeout(vorladen, 1500));
@@ -160,6 +164,6 @@ if (navigator.serviceWorker) {
   const alt = navigator.serviceWorker.controller;
   navigator.serviceWorker.register('sw.js');
   // Neue Fassung sofort zeigen, außer mitten im Lesen
-  navigator.serviceWorker.addEventListener('controllerchange', () => { if (alt && !/^#\/(read|test)/.test(location.hash)) location.reload(); });
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (alt && !/^#\/(read|test|write|dialog\/)/.test(location.hash)) location.reload(); });
 }
 navigator.storage?.persist?.();

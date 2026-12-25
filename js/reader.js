@@ -1,11 +1,12 @@
 import { S, get, put, list } from './store.js';
-import { $, $$, esc, icon, bare, speak, kannSprechen, openSheet, closeSheet, sheetOffen } from './util.js';
+import { openBubble, hideBubble, blaseOffen, ladeBekannte, marken } from './wort.js';
+import { $, $$, esc, icon, openSheet, closeSheet, sheetOffen } from './util.js';
 import { zier } from './cover.js';
-import { DB, entry, ladeText, istFertig, setzeFertig, leseort, naechster } from './daten.js';
+import { ladeText, istFertig, setzeFertig, leseort, naechster } from './daten.js';
 import { einstellungen } from './einstellungen.js';
 import { schreibStand } from './schreiben.js';
 
-const view = $('#view'), bubble = $('#bubble');
+const view = $('#view');
 let R = null; // geöffneter Text: {text, words, els, col[], kap[], pages, page, je, step}
 export const offen = () => R?.text.id;
 
@@ -41,8 +42,9 @@ export async function reader(id) {
       </section></article></div>
     <footer class="fuss"><span class="kap" lang="uk"></span><span class="nr"></span><span class="rest"></span></footer></div>`;
   R = { text, words, els: $$('.flow .w'), page: 0, pages: 1 };
-  marken();
-  ladeBekannte();
+  R.ctx = kontext(R);
+  marken(R.ctx);
+  ladeBekannte(R.ctx);
   $('[data-act=back]').onclick = () => location.hash = '#/';
   $('[data-act=aa]').onclick = () => { hideBubble(); einstellungen(neuGesetzt); };
   $('[data-act=toc]')?.addEventListener('click', inhalt);
@@ -66,48 +68,18 @@ function fertigKnopf() {
   if (s) { s.disabled = !ja; s.innerHTML = `Schreiben<small>${esc(ja ? schreibStand(R.text.id, R.text.exercises.length) : 'nach dem Verstehen')}</small>`; }
 }
 
-/* ---------- Bekannte Wörter ---------- */
-// Grundform → Formangaben aus allen anderen als verstanden markierten Texten
-export async function ladeBekannte() {
-  const hier = R, bekannt = new Map();
-  if (!hier) return;
-  const andere = S.set.known === false ? [] : DB.texts.filter(t => t.id !== hier.text.id && istFertig(t));
-  for (const t of await Promise.all(andere.map(t => ladeText(t.id).catch(() => null)))) {
-    for (const x of t?.blocks.flatMap(b => b.tokens) || []) {
-      if (typeof x === 'string' || x.k.endsWith('|PROPN')) continue;
-      if (!bekannt.has(x.k)) bekannt.set(x.k, new Set());
-      bekannt.get(x.k).add(x.m || '');
-    }
-  }
-  if (R !== hier) return;
-  R.bekannt = bekannt;
-  marken();
-}
-
-/* ---------- Angetippte Stellen ---------- */
+/* ---------- Markierungen ---------- */
 // Stellen sind Wortnummern. Wurde der Text inzwischen überarbeitet, gilt das nächstgelegene gleiche Wort.
-export function marken() {
-  if (!R) return;
-  // gespeicherte Wörter gelten in allen Texten: gleiche Form durchgezogen, andere Form gepunktet
-  const gemerkt = new Map(list('w:').map(([k, v]) => [k, new Set(v.forms.map(f => f.m))]));
-  R.els.forEach((e, i) => {
-    const w = R.words[i], gruen = R.bekannt?.get(w.k), gelb = gemerkt.get(w.k);
-    e.classList.remove('seen', 'gelb', 'gelb-anders', 'bekannt', 'anders');
-    if (gruen) e.classList.add(gruen.has(w.m || '') ? 'bekannt' : 'anders');
-    if (gelb) e.classList.add(!gelb.size || gelb.has(w.m || '') ? 'gelb' : 'gelb-anders');
-  });
-  for (const id in R.text.idioms) {
-    const nr = R.words.flatMap((w, i) => w.i === id ? [i] : []);
-    if (nr.length && gemerkt.has(idiomKey(nr))) nr.forEach(i => R.els[i].classList.add('gelb'));
-  }
-  for (const [p, k] of list(`m:${R.text.id}:`)) {
-    const passt = i => R.words[i] && (R.words[i].k === k || k.endsWith('|IDIOM') && R.words[i].i);
+const kontext = r => ({
+  id: r.text.id, words: r.words, els: r.els, idioms: r.text.idioms, lemmas: r.text.lemmas, stelle: p => `m:${r.text.id}:${p}`,
+  getippt: () => list(`m:${r.text.id}:`).flatMap(([p, k]) => {
+    const passt = i => r.words[i] && (r.words[i].k === k || k.endsWith('|IDIOM') && r.words[i].i);
     let i = +p;
     for (let d = 0; d < 40 && !passt(i); d++) i = passt(+p + d) ? +p + d : +p - d;
-    if (passt(i)) R.els[i].classList.add('seen');
-  }
-}
-const idiomKey = nr => nr.map((p, i) => (i ? p === nr[i - 1] + 1 ? ' ' : ' … ' : '') + R.words[p].t).join('').toLowerCase() + '|IDIOM';
+    return passt(i) ? [i] : [];
+  }),
+});
+export function auffrischen() { if (R) ladeBekannte(R.ctx); }
 
 /* ---------- Seiten ---------- */
 function layout(anker) {
@@ -151,12 +123,12 @@ function merken() { // erstes Wort der Seite als Lesezeichen; am Ende das letzte
   put('p:' + R.text.id, { w: R.page ? i : 0, n: R.words.length });
 }
 export function fernPosition() { // auf dem anderen Gerät weitergelesen
-  if (R && !sheetOffen() && !B) { const i = leseort(R.text); if (R.col[i] !== undefined && Math.floor(R.col[i] / R.je) * R.je !== R.page && R.page < R.pages) layout(i); }
+  if (R && !sheetOffen() && !blaseOffen()) { const i = leseort(R.text); if (R.col[i] !== undefined && Math.floor(R.col[i] / R.je) * R.je !== R.page && R.page < R.pages) layout(i); }
 }
 function neuGesetzt(mitText) {
   if (!R) return;
   if (mitText) R.els.forEach((e, i) => e.textContent = S.set.stress && R.words[i].s || R.words[i].t);
-  ladeBekannte();
+  ladeBekannte(R.ctx);
   layout(leseort(R.text));
 }
 function inhalt() {
@@ -194,8 +166,8 @@ function gesten(stage) {
   stage.addEventListener('click', e => {
     if (e.timeStamp < klickSperre || e.target.closest('button')) return;
     const w = e.target.closest('.w');
-    if (w) return openBubble(w);
-    if (B) return hideBubble(); // Tipp daneben schließt nur
+    if (w) return openBubble(w, R.ctx);
+    if (blaseOffen()) return hideBubble(); // Tipp daneben schließt nur
     const b = stage.clientWidth;
     if (e.clientX < b * .2) turn(-1); else if (e.clientX > b * .8) turn(1);
   });
@@ -208,55 +180,3 @@ addEventListener('keydown', e => {
 });
 let uhr;
 addEventListener('resize', () => { clearTimeout(uhr); uhr = setTimeout(() => { if (R) { hideBubble(); layout(leseort(R.text)); } }, 120); });
-
-/* ---------- Wortblase ---------- */
-let B = null; // {el, token, els, gruppe, key}
-function openBubble(el) {
-  if (B?.els.includes(el)) return hideBubble();
-  hideBubble();
-  const pos = +el.dataset.p, token = R.words[pos], gruppe = token.i && R.text.idioms?.[token.i];
-  const els = gruppe ? R.els.filter((_, i) => R.words[i].i === token.i) : [el];
-  const nr = els.map(w => +w.dataset.p);
-  const key = gruppe ? idiomKey(nr) : token.k;
-  B = { el, token, els, gruppe, key };
-  els.forEach(w => w.classList.add('active', 'seen'));
-  // Angetipptes bleibt an dieser Stelle dauerhaft unterstrichen (grau, solange nicht gespeichert)
-  nr.forEach(p => put(`m:${R.text.id}:${p}`, key));
-  marken();
-  drawBubble();
-}
-function drawBubble() {
-  const { token, el, gruppe, key } = B, e = entry(token.k), gemerkt = !!get('w:' + key);
-  const fest = (e.eigenschaften || []).filter(([n]) => /Geschlecht|Aspekt/.test(n)).map(x => x[1]);
-  const grund = bare(token.k);
-  const info = gruppe
-    ? ['Wendung' + (gruppe.info ? ' · ' + gruppe.info : ''), `${token.t}: ${token.de}`]
-    : [[e.wortart, ...fest, token.m].filter(Boolean).join(' · '), grund.toLowerCase() !== token.t.toLowerCase() ? `Grundform: ${grund}` : ''];
-  bubble.innerHTML = `<button class="merk" aria-pressed="${gemerkt}" aria-label="${gemerkt ? 'Aus der Wortliste entfernen' : 'In der Wortliste speichern'}">
-      <span class="tr">${esc(gruppe ? gruppe.de : token.de)}</span>${info.filter(Boolean).map(x => `<span class="gr">${esc(x)}</span>`).join('')}</button>
-    ${kannSprechen ? `<button class="say" aria-label="Vorlesen">${icon('ton')}</button>` : ''}<i class="pfeil"></i>`;
-  bubble.classList.toggle('saved', gemerkt);
-  bubble.hidden = false;
-  $('.merk', bubble).onclick = umschalten;
-  $('.say', bubble)?.addEventListener('click', () => speak(gruppe ? bare(key).replace(/ … /g, ' ') : token.t));
-  const r = el.getClientRects()[0], w = bubble.offsetWidth, h = bubble.offsetHeight, mitte = r.left + r.width / 2;
-  const links = Math.max(10, Math.min(innerWidth - w - 10, mitte - w / 2)), unten = r.top - h - 12 < 8;
-  bubble.style.left = links + 'px';
-  bubble.style.top = (unten ? r.bottom + 12 : r.top - h - 12) + 'px';
-  bubble.classList.toggle('unten', unten);
-  $('.pfeil', bubble).style.left = Math.max(16, Math.min(w - 16, mitte - links)) + 'px';
-}
-function umschalten() {
-  const { token, gruppe, key } = B, k = 'w:' + key, alt = get(k);
-  if (alt) put(k, null);
-  else put(k, gruppe ? { at: Date.now(), de: gruppe.de, forms: [], info: gruppe.info || '' }
-    : { at: Date.now(), de: R.text.lemmas?.[key] || token.de, forms: [{ t: token.t.toLowerCase(), de: token.de, m: token.m || '' }] });
-  marken();
-  drawBubble();
-}
-export function hideBubble() {
-  if (!B) return;
-  B.els.forEach(w => w.classList.remove('active'));
-  B = null; bubble.hidden = true;
-}
-document.addEventListener('click', e => { if (B && !e.target.closest('#bubble,.stage')) hideBubble(); }, true);

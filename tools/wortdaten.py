@@ -150,6 +150,9 @@ def richtig(key, form):
 
 # Formen, die für Anfänger irreführend sind
 WEG = {"друг|NOUN": {"друга"}, "мама|NOUN": {"ма", "мамів"}}
+# Zellen, die pymorphy bei den Personalpronomen unvollständig füllt (Formen mit н- stehen nach Präpositionen)
+ZELLEN = {("він|PRON", "Genitiv"): "його́ / ньо́го", ("вона|PRON", "Genitiv"): "її́ / не́ї", ("вона|PRON", "Akkusativ"): "її́ / не́ї",
+          ("він|PRON", "Akkusativ"): "його́ / ньо́го", ("вони|PRON", "Instrumental"): "ни́ми"}
 # Verben, deren Formen pymorphy auf zwei Grundformen verteilt
 ZWILLING = {"іти": "йти"}
 UPOS = {"NOUN": "NOUN", "VERB": "VERB", "ADJF": "ADJ", "NPRO": "PRON", "NUMR": "NUM", "ADVB": "ADV"}
@@ -353,6 +356,8 @@ def korrigieren(key, e):
     for t in e["tabellen"]:
         for z in t["zeilen"]:
             z["formen"] = [" / ".join(dict.fromkeys(map(wort, ohne_weg(zelle.split(" / "))))) for zelle in z["formen"]]
+            if (key, z["name"]) in ZELLEN:
+                z["formen"] = [ZELLEN[key, z["name"]]]
 
 
 def sammeln(node, keys):

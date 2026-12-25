@@ -13,6 +13,9 @@ Gilt für jeden neuen oder geänderten Text und Dialog (Vorgabe Marius); für Di
    - Handlung schlüssig, Namen, Orte und Tatsachen über alle Kapitel hinweg gleich; Artikel gegen die Quellen geprüft.
    - Betonung jeder mehrsilbigen Form. Namen und Ortsnamen besonders.
    - Fragen: genau eine richtige Antwort, aus dem Text belegbar.
+   - Schreibübungen (`Ü` in der Ausgabe): Regeln in `SCHREIBEN.md`. Jede Lücke auf andere sinnvolle Wörter prüfen
+     (Synonyme, у/в, й/і, Aspekt, Kosename) und diese hinterlegen oder den Satz ändern. Dann
+     `node tools/pruefung-test.mjs --liste`: listet Wörter anderer Grundform, die nicht rot würden.
 3. Zweig pushen, `tools/wiktionary-abgleich.js` ausführen (Anleitung im Skript). Abweichungen in
    `BETONT` bzw. `tools/wortdaten.py` beheben. Automatik (Wörterbücher, Betonungsbibliothek) ist
    nicht verlässlich; im Zweifel zweite Quelle, sonst offen benennen.

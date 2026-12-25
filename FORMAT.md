@@ -41,6 +41,15 @@ Die Beispieldateien in `data/` dienen der App-Entwicklung und dürfen überschri
 - `i` ID der Wortgruppe; alle Tokens mit gleicher ID gehören zusammen, auch getrennt stehende. Regel: `STUFEN.md`.
 - Die erste Antwortoption ist die richtige; die App mischt.
 
+### Schreibübungen (`exercises`, optional; Quelle `build/uebungen/NN.txt`)
+```json
+{"id":"4582ee","art":"frage|person|nacherzaehlen","vor":"Де живе́ А́нна?","idioms":{},
+ "tokens":[{"t":"Вона",…}," ",{"t":"в",…,"g":2,"auch":["у"]}," ",
+           {"t":"Києві","s":"Ки́єві","k":"Київ|PROPN","de":"Kyjiw","m":"Lok.","g":1},"."]}
+```
+Wort-Tokens wie im Text; `g` macht sie zur Lücke (1 immer, 2 erst ab Lernstand 2). `auch` = ebenfalls richtig,
+`weich`/`nicht` = `[[Wort, Hinweis]]` für orange/rot. `"\n"` trennt Absätze. In `texts.json` steht nur die Anzahl.
+
 ## data/woerterbuch.json
 ```json
 {"кава|NOUN": {

@@ -413,7 +413,7 @@
 назад|Adv||zurück|
 направо|Adv||nach rechts|
 нарешті|Adv||endlich|
-ми|Pron||wir|нас:a:uns
+ми|Pron||wir|нас:a/g:uns
 наш|Pron||unser|наш:m
 недалеко|Adv||nicht weit|
 неділя|S|f|Sonntag|неділю:as
@@ -1207,3 +1207,4 @@
 повинен|Pred||muss, soll|повинна:f:sollst
 вчити|V|uv|lernen, lehren|вчить:3s:unterrichtet
 іспит|S|m|Prüfung|іспиті:ls
+мій|Pron||mein|мій:m/m.a

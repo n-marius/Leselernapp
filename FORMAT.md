@@ -51,3 +51,6 @@ Die Beispieldateien in `data/` dienen der App-Entwicklung und dürfen überschri
 }}
 ```
 1 bis 4 Spalten; unveränderliche Wörter: `"tabellen": []`.
+
+## Dialoge
+Verzeichnisfeld `dialogs` und `data/dialoge/<id>.json`: siehe `DIALOGE.md`, Teil B.

@@ -74,7 +74,8 @@ section h2{font:600 21px var(--buch);margin:22px 0 12px}
 .zier{display:block;width:min(100%,240px);margin-top:18px;color:var(--akzent)}
 .w{padding:.22em 0;border-radius:4px;cursor:pointer;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .w.seen{text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--muted) 45%,transparent);text-decoration-thickness:2px;text-underline-offset:.24em}
-.w.seen.gemerkt{text-decoration-color:var(--mark)}
+.w.gelb,.w.gelb-anders{text-decoration:underline solid var(--mark);text-decoration-thickness:2px;text-underline-offset:.24em}
+.w.gelb-anders{text-decoration-style:dotted;text-decoration-thickness:3px}
 /* bekannt aus verstandenen Texten: geht Gelb und Grau vor */
 .w.w.bekannt,.w.w.anders{text-decoration:underline solid color-mix(in srgb,#3f9e5f 60%,transparent);text-decoration-thickness:2px;text-underline-offset:.24em}
 .w.w.anders{text-decoration-style:dotted;text-decoration-thickness:3px}

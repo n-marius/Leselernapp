@@ -32,10 +32,10 @@ export const setzeFertig = (t, ja) => put('d:' + t.id, ja ? { n: eintragVon(t.id
 export function leseort(t) { const p = get('p:' + t.id); return p ? Math.min(p.n && !aehnlich(p.n, eintragVon(t.id)) ? 0 : p.w, eintragVon(t.id).words - 1) : 0; }
 export const anteil = t => leseort(t) / Math.max(1, t.words - 1);
 export const begonnen = t => leseort(t) > 0 && !istFertig(t);
-/** Bekannte Vokabeln: verschiedene Grundformen aller verstandenen Texte, ohne Namen und Zahlen. */
+/** Bekannte Vokabeln: verschiedene Grundformen aller verstandenen Texte, ohne Namen. */
 export function bekannt() {
   const s = new Set();
-  DB.texts.filter(istFertig).forEach(t => t.keys.forEach(k => k.endsWith("|PROPN") || /^\d/.test(k) || s.add(k)));
+  DB.texts.filter(istFertig).forEach(t => t.keys.forEach(k => k.endsWith("|PROPN") || s.add(k)));
   return s.size;
 }
 export const sortiert = level => DB.texts.filter(t => t.level === level).sort((a, b) => a.step - b.step || (a.id < b.id ? -1 : 1));

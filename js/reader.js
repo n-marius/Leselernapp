@@ -69,7 +69,7 @@ export async function ladeBekannte() {
   const andere = S.set.known === false ? [] : DB.texts.filter(t => t.id !== hier.text.id && istFertig(t));
   for (const t of await Promise.all(andere.map(t => ladeText(t.id).catch(() => null)))) {
     for (const x of t?.blocks.flatMap(b => b.tokens) || []) {
-      if (typeof x === 'string' || x.k.endsWith('|PROPN') || /^\d/.test(x.k)) continue;
+      if (typeof x === 'string' || x.k.endsWith('|PROPN')) continue;
       if (!bekannt.has(x.k)) bekannt.set(x.k, new Set());
       bekannt.get(x.k).add(x.m || '');
     }
@@ -83,18 +83,26 @@ export async function ladeBekannte() {
 // Stellen sind Wortnummern. Wurde der Text inzwischen überarbeitet, gilt das nächstgelegene gleiche Wort.
 export function marken() {
   if (!R) return;
+  // gespeicherte Wörter gelten in allen Texten: gleiche Form durchgezogen, andere Form gepunktet
+  const gemerkt = new Map(list('w:').map(([k, v]) => [k, new Set(v.forms.map(f => f.m))]));
   R.els.forEach((e, i) => {
-    const formen = R.bekannt?.get(R.words[i].k);
-    e.classList.remove('seen', 'gemerkt', 'bekannt', 'anders');
-    if (formen) e.classList.add(formen.has(R.words[i].m || '') ? 'bekannt' : 'anders');
+    const w = R.words[i], gruen = R.bekannt?.get(w.k), gelb = gemerkt.get(w.k);
+    e.classList.remove('seen', 'gelb', 'gelb-anders', 'bekannt', 'anders');
+    if (gruen) e.classList.add(gruen.has(w.m || '') ? 'bekannt' : 'anders');
+    if (gelb) e.classList.add(!gelb.size || gelb.has(w.m || '') ? 'gelb' : 'gelb-anders');
   });
+  for (const id in R.text.idioms) {
+    const nr = R.words.flatMap((w, i) => w.i === id ? [i] : []);
+    if (nr.length && gemerkt.has(idiomKey(nr))) nr.forEach(i => R.els[i].classList.add('gelb'));
+  }
   for (const [p, k] of list(`m:${R.text.id}:`)) {
     const passt = i => R.words[i] && (R.words[i].k === k || k.endsWith('|IDIOM') && R.words[i].i);
     let i = +p;
     for (let d = 0; d < 40 && !passt(i); d++) i = passt(+p + d) ? +p + d : +p - d;
-    if (passt(i)) R.els[i].classList.add('seen', ...get('w:' + k) ? ['gemerkt'] : []);
+    if (passt(i)) R.els[i].classList.add('seen');
   }
 }
+const idiomKey = nr => nr.map((p, i) => (i ? p === nr[i - 1] + 1 ? ' ' : ' … ' : '') + R.words[p].t).join('').toLowerCase() + '|IDIOM';
 
 /* ---------- Seiten ---------- */
 function layout(anker) {
@@ -204,10 +212,10 @@ function openBubble(el) {
   const pos = +el.dataset.p, token = R.words[pos], gruppe = token.i && R.text.idioms?.[token.i];
   const els = gruppe ? R.els.filter((_, i) => R.words[i].i === token.i) : [el];
   const nr = els.map(w => +w.dataset.p);
-  const key = gruppe ? nr.map((p, i) => (i ? p === nr[i - 1] + 1 ? ' ' : ' … ' : '') + R.words[p].t).join('').toLowerCase() + '|IDIOM' : token.k;
+  const key = gruppe ? idiomKey(nr) : token.k;
   B = { el, token, els, gruppe, key };
   els.forEach(w => w.classList.add('active', 'seen'));
-  // Angetipptes bleibt an dieser Stelle dauerhaft unterstrichen; gelb nur, wenn das Wort gespeichert ist
+  // Angetipptes bleibt an dieser Stelle dauerhaft unterstrichen (grau, solange nicht gespeichert)
   nr.forEach(p => put(`m:${R.text.id}:${p}`, key));
   marken();
   drawBubble();

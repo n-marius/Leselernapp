@@ -231,7 +231,7 @@ partner: Оксана | Kellnerin
 - Ось ваш<:Ihr> десерт, їжте! !rolle Das sagt die Bedienung beim Servieren.
 
 == dessert
-< Сьогодні є теплий пиріг з сиром і холодне морозиво.
+< Сьогодні є теплий пиріг з<:mit> сиром і холодне морозиво.
 + Теплий<m.a> пиріг<as>, дякую. -> dessert_essen [nach=kuchen]
   < Чудово, пиріг. Він ще теплий.
 + Я хочу морозиво<as>. -> dessert_essen [nach=eis]
@@ -252,13 +252,13 @@ partner: Оксана | Kellnerin
 - Ще ні, я чекаю на<:auf> десерт<as>. !kontext Der Nachtisch wurde gerade serviert.
 
 == kaffee
-< Кава у нас<g:uns> дуже смачна. Ви<:Sie> хочете каву з молоком чи чорну?
-+ З молоком, якщо можна. -> kaffee_trinken
-  < Добре, з молоком.
+< Кава у нас<g:uns> дуже смачна. Ви<:Sie> хочете каву з<:mit> молоком чи чорну?
++ З<:mit> молоком, якщо можна. -> kaffee_trinken
+  < Добре, з<:mit> молоком.
 + Чорну, дякую. -> kaffee_trinken
   < Так, чорну.
 + А як краще? -> kaffee_trinken
-  < З молоком. Я несу<:bringe> каву з молоком.
+  < З<:mit> молоком. Я несу<:bringe> каву з<:mit> молоком.
 - Я часто п'ю каву вдома. !frage Sagt, wo man Kaffee trinkt; gefragt ist, ob mit Milch oder schwarz.
 
 == ohne_kaffee
@@ -313,7 +313,7 @@ partner: Оксана | Kellnerin
   < Дякую! Ми дуже раді.
 + До<:bis> завтра! Мені тут добре. -> ende_morgen
   < Чудово! Завтра є свіжа риба.
-+ Можна приходити з другом? -> ende_freund
++ Можна приходити з<:mit> другом? -> ende_freund
   < Звичайно! У нас<g:uns> є великий столик.
 - Добрий вечір! Де мій столик? !kontext Das Essen ist vorbei und bezahlt.
 

@@ -22,7 +22,7 @@ Zuständig: Teil A und B der Inhalts-Thread, Teil C der App-Thread. Teil B ist d
 | Gesprächsknoten | 30–50 |
 | Ausgänge | 3–5 |
 | Wörter je Durchgang (gehörte Sätze und eigene Antworten) | 250–450 |
-| Äußerung des Gegenübers | 1–3 Sätze |
+| Äußerung des Gegenübers | 1–3 Sätze; Aufzählungen wie eine Rechnung dürfen länger sein |
 | Antwort | 2–9 Wörter |
 
 ### Verzweigung
@@ -34,24 +34,30 @@ Zuständig: Teil A und B der Inhalts-Thread, Teil C der App-Thread. Teil B ist d
   Nicht zulässig ist eine Erwiderung, die auf alle drei Antworten gleich lauten könnte („Добре.“).
 - Das Gegenüber erinnert sich: Wahlen mit Folgen werden als Merker gespeichert und später aufgegriffen (es kommt das
   bestellte Gericht, nicht irgendeines). Mindestens zwei Merker, jeder mindestens zweimal aufgegriffen.
+  Ändert sich etwas (anderes Getränk angenommen), wird der Merker umgesetzt; abgerechnet wird nur, was serviert wurde.
 - Keine Schleifen, keine Sackgassen. Jeder Ausgang ist ein vollständiger Schluss mit Verabschiedung.
 - Mindestens ein Zwischenfall, der eine Reaktion verlangt (Gericht ist aus, falsche Bestellung, Missverständnis).
 
 ### Die drei passenden Antworten
 - Unterscheiden sich im Inhalt, nicht nur in der Formulierung. Auch Rückfragen und Ablehnungen sind Antworten.
 - Was der Lernende sagt, ist so formuliert, dass es kein Geschlecht verrät, sonst Rolle in `lage:` festlegen.
+- Fragt das Gegenüber zwischen zwei Möglichkeiten, klärt jede Antwort oder die Erwiderung, welche es wird. Eine Rückfrage
+  darf nicht nach etwas fragen, das gerade gesagt wurde.
 - Alle drei passen in jedem Zustand, in dem der Knoten erreichbar ist (Merker beachten).
 
 ### Die falsche Antwort
 - Sprachlich fehlerfrei, aus derselben Situation, ähnlich lang, gleicher Ton. Sie scheitert nur am Sinn: Wer die Frage
   verstanden hat, schließt sie sicher aus; wer nur Wörter wiedererkennt, fällt darauf herein.
 - Vier Bauarten, im Dialog abwechseln (keine über 40 %):
-  1. `frage`: beantwortet eine andere Frage (wann statt wo, wie viel statt welcher).
+  1. `frage`: beantwortet eine andere Frage **zum selben Gegenstand** (Tee, schwarz oder grün? „Ja, mit Zucker.“).
   2. `kontext`: widerspricht dem, was gerade oder vorher gesagt wurde.
   3. `rolle`: sagt, was nur das Gegenüber sagen könnte.
   4. `bezug`: greift ein Wort der Frage auf, spricht aber über etwas anderes.
 - Gegenprobe: Lässt sich eine Lage denken, in der ein vernünftiger Mensch hier so antwortet, ist die Antwort unbrauchbar.
   Bloß unhöfliche, ungewöhnliche oder ausweichende Antworten sind nicht falsch.
+- **Themenprobe:** Die Antwort muss zum Gegenstand der Frage gehören und an einer anderen Stelle desselben Gesprächs passen können.
+  Unbrauchbar, weil sofort erkennbar: Alter, Geschwister, Wohnung, Telefon oder eine Uhrzeit auf die Frage nach dem Essen.
+- Erst beide Proben zusammen genügen: nah genug, um zu locken (Themenprobe), und sicher ausgeschlossen (Gegenprobe).
 - Keine Scherzantworten, keine Fangfragen über Endungen oder ähnliche Wörter.
 - Jede falsche Antwort trägt Bauart und einen deutschen Satz Begründung. Beides dient nur der Prüfung und kommt nicht in die App.
 - Die falsche Antwort darf nicht an der Länge erkennbar sein: Sie ist in höchstens einem Drittel der Knoten die kürzeste und in höchstens einem Drittel die längste.

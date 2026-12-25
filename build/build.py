@@ -134,6 +134,61 @@ def sentence_tokens(line, where, prefix=''):
         out[i] = {'de':de, **({'info':info} if info else {})}
     return toks, out, sonder
 
+# Schreibübungen (uebungen/NN.txt, Format und Regeln in SCHREIBEN.md): [Wort|=auch richtig|~orange:Hinweis|-rot:Hinweis],
+# {Wort} ist erst in der Wiederholung eine Lücke
+LUECKE = re.compile(r'([\[{])([^\]}|]+)((?:\|[^\]}]*)?)[\]}]')
+def luecken(line, where, prefix):
+    marken, roh, ende = {}, '', 0
+    for m in LUECKE.finditer(line):
+        roh += line[ende:m.start()]; ende = m.end()
+        gap = {'g': 1 if m[1] == '[' else 2}
+        for zusatz in m[3].split('|')[1:]:
+            feld = {'=':'auch', '~':'weich', '-':'nicht'}.get(zusatz[:1])
+            wort, _, hinweis = zusatz[1:].partition(':')
+            if not feld or not wort or (feld != 'auch' and not hinweis): errors.append(f"{where}: '{zusatz}' in der Lücke nicht lesbar"); continue
+            gap.setdefault(feld, []).append(wort if feld == 'auch' else [wort, hinweis])
+        marken[sum(1 for t in TOK.finditer(roh) if t['w'])] = gap
+        roh += m[2]
+    toks, idi, _ = sentence_tokens(roh + line[ende:], where, prefix)
+    woerter = [t for t in toks if isinstance(t, dict)]
+    for n, gap in marken.items():
+        if n < len(woerter): woerter[n].update(gap)
+    return toks, idi
+
+def uebungen(tid, nr):
+    """Liest uebungen/NN.txt; jede Übung: {id, art, vor?, tokens, idioms?}. Absätze der Nacherzählung trennt "\\n"."""
+    pfad = f'uebungen/{nr}.txt'
+    if not os.path.exists(pfad): return []
+    aus, art, vor = [], None, None
+    for n, line in enumerate(open(pfad, encoding='utf-8'), 1):
+        line, wo = line.strip(), f"{tid}:Ü{n}"
+        if not line or line.startswith('# '): continue
+        if line.startswith('## '):
+            art, vor = line[3:], None
+            if art not in ('frage','person','nacherzaehlen'): errors.append(f"{wo}: Übungsart '{art}' unbekannt")
+            continue
+        if line[0] in '?>':
+            toks = sentence_tokens(line[1:], wo)[0]
+            fragewoerter.extend((wo, t) for t in toks if isinstance(t, dict))
+            vor = ''.join(t if isinstance(t, str) else t.get('s', t['t']) for t in toks)
+            continue
+        toks, idi = luecken(line, wo, f"u{n}_")
+        fragewoerter.extend((wo, t) for t in toks if isinstance(t, dict))
+        if not any(isinstance(t, dict) and t.get('g') == 1 for t in toks): errors.append(f"{wo}: keine Lücke [ ]")
+        if art == 'nacherzaehlen' and aus and aus[-1]['art'] == art:
+            aus[-1]['tokens'] += ['\n', *toks]; aus[-1].setdefault('idioms', {}).update(idi)
+        else:
+            if art != 'nacherzaehlen' and not vor: errors.append(f"{wo}: Frage (?) oder Vorlage (>) fehlt")
+            aus.append({'art': art, **({'vor': vor} if vor else {}), 'tokens': toks, 'idioms': idi})
+        vor = None
+    for x in aus:
+        if not x['idioms']: del x['idioms']
+        # Kennung aus dem Wortlaut: ändert sich die Übung, beginnt ihr Lernstand von vorn
+        text = x['art'] + ''.join(t if isinstance(t, str) else f"[{t['t']}]" if t.get('g') == 1 else t['t'] for t in x['tokens'])
+        x['id'] = hashlib.sha256(text.encode()).hexdigest()[:6]
+    if len({x['id'] for x in aus}) < len(aus): errors.append(f"{tid}: doppelte Übung")
+    return aus
+
 questions = json.load(open('questions.json', encoding='utf-8'))
 texts, used, total, gesehen, fragewoerter = [], set(), 0, set(), []
 for path in sorted(glob.glob('texts/*.txt')):
@@ -170,10 +225,12 @@ for path in sorted(glob.glob('texts/*.txt')):
         if len(selten) > len(neu)*.3: hinweise.append(f"{tid}: zu selten wiederholte neue Wörter: {', '.join(k.split('|')[0] for k in selten)}")
     if sonder > max(3, len(words)*MAX_VOKABELFORMEN): hinweise.append(f"{tid}: {sonder} Formen oberhalb der Stufe ({sonder/len(words):.0%})")
     if art == 'buch' and sum(b['type']=='h' for b in blocks) < 6: hinweise.append(f"{tid}: Buch braucht mindestens 6 Kapitel (## Überschrift)")
+    ueb = uebungen(tid, nr)
     total += len(words); used |= {t['k'] for t in words}
     texts.append({'id':tid,'level':'a1.1','kind':art,'step':int(kopf['schritt']),'title':title,'titleDe':kopf['de'],'desc':kopf['info'],
                   'tags':[t.strip() for t in kopf['tags'].split(',')], **({'source':kopf['quelle']} if 'quelle' in kopf else {}),
                   'blocks':blocks,'idioms':idioms,'questions':[{'q':f,'options':o} for f,o in q],
+                  **({'exercises':ueb} if ueb else {}),
                   'lemmas':{t['k']:lex.get(t['k'],t['de']) for t in words}})
 for wo, t in fragewoerter:
     if t['k'] not in gesehen and not t['k'].endswith(('|PROPN','|NUM')):
@@ -188,6 +245,11 @@ if '--lesen' in sys.argv:
                 print('\n' + ''.join(t if isinstance(t,str) else t.get('s',t['t']) for t in b['tokens']))
                 print('   ' + ' · '.join(f"{t['t']}={t['de']}" + (f" ({t['m']})" if t.get('m') else '') + (f" [{x['idioms'][t['i']]['de']}]" if t.get('i') in x['idioms'] else '')
                                      for t in b['tokens'] if isinstance(t,dict)))
+            for u in x.get('exercises', []):
+                zeig = lambda t: t if isinstance(t,str) else ('[%s]' if t.get('g')==1 else '{%s}' if t.get('g') else '%s') % t.get('s',t['t'])
+                print('\nÜ', u['id'], u.get('vor',''), '→', ''.join(map(zeig, u['tokens'])))
+                print('   ' + ' · '.join(f"{t['t']}={t['de']}" + (f" ({t['m']})" if t.get('m') else '') + ''.join(f" {z}{f if isinstance(f,str) else ': '.join(f)}" for z,n in (('=','auch'),('~','weich'),('-','nicht')) for f in t.get(n,[]))
+                                         for t in u['tokens'] if isinstance(t,dict)))
             for q in x['questions']: print('?', q['q'], '|', ' / '.join(q['options']))
 
 # Freigabe: der Prüfwert umfasst Text, Übersetzungen, Formangaben, Betonungen und Fragen
@@ -215,9 +277,10 @@ if not errors:
         roh = json.dumps(x, ensure_ascii=False, separators=(',',':'))
         open(f"../data/texts/{x['id']}.json",'w',encoding='utf-8').write(roh)
         toks = [t for b in x['blocks'] for t in b['tokens']]
-        index.append({**{k:v for k,v in x.items() if k not in ('blocks','idioms','questions','lemmas')},
+        index.append({**{k:v for k,v in x.items() if k not in ('blocks','idioms','questions','lemmas','exercises')},
             'v':hashlib.sha256(roh.encode()).hexdigest()[:10],
             'words':sum(isinstance(t,dict) for t in toks), 'chars':sum(len(t if isinstance(t,str) else t['t']) for t in toks),
+            **({'exercises':len(x['exercises'])} if x.get('exercises') else {}),
             'chapters':sum(b['type']=='h' for b in x['blocks']),
             'keys':sorted({t['k'] for t in toks if isinstance(t,dict)})})
     andere = [t for t in old['texts'] if t['level'] != 'a1.1']

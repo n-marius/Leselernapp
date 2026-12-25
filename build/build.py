@@ -5,7 +5,8 @@ Aufruf: python3 build/build.py  (-a listet mehrdeutige Formen)
   --lesen 01 02      gibt Texte zur Prüfung aus: betonter Text, darunter je Wort Übersetzung und Form
 Neue oder geänderte Texte werden erst nach der Prüfung laut PRUEFUNG.md veröffentlicht:
   --entwurf          baut ungeprüfte Texte mit (nur auf dem Arbeitszweig)
-  --freigeben 01 02  hält fest, dass diese Texte im jetzigen Stand geprüft sind"""
+  --wege d-01        möglichst wenige Durchgänge durch einen Dialog (Format: DIALOGE.md)
+  --freigeben 01 d-01  hält fest, dass diese Texte im jetzigen Stand geprüft sind"""
 import json, re, sys, glob, os, hashlib
 import pymorphy3
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
@@ -252,20 +253,248 @@ if '--lesen' in sys.argv:
                                          for t in u['tokens'] if isinstance(t,dict)))
             for q in x['questions']: print('?', q['q'], '|', ' / '.join(q['options']))
 
+# Dialoge (dialoge/NN.txt, Format und Regeln in DIALOGE.md)
+BAUARTEN = ('frage','kontext','rolle','bezug')
+MAX_SITUATIONSWOERTER = 100
+woertlich = lambda toks: ''.join(t if isinstance(t, str) else t.get('s', t['t']) for t in toks)
+nur_woerter = lambda toks: [t for t in toks if isinstance(t, dict)]
+
+def dialog(path, grundstock):
+    nr = os.path.basename(path)[:-4]
+    did = 'd-a1.1-' + nr
+    kopf, nodes, idioms, sonder, gruende = {}, {}, {}, 0, {}
+    node = opt = title = None
+    def satz(text, wo, prefix):
+        nonlocal sonder
+        toks, idi, so = sentence_tokens(text, wo, prefix)
+        idioms.update(idi); sonder += so
+        return toks
+    for n, line in enumerate(open(path, encoding='utf-8'), 1):
+        line, wo = line.rstrip(), f"{did}:{n}"
+        if not line.strip(): continue
+        roh = line.strip()
+        if node is None and not roh.startswith('=='):
+            if roh.startswith('# '): title = roh[2:]
+            elif m := re.match(r'(de|schritt|tags|info|lage|partner): *(.*)', roh): kopf[m[1]] = m[2]
+            else: errors.append(f"{wo}: Kopfzeile nicht lesbar")
+            continue
+        if roh.startswith('=='):
+            name = roh[2:].strip()
+            if not re.fullmatch(r'[a-z0-9_]+', name) or name in nodes: errors.append(f"{wo}: Knotenname '{name}' ungültig oder doppelt")
+            node, opt = {'lines':[], 'options':[]}, None
+            nodes[name] = node
+        elif roh.startswith('<'):
+            if not (m := re.match(r'< *((?:\{[^}]*\} *)?)(.*)', roh)): continue
+            bed = {}
+            for teil in filter(None, (t.strip() for t in m[1].strip(' {}').split(';'))):
+                k, _, v = teil.partition('=')
+                bed[k.strip()] = [x.strip() for x in v.split(',')]
+            eingerueckt = line[0] in ' \t'
+            if eingerueckt and not (opt and opt['ok']): errors.append(f"{wo}: Erwiderung ohne passende Antwort"); continue
+            ziel = opt.setdefault('reply', []) if eingerueckt else node['lines']
+            lid = f"{opt['id']}.{len(ziel)}" if eingerueckt else f"{name}.{len(ziel)}"
+            ziel.append({'id':lid, **({'if':bed} if bed else {}), 'tokens':satz(m[2], wo, f"{lid}_")})
+        elif roh[0] in '+-':
+            oid = f"{name}.{'abcdefgh'[len(node['options'])]}"
+            if roh[0] == '+':
+                m = re.match(r'\+ *(.*?) *-> *([a-z0-9_]+) *(?:\[([^\]]*)\])? *$', roh)
+                if not m: errors.append(f"{wo}: '+ Antwort -> knoten [merker=wert]' erwartet"); continue
+                setzt = dict(tuple(x.strip() for x in t.split('=', 1)) for t in (m[3] or '').split(',') if '=' in t)
+                opt = {'id':oid, 'tokens':satz(m[1], wo, f"{oid}_"), 'ok':True, 'to':m[2], **({'set':setzt} if setzt else {})}
+            else:
+                m = re.match(r'- *(.*?) *!(\w+) +(.+)$', roh)
+                if not m or m[2] not in BAUARTEN: errors.append(f"{wo}: falsche Antwort braucht '!bauart Begründung'"); continue
+                opt = {'id':oid, 'tokens':satz(m[1], wo, f"{oid}_"), 'ok':False}
+                gruende[oid] = (m[2], m[3])
+            node['options'].append(opt)
+        elif roh.startswith('ende:'): node['end'] = roh[5:].strip()
+        else: errors.append(f"{wo}: Zeile nicht lesbar")
+    if missing := {'de','schritt','tags','info','lage','partner'} - set(kopf) or not title:
+        errors.append(f"{did}: Kopfzeile fehlt: {missing}"); return None
+
+    # Struktur
+    for name, k in nodes.items():
+        ok = [o for o in k['options'] if o['ok']]
+        if 'end' in k:
+            if k['options']: errors.append(f"{did}:{name}: Ausgang mit Antworten")
+        elif len(ok) != 3 or len(k['options']) != 4: errors.append(f"{did}:{name}: braucht drei passende und eine falsche Antwort")
+        erw = [woertlich([t for z in o.get('reply', []) for t in z['tokens']]) for o in ok]
+        if len({e for e in erw if e}) < len([e for e in erw if e]): errors.append(f"{did}:{name}: gleiche Erwiderung bei zwei Antworten")
+    alle = [o for k in nodes.values() for o in k['options'] if o['ok']]
+    for o in alle:
+        if o['to'] not in nodes: errors.append(f"{did}:{o['id']}: unbekannter Knoten '{o['to']}'")
+        elif not o.get('reply') and sum(p['to'] == o['to'] for p in alle) > 1: errors.append(f"{did}:{o['id']}: Erwiderung fehlt")
+    if any(o['to'] not in nodes for o in alle): return None
+    start = next(iter(nodes))
+    farbe, ordnung = {}, []
+    def tiefe(name):
+        farbe[name] = 1
+        for o in nodes[name]['options']:
+            if not o['ok']: continue
+            if farbe.get(o['to']) == 1: errors.append(f"{did}:{o['id']}: Schleife")
+            elif o['to'] not in farbe: tiefe(o['to'])
+        farbe[name] = 2; ordnung.append(name)
+    tiefe(start)
+    for name in nodes:
+        if name not in farbe: errors.append(f"{did}: Knoten '{name}' nie erreicht")
+    if any('Schleife' in e for e in errors): return None
+    werte = {}
+    for o in alle:
+        for k, v in o.get('set', {}).items(): werte.setdefault(k, set()).add(v)
+    genutzt = {}
+    for k in nodes.values():
+        for z in k['lines'] + [z for o in k['options'] for z in o.get('reply', [])]:
+            for m, vs in z.get('if', {}).items():
+                genutzt[m] = genutzt.get(m, 0) + 1
+                if m not in werte or set(vs) - werte[m]: errors.append(f"{did}:{z['id']}: Bedingung auf nie gesetzten Merker oder Wert")
+
+    # alle erreichbaren Zustände
+    gilt = lambda zeilen, st: [z for z in zeilen if all(st.get(m) in vs for m, vs in z.get('if', {}).items())]
+    zust = lambda name, st: (name, tuple(sorted(st.items())))
+    graph, offen = {}, [zust(start, {})]
+    while offen:
+        z = offen.pop()
+        if z in graph: continue
+        name, st = z[0], dict(z[1]); k = nodes[name]; graph[z] = []
+        hoer = gilt(k['lines'], st)
+        if not hoer and name == start: errors.append(f"{did}:{name}: kein Satz im Zustand {st}")
+        if 'end' not in k and not any(o['ok'] for o in k['options']): errors.append(f"{did}:{name}: Knoten ohne Ausgang")
+        for o in k['options']:
+            if not o['ok']: continue
+            neu = {**st, **o.get('set', {})}
+            antw = gilt(o.get('reply', []), neu)
+            if o.get('reply') and not antw: errors.append(f"{did}:{o['id']}: keine Erwiderung im Zustand {neu}")
+            ziel = zust(o['to'], neu)
+            danach = gilt(nodes[o['to']]['lines'], neu)
+            if not danach and not antw: errors.append(f"{did}:{o['to']}: kein Satz im Zustand {neu}")
+            graph[z].append((o, ziel, antw + danach)); offen.append(ziel)
+
+    # Umfänge (A1.1)
+    memo = {}
+    def mass(z):
+        if z not in memo:
+            if not graph[z]: memo[z] = (0, 0, 0, 0)
+            else:
+                xs = []
+                for o, ziel, gehoert in graph[z]:
+                    w = len(nur_woerter(o['tokens'])) + sum(len(nur_woerter(l['tokens'])) for l in gehoert)
+                    t0, t1, w0, w1 = mass(ziel); xs.append((t0+1, t1+1, w0+w, w1+w))
+                memo[z] = (min(x[0] for x in xs), max(x[1] for x in xs), min(x[2] for x in xs), max(x[3] for x in xs))
+        return memo[z]
+    z0 = zust(start, {})
+    t0, t1, w0, w1 = mass(z0)
+    anfang = sum(len(nur_woerter(l['tokens'])) for l in gilt(nodes[start]['lines'], {}))
+    w0, w1 = w0 + anfang, w1 + anfang
+    ends = [{'id':n, 'name':k['end']} for n, k in nodes.items() if 'end' in k]
+    def h(bed, text):
+        if bed: hinweise.append(f"{did}: {text}")
+    h(t0 < 14 or t1 > 20, f"{t0}-{t1} Antworten je Durchgang, vorgesehen 14-20")
+    h(not 30 <= len(nodes) <= 50, f"{len(nodes)} Knoten, vorgesehen 30-50")
+    h(not 3 <= len(ends) <= 5, f"{len(ends)} Ausgänge, vorgesehen 3-5")
+    h(w0 < 250 or w1 > 450, f"{w0}-{w1} Wörter je Durchgang, vorgesehen 250-450")
+    h(len([m for m in genutzt if genutzt[m] >= 2]) < 2, f"Merker zu selten aufgegriffen: {genutzt}")
+    for z, kanten in graph.items():
+        for o, ziel, gehoert in kanten:
+            for block in (gehoert,):
+                n = len([x for x in re.split(r'[.!?…]+', woertlich([t for l in block for t in l['tokens']] )) if x.strip()])
+                if n > 6: hinweise.append(f"{did}:{o['id']}: {n} Sätze am Stück")
+    for name, k in nodes.items():
+        for o in k['options']:
+            if not 2 <= len(nur_woerter(o['tokens'])) <= 9: hinweise.append(f"{did}:{o['id']}: {len(nur_woerter(o['tokens']))} Wörter in der Antwort")
+    falsch = [(o, k['options']) for k in nodes.values() for o in k['options'] if not o['ok']]
+    if falsch:
+        for b in BAUARTEN:
+            a = sum(g[0] == b for g in gruende.values()) / len(falsch)
+            h(a > .4, f"Bauart {b}: {a:.0%}")
+        lang = lambda o: len(woertlich(o['tokens']).replace('\u0301', ''))
+        kurz = sum(lang(o) < min(lang(x) for x in os_ if x is not o) for o, os_ in falsch) / len(falsch)
+        laengst = sum(lang(o) > max(lang(x) for x in os_ if x is not o) for o, os_ in falsch) / len(falsch)
+        h(kurz > 1/3, f"falsche Antwort in {kurz:.0%} die kürzeste"); h(laengst > 1/3, f"falsche Antwort in {laengst:.0%} die längste")
+    toks = []
+    for k in nodes.values():
+        for l in k['lines']: toks += l['tokens']
+        for o in k['options']:
+            toks += o['tokens']
+            for l in o.get('reply', []): toks += l['tokens']
+    woerter = nur_woerter(toks)
+    situation = {t['k'] for t in woerter if not t['k'].endswith(('|PROPN','|NUM'))} - grundstock
+    h(len(situation) > 12, f"{len(situation)} Situationswörter, höchstens 12: {', '.join(sorted(x.split('|')[0] for x in situation))}")
+    selten = sorted(k.split('|')[0] for k in situation if sum(t['k'] == k for t in woerter) < 3)
+    h(selten, f"Situationswörter seltener als dreimal: {', '.join(selten)}")
+    h(sonder > max(3, len(woerter)*MAX_VOKABELFORMEN), f"{sonder} Formen oberhalb der Stufe ({sonder/len(woerter):.0%})")
+    name_, _, rolle = kopf['partner'].partition('|')
+    daten = {'id':did,'level':'a1.1','step':int(kopf['schritt']),'title':title,'titleDe':kopf['de'],'desc':kopf['info'],
+             'tags':[t.strip() for t in kopf['tags'].split(',')],'scene':kopf['lage'],'partner':{'name':name_.strip(),'role':rolle.strip()},
+             'start':start,'nodes':{n:{k:v for k,v in x.items() if not (k == 'options' and 'end' in x)} for n, x in nodes.items()},
+             'idioms':idioms,'lemmas':{t['k']:lex.get(t['k'],t['de']) for t in woerter}}
+    return {'daten':daten, 'gruende':gruende, 'graph':graph, 'start':z0, 'gilt':gilt, 'turns':[t0, t1], 'ends':ends,
+            'situation':situation, 'keys':sorted({t['k'] for t in woerter}), 'woerter':len(woerter)}
+
+def wege(d):
+    """Möglichst wenige Durchgänge, die zusammen jede passende Antwort und jeden Ausgang enthalten."""
+    graph, out = d['graph'], []
+    fehlt = {o['id'] for k in graph.values() for o, _, _ in k} | {e['id'] for e in d['ends']}
+    while fehlt:
+        memo = {}
+        def best(z):
+            if z not in memo:
+                if not graph[z]: memo[z] = (int(z[0] in fehlt), [])
+                else:
+                    memo[z] = max(((best(ziel)[0] + (o['id'] in fehlt), [(o, ziel, g)] + best(ziel)[1]) for o, ziel, g in graph[z]), key=lambda x: x[0])
+            return memo[z]
+        n, weg = best(d['start'])
+        if not n: break
+        out.append(weg)
+        fehlt -= {o['id'] for o, _, _ in weg} | {weg[-1][1][0]}
+    return out
+
+dialoge, situationswoerter = [], set()
+for path in sorted(glob.glob('dialoge/*.txt')):
+    if d := dialog(path, gesehen):
+        dialoge.append(d); situationswoerter |= d['situation']
+if len(situationswoerter) > MAX_SITUATIONSWOERTER: errors.append(f"{len(situationswoerter)} Situationswörter, für A1.1 höchstens {MAX_SITUATIONSWOERTER}")
+
+def glossen(toks):
+    return ' · '.join(f"{t['t']}={t['de']}" + (f" ({t['m']})" if t.get('m') else '') for t in toks if isinstance(t, dict))
+def zeige(zeile, marke='<'):
+    bed = ''.join(f"{{{m}={','.join(v)}}} " for m, v in zeile.get('if', {}).items())
+    print(f"{marke} {bed}{woertlich(zeile['tokens'])}\n     {glossen(zeile['tokens'])}")
+for d in dialoge:
+    kurz, x = 'd-' + d['daten']['id'][-2:], d['daten']
+    if '--lesen' in sys.argv and kurz in sys.argv:
+        print(f"\n=== {x['id']} {x['title']} | {x['titleDe']} | {x['desc']}\n{x['scene']} | {x['partner']}")
+        for name, k in x['nodes'].items():
+            print(f"\n== {name}" + (f"  [Ausgang: {k['end']}]" if 'end' in k else ''))
+            for l in k['lines']: zeige(l)
+            for o in k.get('options', []):
+                zusatz = f"-> {o['to']} {o.get('set','')}" if o['ok'] else 'FALSCH !%s %s' % d['gruende'][o['id']]
+                print(f"{'+' if o['ok'] else '-'} {woertlich(o['tokens'])}  {zusatz}\n     {glossen(o['tokens'])}")
+                for l in o.get('reply', []): zeige(l, '    <')
+    if '--wege' in sys.argv and kurz in sys.argv:
+        for i, weg in enumerate(wege(d), 1):
+            print(f"\n##### {x['id']} Durchgang {i}")
+            for l in d['gilt'](x['nodes'][x['start']]['lines'], {}): print('<', woertlich(l['tokens']))
+            for o, ziel, gehoert in weg:
+                print(f"   > {woertlich(o['tokens'])}   [{o['id']}]")
+                for l in gehoert: print('<', woertlich(l['tokens']))
+            print('Ausgang:', x['nodes'][weg[-1][1][0]]['end'])
+
 # Freigabe: der Prüfwert umfasst Text, Übersetzungen, Formangaben, Betonungen und Fragen
 frei = json.load(open('freigabe.json', encoding='utf-8')) if os.path.exists('freigabe.json') else {}
-stand = {x['id']: hashlib.sha256(json.dumps(x, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:16] for x in texts}
+stand = {x['id']: hashlib.sha256(json.dumps(x, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:16] for x in texts + [d['daten'] for d in dialoge]}
 if '--freigeben' in sys.argv and not errors:
     for nr in sys.argv[sys.argv.index('--freigeben')+1:]:
-        frei['a1.1-'+nr] = stand['a1.1-'+nr]
+        k = 'd-a1.1-'+nr[2:] if nr.startswith('d-') else 'a1.1-'+nr
+        if k in stand: frei[k] = stand[k]
     json.dump(frei, open('freigabe.json','w',encoding='utf-8'), indent=1, sort_keys=True)
 offen = [t for t in stand if frei.get(t) != stand[t]]
 if offen and '--entwurf' not in sys.argv:
     errors.extend(f"{t}: nicht geprüft (PRUEFUNG.md), vorab nur mit --entwurf" for t in offen)
 
 for e in errors: print('FEHLER', e)
-for h in hinweise: print('HINWEIS', h)
+for h in dict.fromkeys(hinweise): print('HINWEIS', h)
 if '-a' in sys.argv: print('\n'.join(ambiguous))
+for d in dialoge: print(d['daten']['id'], len(d['daten']['nodes']), 'Knoten,', d['turns'], 'Antworten,', d['woerter'], 'Wörter,', len(d['situation']), 'Situationswörter,', len(d['graph']), 'Zustände')
 print(len(texts),'Texte,', total,'Wörter,', len(used),'Grundformen,', len(errors),'Fehler')
 if not errors:
     old = json.load(open('../data/texts.json', encoding='utf-8'))
@@ -283,6 +512,17 @@ if not errors:
             **({'exercises':len(x['exercises'])} if x.get('exercises') else {}),
             'chapters':sum(b['type']=='h' for b in x['blocks']),
             'keys':sorted({t['k'] for t in toks if isinstance(t,dict)})})
+    os.makedirs('../data/dialoge', exist_ok=True)
+    for f in glob.glob('../data/dialoge/d-a1.1-*.json'):
+        if os.path.basename(f)[:-5] not in stand: os.remove(f)
+    dindex = []
+    for d in dialoge:
+        x = d['daten']
+        roh = json.dumps(x, ensure_ascii=False, separators=(',',':'))
+        open(f"../data/dialoge/{x['id']}.json",'w',encoding='utf-8').write(roh)
+        dindex.append({**{k:x[k] for k in ('id','level','step','title','titleDe','desc','tags')}, 'role':x['partner']['role'],
+                       'v':hashlib.sha256(roh.encode()).hexdigest()[:10], 'turns':d['turns'], 'ends':d['ends'], 'keys':d['keys']})
+    dindex += [t for t in old.get('dialogs', []) if t['level'] != 'a1.1']
     andere = [t for t in old['texts'] if t['level'] != 'a1.1']
-    json.dump({**old,'texts':index+andere}, open('../data/texts.json','w',encoding='utf-8'), ensure_ascii=False, separators=(',',':'))
+    json.dump({**old,'texts':index+andere,'dialogs':dindex}, open('../data/texts.json','w',encoding='utf-8'), ensure_ascii=False, separators=(',',':'))
 sys.exit(bool(errors))

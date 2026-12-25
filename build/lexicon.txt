@@ -1208,3 +1208,64 @@
 вчити|V|uv|lernen, lehren|вчить:3s:unterrichtet
 іспит|S|m|Prüfung|іспиті:ls
 мій|Pron||mein|мій:m/m.a
+# --- Dialog 01 Restaurant
+ресторан|S|m|Restaurant|ресторан:ns/as
+столик|S|m|Tischchen|столик:ns/as
+меню|S|n|Speisekarte|меню:ns/as/ls
+сік|S|m|Saft|сік:ns/as соку:gs!:Saft
+салат|S|m|Salat|салат:ns/as салату:gs!:Salat
+рахунок|S|m|Rechnung|рахунок:ns/as
+десерт|S|m|Nachtisch|десерт:ns/as
+вільний|A||frei|вільний:m
+замовляти|V|uv|bestellen|замовляти:inf замовляєте:2p:bestellen замовляємо:1p:bestellen
+квітка|S|f|Blume|квітів:gp!:Blumen
+світло|S|n|Licht|світла:gs!:Licht
+сідати|V|uv|sich setzen|сідайте:imp!:setzen Sie sich
+година|S|f|Stunde|годині:ls:Uhr
+яблуко|S|n|Apfel|яблук:gp!:Äpfeln
+гарячий|A||heiß|гарячий:m гаряче:n
+холодний|A||kalt|холодну:f.a холодна:f холодне:n холодний:m
+смачний|A||lecker|смачне:n
+перший|A||erster|першій:f.l перший:m.a
+їсти|V|uv|essen|їсте:2p:essen
+свіжий|A||frisch|свіже:n свіжа:f свіжої:f.g!
+помідор|S|m|Tomate|помідорами:ip!:Tomaten
+продавати|V|uv|verkaufen|продаю:1s:verkaufe
+м'який|A||weich|м'яке:n
+жити|V|uv|leben|живете:2p:wohnen
+Німеччина|Name|f|Deutschland|Німеччини:g!
+говорити|V|uv|sprechen, reden|говорите:2p:sprechen
+робити|V|uv|machen|робите:2p:machen
+йти|V|uv|gehen|йдіть:imp!:gehen Sie
+понеділок|S|m|Montag|понеділка:gs!:Montag
+брати|V|uv|nehmen|взяти:inf
+брат|S|m|Bruder|брати:np:Brüder
+ваш|Pron||euer, Ihr|ваше:n:Ihr
+сидіти|V|uv|sitzen|сидіть:imp!:bleiben Sie sitzen
+читати|V|uv|lesen|читайте:imp!:lesen Sie
+вечір|S|m|Abend|вечора:gs!:Abend
+приходити|V|uv|kommen|приходьте:imp!:kommen Sie
+прийти|V|v|kommen|прийти:inf
+друг|S|m|Freund|другом:is!:Freund друга:gs!/as:Freund друг:ns
+шматок|S|m|Stück|шматок:ns/as шматки:np/ap:Stücke
+радий|A||froh|радий:m раді:p
+пиріг|S|m|Kuchen|пироги:np:Kuchen
+працювати|V|uv|arbeiten|працюєте:2p:arbeiten
+побачення|S|n|Wiedersehen|побачення:gs!:Wiedersehen
+зустріч|S|f|Treffen|зустрічі:gs!:Wiedersehen
+із|Präp||aus
+дев'ятнадцять|Num||neunzehn
+по-українськи|Adv||auf Ukrainisch
+приємно|Adv||angenehm
+дорого|Adv||teuer
+чудово|Adv||wunderbar
+гарно|Adv||schön
+правда|Pred||nicht wahr
+гривня|S|f|Hrywnja|гривнях:lp!:Hrywnja
+наш|Pron||unser|наше:n
+гарний|A||schön|гарного:m.g!
+вечір|S|m|Abend|вечора:gs!:Abend
+чекати|V|uv|warten|чекаємо:1p:warten
+пиріг|S|m|Kuchen|пирога:gs!:Kuchen
+замовляти|V|uv|bestellen|замовляю:1s:bestelle
+риба|S|f|Fisch|риби:np:Fische

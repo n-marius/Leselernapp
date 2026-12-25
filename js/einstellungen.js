@@ -25,6 +25,7 @@ export function einstellungen(neu) {
     <h3>Schriftart</h3>${wahl('font', Object.entries(FONTS).map(([k, [n, f]]) => [k, n, 'font-family:' + f]))}
     <h3>Zeilenabstand</h3>${wahl('lh', [[1.4, 'eng'], [1.6, 'normal'], [1.9, 'weit']])}
     <label class="schalter">Betonungszeichen<input type="checkbox" data-c="stress" ${s.stress ? 'checked' : ''}></label>
+    <label class="schalter">Bekannte Wörter grün markieren<input type="checkbox" data-c="known" ${s.known !== false ? 'checked' : ''}></label>
     <label class="schalter">Dunkel, wenn das Gerät dunkel ist<input type="checkbox" data-c="night" ${s.night ? 'checked' : ''}></label>`, 'Darstellung');
   const fertig = mitText => { save(); schrift(); neu(mitText); };
   $$('[data-g]', body).forEach(b => b.onclick = () => { s.size = Math.max(15, Math.min(36, s.size + 1 * b.dataset.g)); $('output', body).textContent = s.size; fertig(); });

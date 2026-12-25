@@ -3,7 +3,7 @@ import { $, $$, esc, icon, bare, ohne, speak, kannSprechen, openSheet, closeShee
 import { DB, ART, ladeDaten, ladeText, vorladen, entry, seiten, istFertig, begonnen, anteil, bekannt, sortiert, zuletztGelesen, eintragVon } from './daten.js';
 import { cover, farben } from './cover.js';
 import { schrift } from './einstellungen.js';
-import { reader, verlassen, marken, fernPosition } from './reader.js';
+import { reader, verlassen, ladeBekannte, fernPosition } from './reader.js';
 import * as gist from './sync.js';
 
 const view = $('#view');
@@ -72,7 +72,7 @@ gist.onSync(neu => {
   if (b && !$('#sheet').hidden && !$('form', b)) datenBlatt();
   if (!neu) return;
   const [, seite] = location.hash.split('/');
-  if (seite === 'read') { marken(); fernPosition(); } else if (seite !== 'test') route(true);
+  if (seite === 'read') { ladeBekannte(); fernPosition(); } else if (seite !== 'test') route(true);
 });
 
 /* ---------- Verständnistest ---------- */

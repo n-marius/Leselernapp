@@ -1,7 +1,7 @@
 import { S, get, put, list } from './store.js';
 import { $, $$, esc, icon, bare, speak, kannSprechen, openSheet, closeSheet, sheetOffen } from './util.js';
 import { zier } from './cover.js';
-import { entry, ladeText, istFertig, setzeFertig, leseort, naechster } from './daten.js';
+import { DB, entry, ladeText, istFertig, setzeFertig, leseort, naechster } from './daten.js';
 import { einstellungen } from './einstellungen.js';
 
 const view = $('#view'), bubble = $('#bubble');
@@ -40,6 +40,7 @@ export async function reader(id) {
     <footer class="fuss"><span class="kap" lang="uk"></span><span class="nr"></span><span class="rest"></span></footer></div>`;
   R = { text, words, els: $$('.flow .w'), page: 0, pages: 1 };
   marken();
+  ladeBekannte();
   $('[data-act=back]').onclick = () => location.hash = '#/';
   $('[data-act=aa]').onclick = () => { hideBubble(); einstellungen(neuGesetzt); };
   $('[data-act=toc]')?.addEventListener('click', inhalt);
@@ -60,11 +61,33 @@ function fertigKnopf() {
   b.innerHTML = ja ? `${icon('haken')}Vollständig verstanden` : 'Als vollständig verstanden markieren';
 }
 
+/* ---------- Bekannte Wörter ---------- */
+// Grundform → Formangaben aus allen anderen als verstanden markierten Texten
+export async function ladeBekannte() {
+  const hier = R, bekannt = new Map();
+  if (!hier) return;
+  const andere = S.set.known === false ? [] : DB.texts.filter(t => t.id !== hier.text.id && istFertig(t));
+  for (const t of await Promise.all(andere.map(t => ladeText(t.id).catch(() => null)))) {
+    for (const x of t?.blocks.flatMap(b => b.tokens) || []) {
+      if (typeof x === 'string' || x.k.endsWith('|PROPN') || /^\d/.test(x.k)) continue;
+      if (!bekannt.has(x.k)) bekannt.set(x.k, new Set());
+      bekannt.get(x.k).add(x.m || '');
+    }
+  }
+  if (R !== hier) return;
+  R.bekannt = bekannt;
+  marken();
+}
+
 /* ---------- Angetippte Stellen ---------- */
 // Stellen sind Wortnummern. Wurde der Text inzwischen überarbeitet, gilt das nächstgelegene gleiche Wort.
 export function marken() {
   if (!R) return;
-  R.els.forEach(e => e.classList.remove('seen', 'gemerkt'));
+  R.els.forEach((e, i) => {
+    const formen = R.bekannt?.get(R.words[i].k);
+    e.classList.remove('seen', 'gemerkt', 'bekannt', 'anders');
+    if (formen) e.classList.add(formen.has(R.words[i].m || '') ? 'bekannt' : 'anders');
+  });
   for (const [p, k] of list(`m:${R.text.id}:`)) {
     const passt = i => R.words[i] && (R.words[i].k === k || k.endsWith('|IDIOM') && R.words[i].i);
     let i = +p;
@@ -120,6 +143,7 @@ export function fernPosition() { // auf dem anderen Gerät weitergelesen
 function neuGesetzt(mitText) {
   if (!R) return;
   if (mitText) R.els.forEach((e, i) => e.textContent = S.set.stress && R.words[i].s || R.words[i].t);
+  ladeBekannte();
   layout(leseort(R.text));
 }
 function inhalt() {

@@ -3,6 +3,7 @@ import { $, $$, esc, icon, bare, speak, kannSprechen, openSheet, closeSheet, she
 import { zier } from './cover.js';
 import { DB, entry, ladeText, istFertig, setzeFertig, leseort, naechster } from './daten.js';
 import { einstellungen } from './einstellungen.js';
+import { schreibStand } from './schreiben.js';
 
 const view = $('#view'), bubble = $('#bubble');
 let R = null; // geöffneter Text: {text, words, els, col[], kap[], pages, page, je, step}
@@ -34,6 +35,7 @@ export async function reader(id) {
       <section class="ende" lang="de">${zier(text)}<h2 lang="uk">Кінець</h2>
         <button class="btn" data-act="done"></button>
         ${fragen ? `<button class="btn" data-act="quiz">Verständnistest<small>${esc(testStand(id, fragen))}</small></button>` : ''}
+        ${text.exercises?.length ? '<button class="btn" data-act="write"></button>' : ''}
         ${weiter ? `<button class="btn still" data-act="next">Weiter mit <span lang="uk">${esc(weiter.title)}</span></button>` : ''}
         ${text.source ? `<p class="quelle">Quellen: ${esc(text.source)}</p>` : ''}
       </section></article></div>
@@ -45,6 +47,7 @@ export async function reader(id) {
   $('[data-act=aa]').onclick = () => { hideBubble(); einstellungen(neuGesetzt); };
   $('[data-act=toc]')?.addEventListener('click', inhalt);
   $('[data-act=quiz]')?.addEventListener('click', () => location.hash = '#/test/' + encodeURIComponent(id));
+  $('[data-act=write]')?.addEventListener('click', () => location.hash = '#/write/' + encodeURIComponent(id));
   $('[data-act=next]')?.addEventListener('click', () => location.hash = '#/read/' + encodeURIComponent(weiter.id));
   $('[data-act=done]').onclick = () => { setzeFertig(text, !istFertig(text)); fertigKnopf(); };
   fertigKnopf();
@@ -59,6 +62,8 @@ function fertigKnopf() {
   const b = $('[data-act=done]'), ja = istFertig(R.text);
   b.classList.toggle('an', ja);
   b.innerHTML = ja ? `${icon('haken')}Vollständig verstanden` : 'Als vollständig verstanden markieren';
+  const s = $('[data-act=write]');
+  if (s) { s.disabled = !ja; s.innerHTML = `Schreiben<small>${esc(ja ? schreibStand(R.text.id, R.text.exercises.length) : 'nach dem Verstehen')}</small>`; }
 }
 
 /* ---------- Bekannte Wörter ---------- */

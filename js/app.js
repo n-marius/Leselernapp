@@ -4,6 +4,7 @@ import { DB, ART, ladeDaten, ladeText, vorladen, entry, seiten, istFertig, begon
 import { cover, farben } from './cover.js';
 import { schrift } from './einstellungen.js';
 import { reader, verlassen, ladeBekannte, fernPosition } from './reader.js';
+import { schreiben, faellig } from './schreiben.js';
 import * as gist from './sync.js';
 
 const view = $('#view');
@@ -15,7 +16,7 @@ const umfang = t => `${seiten(t)} ${seiten(t) > 1 ? 'Seiten' : 'Seite'}`;
 function library() {
   const level = DB.levels.find(l => l.id === S.level) || DB.levels[0], texte = sortiert(level.id);
   const start = zuletztGelesen(S.reg), held = start || texte.find(t => !istFertig(t));
-  const stand = t => istFertig(t) ? `<span class="fertig">${icon('haken')}verstanden</span>` : begonnen(t) ? `${Math.round(anteil(t) * 100)} % gelesen` : umfang(t);
+  const stand = t => istFertig(t) && t.exercises && faellig(t.id) ? `<span class="fertig">${Math.min(t.exercises, faellig(t.id))}× schreiben</span>` : istFertig(t) ? `<span class="fertig">${icon('haken')}verstanden</span>` : begonnen(t) ? `${Math.round(anteil(t) * 100)} % gelesen` : umfang(t);
   view.innerHTML = `<div class="page">
     <header class="top"><h1 lang="uk">Читай</h1><p class="zahl"><b>${bekannt()}</b> bekannte Wörter</p><button class="rund" data-act="daten" aria-label="Synchronisieren und sichern">${icon('regler')}</button></header>
     ${held ? `<a class="held" href="${link(held.id)}" style="--g:${farben(held)[0]};--f:${farben(held)[1]}">${einband(held)}
@@ -72,7 +73,7 @@ gist.onSync(neu => {
   if (b && !$('#sheet').hidden && !$('form', b)) datenBlatt();
   if (!neu) return;
   const [, seite] = location.hash.split('/');
-  if (seite === 'read') { ladeBekannte(); fernPosition(); } else if (seite !== 'test') route(true);
+  if (seite === 'read') { ladeBekannte(); fernPosition(); } else if (seite !== 'test' && seite !== 'write') route(true);
 });
 
 /* ---------- Verständnistest ---------- */
@@ -140,12 +141,12 @@ function detail(k) {
 /* ---------- Start ---------- */
 function route(ruhig) {
   const [, seite, arg] = location.hash.split('/'), id = arg && decodeURIComponent(arg), oben = view.scrollTop;
-  if ((seite === 'read' || seite === 'test') && !eintragVon(id)) { location.replace('#/'); return; }
+  if (['read', 'test', 'write'].includes(seite) && !eintragVon(id)) { location.replace('#/'); return; }
   verlassen(); if (ruhig !== true) closeSheet();
-  $('#tabs').hidden = seite === 'read' || seite === 'test';
+  $('#tabs').hidden = ['read', 'test', 'write'].includes(seite);
   $$('#tabs a').forEach(a => a.toggleAttribute('aria-current', a.dataset.tab === (seite === 'words' ? 'words' : 'lib')));
   const fehler = () => view.innerHTML = '<div class="page"><p>Dieser Text ist noch nicht auf dem Gerät. Bitte einmal mit Internetverbindung öffnen.</p><a class="btn" href="#/">Zur Bibliothek</a></div>';
-  if (seite === 'read') reader(id).catch(e => { console.error(e); fehler(); }); else if (seite === 'test') test(id).catch(fehler); else if (seite === 'words') words(); else library();
+  if (seite === 'read') reader(id).catch(e => { console.error(e); fehler(); }); else if (seite === 'test') test(id).catch(fehler); else if (seite === 'write') schreiben(id).catch(e => { console.error(e); fehler(); }); else if (seite === 'words') words(); else library();
   view.scrollTop = ruhig === true ? oben : 0;
 }
 $$('#tabs a').forEach(a => a.insertAdjacentHTML('afterbegin', icon(a.dataset.tab === 'lib' ? 'buch' : 'liste')));

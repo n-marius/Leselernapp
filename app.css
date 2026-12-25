@@ -166,4 +166,26 @@ td.hit{background:linear-gradient(color-mix(in srgb,var(--mark) 40%,transparent)
 .q button.ok{border-color:#2f9457;background:color-mix(in srgb,#2f9457 16%,var(--bg))}
 .q button.no{border-color:#d0383c;background:color-mix(in srgb,#d0383c 14%,var(--bg))}
 .ergebnis{text-align:center;font-size:18px}.ergebnis b{font:600 26px var(--buch)}
+/* Schreiben */
+:root{--orange:#d9822b}
+body[data-theme=grey],body[data-theme=black]{--orange:#f0a04b}
+.schreib{padding-bottom:55vh}
+.balken{height:4px;border-radius:2px;background:var(--flaeche)}.balken i{display:block;height:100%;border-radius:2px;background:var(--akzent)}
+.art{margin:10px 0 22px;font-size:13px;color:var(--muted)}
+.vor{font:400 19px/1.45 var(--buch);color:var(--muted);margin-bottom:14px}
+.satz{font:max(24px,var(--fs))/2.1 var(--ff)}
+.luecke{display:inline-flex;flex-direction:column;vertical-align:top}
+.luecke input{font:inherit;line-height:1.5;height:1.75em;margin-top:.15em;width:5em;max-width:100%;padding:0 4px;text-align:center;color:inherit;background:none;border:0;border-bottom:2px solid var(--muted);border-radius:0;-webkit-appearance:none;user-select:text;-webkit-user-select:text;outline:0}
+.luecke input:focus{border-color:var(--akzent)}
+.luecke input.richtig{border-color:#2f9457;background:color-mix(in srgb,#2f9457 16%,var(--bg))}
+.luecke input.weich{border-color:var(--orange);background:color-mix(in srgb,var(--orange) 16%,var(--bg))}
+.luecke input.hart{border-color:#d0383c;background:color-mix(in srgb,#d0383c 14%,var(--bg))}
+.luecke small{font-size:.75em;line-height:1.5;text-align:center}.luecke small b{font-weight:800;text-decoration:underline}.luecke small i{font:13px var(--sans);color:var(--muted)}
+.hinweise p{margin-top:12px;padding-left:10px;border-left:3px solid var(--line)}
+.hinweise p.weich{border-color:var(--orange)}.hinweise p.hart{border-color:#d0383c}
+.loesung{display:flex;gap:12px;align-items:center;margin-top:20px;padding:12px 16px;border-radius:13px;background:var(--flaeche);font:400 19px/1.5 var(--buch)}
+.loesung p{flex:1}
+.knoepfe{margin-top:18px}
+.fehler{list-style:none;margin:18px 0;font:19px var(--buch)}.fehler li{display:flex;justify-content:center;gap:16px;padding:6px 0}.fehler s{color:var(--muted)}
+
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

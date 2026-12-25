@@ -1,8 +1,8 @@
 // VERSION setzt tools/version.py aus dem Inhalt der App-Dateien. Nicht von Hand ändern.
-const VERSION = '566b978aff';
+const VERSION = 'e4ec3f35e1';
 const APP = 'chytay-app-' + VERSION, DATEN = 'chytay-daten';
 const FILES = ['./', 'index.html', 'app.css', 'manifest.webmanifest', 'icons/icon-180.png', 'fonts/literata-cyrillic.woff2', 'fonts/literata-latin.woff2',
-  ...['app', 'store', 'sync', 'daten', 'reader', 'einstellungen', 'cover', 'util'].map(n => `js/${n}.js`)];
+  ...['app', 'store', 'sync', 'daten', 'reader', 'einstellungen', 'cover', 'util', 'schreiben', 'pruefung'].map(n => `js/${n}.js`)];
 self.addEventListener('install', e => e.waitUntil(caches.open(APP).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== APP && k !== DATEN).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 

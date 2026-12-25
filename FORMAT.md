@@ -60,3 +60,6 @@ Wort-Tokens wie im Text; `g` macht sie zur Lücke (1 immer, 2 erst ab Lernstand 
 }}
 ```
 1 bis 4 Spalten; unveränderliche Wörter: `"tabellen": []`.
+
+## Dialoge
+Verzeichnisfeld `dialogs` und `data/dialoge/<id>.json`: siehe `DIALOGE.md`, Teil B.

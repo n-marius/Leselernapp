@@ -1,6 +1,6 @@
 # Prüfung vor jeder Veröffentlichung
 
-Gilt für jeden neuen oder geänderten Text (Vorgabe Marius). Alle Sätze prüfen, keine Stichproben.
+Gilt für jeden neuen oder geänderten Text und Dialog (Vorgabe Marius); für Dialoge zusätzlich „Prüfung“ in `DIALOGE.md`. Alle Sätze prüfen, keine Stichproben.
 
 ## Ablauf
 1. `python3 build/build.py --entwurf`, dann `python3 tools/wortdaten.py`.

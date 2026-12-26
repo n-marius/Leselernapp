@@ -1488,3 +1488,7 @@
 сон|S|m|Traum|сни:np:Träume
 сонце|S|n|Sonne|сонце:ns/as:Sonne
 слово|S|n|Wort|слово:ns/as
+пара|S|f|Dampf|пару:as
+рости|V|uv|wachsen|ростуть:3p:wachsen
+правило|S|n|Regel|правила:np:Regeln
+любити|V|uv|lieben|любите:2p

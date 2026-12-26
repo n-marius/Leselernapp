@@ -33,7 +33,7 @@ zusätzliche Themenwörter kommen erst in Schritt 2 und 3. 700 ist eine Obergren
 - Personalpronomen in allen vorkommenden Formen (мене, тебе, його, її, нас, вас, їх, мені, тобі, йому, їй) gelten als Vokabeln.
 - Akkusativ belebt (Анна бачить кота) und Vokativ (Марку, мамо) sind frei: ohne sie klingen Gespräche falsch.
 - Andere Formen oberhalb der Stufe (Genitiv, Instrumental, Dativ der Nomen, Imperativ) nur, wenn sie im
-  Lexikon mit `!` als Vokabel zugelassen sind (`карткою:is!:mit Karte`). Höchstens 5 % der Wörter eines Texts. Lieber umformulieren.
+  Lexikon mit `!` als Vokabel zugelassen sind (`карткою:is!:mit Karte`). Höchstens 5 % der Wörter eines Texts. Formen direkt nach einer Zahl (`80 гривень`) zählen nicht. Lieber umformulieren.
 - Schritt 1, 2, 3 in der Kopfzeile ordnet innerhalb der Stufe: 1 = Einstieg (Sätze bis etwa 7 Wörter, viele
   internationale Wörter), 2 = Sätze bis etwa 10 Wörter, 3 = längere Geschichten und Bücher.
 

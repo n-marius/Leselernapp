@@ -80,13 +80,18 @@ Die Tabelle gilt ab A1.2; die Werte für A1.1 stehen oben.
 - Schwerpunkt auf `artikel`. Innerhalb der Artikel vor allem Naturwissenschaft, Wirtschaft und Jura (Schlagwörter `Naturwissenschaft`,
   `Wirtschaft`, `Jura`), nur mit Wörtern und Grammatik der Stufe.
 - Artikel dürfen aus echten Artikeln abgewandelt oder überarbeitet sein. Sie sollen beim Lesen Wissen vermitteln.
+- Präzisierung (Marius, 26.12.2026), gilt sobald die Stufe das trägt: Artikel aus Naturwissenschaft, Wirtschaft und Jura
+  beruhen auf Vorlagen und behandeln vor allem aktuelle Erkenntnisse und Entwicklungen, im Stil von Spektrum der
+  Wissenschaft oder LTO. Die abschließenden Wortlisten gelten weiter.
 - Erfundene Gesprächstexte ohne echten Spannungsbogen nachrangig. Geschichten brauchen einen Spannungsbogen (Märchen eignen sich).
 - Gilt für neue Texte; die vorhandenen bleiben. Der Lernmodus „Dialoge“ ist davon nicht berührt.
 
 ### Vorlagen und Fakten
-Das Repository ist öffentlich. Als Textvorlage nur gemeinfreie oder frei lizenzierte Quellen (Lizenzbedingungen und
-Quellenangabe in `quelle:` beachten), sonst nur die Fakten in eigener Formulierung. Jede Sachaussage an Quellen prüfen,
-Rechtsangaben gegen die geltende ukrainische Fassung. (Setzung des Koordinators, nicht von Marius.)
+Das Repository ist öffentlich. Unverschlüsselte Texte: als Vorlage nur gemeinfreie oder frei lizenzierte Quellen
+(Lizenzbedingungen und Quellenangabe in `quelle:` beachten), sonst nur die Fakten in eigener Formulierung.
+Lizenzgebundene Vorlagen ausschließlich über den verschlüsselten Weg nach GESCHUETZT.md; Quelle und Klartext nie ins
+Repository. Jede Sachaussage an Quellen prüfen, Rechtsangaben gegen die geltende ukrainische Fassung.
+(Setzung des Koordinators, nicht von Marius.)
 
 ## Qualität
 

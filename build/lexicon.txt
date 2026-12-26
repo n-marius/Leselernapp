@@ -1557,43 +1557,45 @@
 
 # --- A1.1 Texte Dialog 03
 Барсик|Name|m|Barsik|
-брати|V|uv|nehmen|бери:imp!:nimm
-веселий|A||fröhlich|весела:f
+сестра|S|f|Schwester|сестра:ns сестри:gs!:Schwester
 вечеря|S|f|Abendessen|вечеря:ns
-сестра|S|f|Schwester|сестра:ns сестри:gs!:Schwester сестру:as
-замовляти|V|uv|bestellen|замовляй:imp!:bestell замовляємо:1p:bestellen
-купувати|V|uv|kaufen|купуй:imp!:kauf купуємо:1p:kaufen
-лимон|S|m|Zitrone|лимон:ns/as
 піца|S|f|Pizza|піца:ns піцу:as
-український|A||ukrainisch|українські:p
-брудно|Adv||schmutzig|
-бігати|V|uv|rennen, laufen|бігаю:1s:renne
-важко|Adv||schwer|
-ви|Pron||ihr, Sie|вами:i:euch
-вечеряти|V|uv|zu Abend essen|вечеряти:inf
-вміти|V|uv|können (gelernt haben)|вмієш:2s:kannst
-гарно|Adv||schön|
-готувати|V|uv|kochen|готуй:imp!:koch
-допомагати|V|uv|helfen|допомагати:inf
-друг|S|m|Freund|друже:vs!:Freund
+сіль|S|f|Salz|
+посуд|S|m|Geschirr|посуд:ns/as
 зустріч|S|f|Treffen|зустрічі:gs!:Wiedersehen
-казати|V|uv|sagen|казати:inf
-картопля|S|f|Kartoffeln|картоплею:is!:Kartoffeln
-мити|V|uv|waschen|миєш:2s:spülst мию:1s:spüle
-писати|V|uv|schreiben|пиши:imp!:schreib
-поганий|A||schlecht|погане:n
-посуд|S|m|Geschirr|посуд:as
-робити|V|uv|machen|робити:inf
-сіль|S|f|Salz|сіль:ns
-смачний|A||lecker|смачну:f.a
-ти|Pron||du|тобою:i:dir
-четвертий|A||vierter|четвертій:f.l
-чисто|Adv||sauber|
-чудо|S|n|Wunder|чудо:ns
-шостий|A||sechster|шостій:f.l
+квітка|S|f|Blume|квіти:ap:Blumen
+риба|S|f|Fisch|риби:ap:Fische
+помідор|S|m|Tomate|помідори:ap:Tomaten
+веселий|A||fröhlich|весела:f
+чудовий|A||wunderbar|чудова:f
+брудний|A||schmutzig|брудний:m брудна:f
+дорогий|A||teuer|дороге:n
+малий|A||klein|малі:p.a малий:m.a
+білий|A||weiß|білі:p.a
+червоний|A||rot|червоні:p.a
+свіжий|A||frisch|свіжу:f.a
+український|A||ukrainisch|українську:f.a
 щасливий|A||glücklich|щасливі:p
-вечір|S|m|Abend|вечора:gs!:Abend
+четвертий|A||vierter|четвертій:f.l
+шостий|A||sechster|шостій:f.l
+твій|Pron||dein|твій:m.a
+два|Num||zwei|дві:a:zwei
+сто|Num||hundert|
+тридцять|Num||dreißig|
+важко|Adv||schwer|
+вміти|V|uv|können (gelernt haben)|вмієш:2s:kannst
+допомагати|V|uv|helfen|допомагати:inf допомагаю:1s:helfe
+допомогти|V|pf|helfen|допомогти:inf
+замовляти|V|uv|bestellen|замовляти:inf
+йти|V|uv|gehen|йдеш:2s:gehst ідеш:2s:gehst
+купувати|V|uv|kaufen|купуємо:1p:kaufen
+мити|V|uv|waschen|мити:inf мию:1s:spüle миєш:2s:spülst
+писати|V|uv|schreiben|писати:inf
 працювати|V|uv|arbeiten|працюємо:1p:arbeiten
-дати|V|pf|geben|дати:inf
-овоч|S|m|Gemüse|овочі:np:Gemüse
-фільм|S|m|Film|фільми:np:Filme
+робити|V|uv|machen|робити:inf роблю:1s:mache
+бувай|Interj||tschüss|
+дорогий|A||teuer|дорога:f
+їсти|V|uv|essen|їм:1s:esse
+чашка|S|f|Tasse|чашки:np:Tassen
+кіт|S|m|Kater|котів:ap:Katzen
+гість|S|m|Gast|гостей:ap:Gäste

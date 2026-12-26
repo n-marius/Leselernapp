@@ -27,7 +27,7 @@ Gilt für jeden neuen oder geänderten Text und Dialog (Vorgabe Marius); für Di
 - Keine muttersprachliche Gegenlesung.
 - Nicht in Wiktionary belegt: Арсенальна, Борщик, Майдан, Незалежність, Ринок, гав-гав,
   ескалатор, жабка (auch Plural жа́бки), смачно, спочатку, справа, список, йдемо́.
-- Gespräche d-a1.1-01 und -02 (Stand 26.12.2026): neue Betonungen nur offline gegen das Paket `ukrainian-word-stress`
+- Gespräche d-a1.1-01, -02 und -03 (Stand 26.12.2026): neue Betonungen nur offline gegen das Paket `ukrainian-word-stress`
   geprüft, aus dem sie stammen. Keine unabhängige Kontrolle; Wiktionary-Abgleich offen.
 - Grammatiksammlung (`js/grammatik.js`, 26.12.2026): Formen und Betonungen nur offline gegen pymorphy3 und das
   Wörterbuch von `ukrainian-word-stress` geprüft und von Hand durchgesehen; Wiktionary-Abgleich offen.

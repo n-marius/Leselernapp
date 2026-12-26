@@ -1391,7 +1391,7 @@
 морквина|S|f|Möhre|морквини:np:Möhren
 мрія|S|f|Traum|мрії:np:Träume
 мур|Interj||schnurr
-Мурко|Name|f|Murka|мурко:v
+Мурка|Name|f|Murka|мурко:v
 муркотіти|V|uv|schnurren|муркоче:3s:schnurrt
 місяць|S|m|Monat|місяці:ls
 навколо|Präp||um … herum

@@ -197,9 +197,9 @@ body[data-theme=grey],body[data-theme=black]{--orange:#f0a04b}
 .verlauf{position:relative;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:8px max(var(--rand),calc(50% - 320px)) 40vh;display:flex;flex-direction:column;gap:10px;font:var(--fs)/var(--lh) var(--ff)}
 .verlauf>*{flex:none}
 .lage-de{font:14px/1.45 var(--sans);color:var(--muted);text-align:center;margin-bottom:8px}
-.rede{align-self:flex-start;display:flex;align-items:flex-end;max-width:88%;padding:8px 14px;border-radius:18px 18px 18px 5px;background:var(--flaeche);overflow-wrap:anywhere}
-.rede.ich{align-self:flex-end;border-radius:18px 18px 5px 18px;background:color-mix(in srgb,var(--akzent) 13%,var(--bg))}
-.rede .ton{flex:none;width:34px;height:34px;display:grid;place-items:center;color:var(--muted);margin:0 -8px -3px 4px}.ton .ic{width:18px}
+.verlauf .rede{align-self:flex-start;display:flex;align-items:flex-end;max-width:88%;padding:8px 14px;border-radius:18px 18px 18px 5px;background:var(--flaeche);overflow-wrap:anywhere}
+.verlauf .rede.ich{align-self:flex-end;border-radius:18px 18px 5px 18px;background:color-mix(in srgb,var(--akzent) 13%,var(--bg))}
+.verlauf .ton{flex:none;width:34px;height:34px;display:grid;place-items:center;color:var(--muted);margin:0 -8px -3px 4px}.ton .ic{width:18px}
 .wahl{display:flex;flex-direction:column;gap:8px;margin-top:8px}
 .antwort{display:flex;align-items:stretch;border:2px solid var(--line);border-radius:15px;overflow-wrap:anywhere}
 .antwort p{flex:1;min-width:0;padding:8px 14px}

@@ -1,5 +1,6 @@
 import { get, put, list } from './store.js';
 import { bare } from './util.js';
+import { entsperren, geheimAdresse } from './schloss.js';
 export let DB, DICT = {};
 export const ART = { buch: ['Bücher', 'Buch'], geschichte: ['Geschichten', 'Geschichte'], artikel: ['Artikel', 'Artikel'], gespraech: ['Gespräche', 'Gespräch'] };
 const A6_ZEICHEN = 1000; // Zeichen je Seite eines gedruckten A6-Buchs in Normalschrift
@@ -9,6 +10,13 @@ const woerterbuch = () => 'data/woerterbuch.json?v=' + (DB.dictV || 0);
 export async function ladeDaten() {
   DB = await json('data/texts.json');
   DICT = await json(woerterbuch());
+  // geschützte Artikel: Verzeichniseintrag und Text liegen nur entschlüsselt im Arbeitsspeicher
+  const geheim = await entsperren(DB.schutz);
+  for (const { meta, text } of geheim?.texts || []) {
+    DB.texts.push({ ...meta, geschuetzt: true });
+    texte.set(meta.id, { ...meta, ...text });
+  }
+  Object.assign(DICT, geheim?.dict);
 }
 const texte = new Map();
 const adresse = t => `data/texts/${encodeURIComponent(t.id)}.json?v=${t.v}`;
@@ -26,7 +34,7 @@ export async function ladeDialog(id) {
 }
 /** Alle Texte für das Lesen ohne Netz in den Zwischenspeicher holen (macht der Service Worker). */
 export async function vorladen() {
-  for (const u of ['data/texts.json', woerterbuch(), ...DB.texts.map(adresse), ...(DB.dialogs || []).map(dialogAdresse)]) try { await fetch(u); } catch { return; }
+  for (const u of ['data/texts.json', woerterbuch(), ...(DB.schutz ? [geheimAdresse(DB.schutz)] : []), ...DB.texts.filter(t => !t.geschuetzt).map(adresse), ...(DB.dialogs || []).map(dialogAdresse)]) try { await fetch(u); } catch { return; }
 }
 
 export const entry = k => DICT[k] || { lemma: bare(k), wortart: '', eigenschaften: [], tabellen: [] };

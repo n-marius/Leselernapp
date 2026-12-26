@@ -130,6 +130,7 @@ body #bubble.saved{--b1:#f7d154!important;color:#2f2600}
 .schalter input:checked{background:#2f9457}.schalter input:checked::after{transform:translateX(20px)}
 .toc{list-style:none}.toc button{display:flex;justify-content:space-between;gap:16px;width:100%;min-height:48px;align-items:center;text-align:left;border-bottom:1px solid var(--line);font:400 18px var(--buch)}
 .toc i{font:14px var(--sans);color:var(--muted)}.toc .on{color:var(--akzent);font-weight:600}
+.page.sperre{max-width:380px;padding-top:max(18vh,48px);text-align:center}.sperre .btn{max-width:none}.sperre h1{margin-bottom:28px}.sperre label{display:block;margin-bottom:8px;color:var(--muted)}.sperre input{text-align:center}
 .lage{font-weight:600;margin:4px 0 10px}.lage.schlecht{color:var(--akzent)}
 .schritte{margin:14px 0 14px 20px}.schritte li{margin-bottom:8px;padding-left:4px}.schritte a{color:var(--akzent);font-weight:600;text-decoration:underline}
 form label{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}

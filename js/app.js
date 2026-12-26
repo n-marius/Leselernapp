@@ -7,6 +7,7 @@ import { reader, verlassen, auffrischen, fernPosition } from './reader.js';
 import { hideBubble } from './wort.js';
 import { dialoge, dialog, verlasseDialog, eintrag, auffrischen as dialogAuffrischen } from './dialog.js';
 import { schreiben, faellig } from './schreiben.js';
+import { grammatik, uebersicht, thema } from './grammatik.js';
 import * as gist from './sync.js';
 
 const view = $('#view');
@@ -145,14 +146,15 @@ function route(ruhig) {
   const [, seite, arg] = location.hash.split('/'), id = arg && decodeURIComponent(arg), oben = view.scrollTop;
   if (['read', 'test', 'write'].includes(seite) && !eintragVon(id)) { location.replace('#/'); return; }
   if ((seite === 'dialog' && !eintrag(id)) || (seite === 'dialoge' && !DB.dialogs?.length)) { location.replace('#/'); return; }
+  if (seite === 'grammatik' && arg && !thema(id)) { location.replace('#/grammatik'); return; }
   verlassen(); verlasseDialog(); hideBubble(); if (ruhig !== true) closeSheet();
-  $('#tabs').hidden = ['read', 'test', 'write', 'dialog'].includes(seite);
-  $$('#tabs a').forEach(a => a.toggleAttribute('aria-current', a.dataset.tab === (seite === 'words' ? 'words' : seite === 'dialoge' ? 'dialoge' : 'lib')));
+  $('#tabs').hidden = ['read', 'test', 'write', 'dialog'].includes(seite) || (seite === 'grammatik' && !!arg);
+  $$('#tabs a').forEach(a => a.toggleAttribute('aria-current', a.dataset.tab === (seite === 'words' ? 'words' : seite === 'dialoge' ? 'dialoge' : seite === 'grammatik' ? 'grammatik' : 'lib')));
   const fehler = () => view.innerHTML = '<div class="page"><p>Dieser Text ist noch nicht auf dem Gerät. Bitte einmal mit Internetverbindung öffnen.</p><a class="btn" href="#/">Zur Bibliothek</a></div>';
-  if (seite === 'read') reader(id).catch(e => { console.error(e); fehler(); }); else if (seite === 'test') test(id).catch(fehler); else if (seite === 'write') schreiben(id).catch(e => { console.error(e); fehler(); }); else if (seite === 'dialoge') dialoge(); else if (seite === 'dialog') dialog(id).catch(e => { console.error(e); fehler(); }); else if (seite === 'words') words(); else library();
+  if (seite === 'read') reader(id).catch(e => { console.error(e); fehler(); }); else if (seite === 'test') test(id).catch(fehler); else if (seite === 'write') schreiben(id).catch(e => { console.error(e); fehler(); }); else if (seite === 'dialoge') dialoge(); else if (seite === 'dialog') dialog(id).catch(e => { console.error(e); fehler(); }); else if (seite === 'grammatik') arg ? uebersicht(id) : grammatik(); else if (seite === 'words') words(); else library();
   view.scrollTop = ruhig === true ? oben : 0;
 }
-$$('#tabs a').forEach(a => a.insertAdjacentHTML('afterbegin', icon({ lib: 'buch', dialoge: 'blasen', words: 'liste' }[a.dataset.tab])));
+$$('#tabs a').forEach(a => a.insertAdjacentHTML('afterbegin', icon({ lib: 'buch', dialoge: 'blasen', words: 'liste', grammatik: 'tabelle' }[a.dataset.tab])));
 load(); schrift();
 ladeDaten().then(() => {
   $('[data-tab=dialoge]').hidden = !DB.dialogs?.length;

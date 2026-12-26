@@ -29,3 +29,5 @@ Gilt für jeden neuen oder geänderten Text und Dialog (Vorgabe Marius); für Di
   ескалатор, жабка (auch Plural жа́бки), смачно, спочатку, справа, список, йдемо́.
 - Gespräch d-a1.1-01 (Stand 25.12.2026): neue Betonungen nur offline gegen das Paket `ukrainian-word-stress`
   geprüft, aus dem sie stammen. Keine unabhängige Kontrolle; Wiktionary-Abgleich offen.
+- Grammatiksammlung (`js/grammatik.js`, 26.12.2026): Formen und Betonungen nur offline gegen pymorphy3 und das
+  Wörterbuch von `ukrainian-word-stress` geprüft und von Hand durchgesehen; Wiktionary-Abgleich offen.

@@ -1,6 +1,7 @@
 """Baut ../data/texts.json (Verzeichnis) und ../data/texts/<id>.json aus lexicon.txt, einheiten.txt,
 texts/*.txt und questions.json und prüft Wortschatz, Grammatik, Wortgruppen und Umfang (STUFEN.md).
 
+Geschützte Artikel (GESCHUETZT.md) kommen aus dem privaten Ordner und werden nur verschlüsselt ausgegeben.
 Aufruf: python3 build/build.py  (-a listet mehrdeutige Formen)
   --lesen 01 02      gibt Texte zur Prüfung aus: betonter Text, darunter je Wort Übersetzung und Form
 Neue oder geänderte Texte werden erst nach der Prüfung laut PRUEFUNG.md veröffentlicht:
@@ -11,7 +12,16 @@ import json, re, sys, glob, os, hashlib
 import pymorphy3
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, '../tools')
-from wortdaten import betont, richtig
+from wortdaten import betont, richtig, eintrag as woerterbucheintrag
+import schloss
+# Privater Ordner mit derselben Gliederung: texts/*.txt, questions.json, lexicon.txt, einheiten.txt, freigabe.json
+GEHEIM = sorted(glob.glob(str(schloss.PRIV.resolve() / 'texts' / '*.txt')))
+def zeilen(name):
+    pfade = [name] + ([str(schloss.PRIV.resolve() / name)] if (schloss.PRIV / name).exists() else [])
+    return [z for p in pfade for z in open(p, encoding='utf-8').read().split('\n')]
+def privat_json(name):
+    p = schloss.PRIV / name
+    return json.loads(p.read_text(encoding='utf-8')) if p.exists() else {}
 # Kürzel im Lexikon -> (Schlüsselwortart laut tools/wortdaten.py)
 POS = {'S':'NOUN','Name':'PROPN','V':'VERB','A':'ADJ','Pron':'PRON','Num':'NUM','Adv':'ADV','Konj':'CONJ',
        'Präp':'ADP','Part':'PART','Interj':'INTJ','Pred':'PRED'}
@@ -61,7 +71,7 @@ def stressed(w, lemma, pos, tag):
     return ''.join(c if c=='\u0301' else next(it) for c in s)
 
 lex, forms, erlaubt = {}, {}, set()
-for line in open('lexicon.txt', encoding='utf-8'):
+for line in zeilen('lexicon.txt'):
     if line.startswith('#') or not line.strip(): continue
     lemma, pos, g, de, *rest = line.rstrip('\n').split('|', 4)
     key = f"{lemma}|{POS[pos]}"
@@ -76,7 +86,7 @@ for line in open('lexicon.txt', encoding='utf-8'):
         forms.setdefault(f.lower(), []).append((key, pos, g, tags.split('/'), gl or de))
 
 einheiten = {}
-for line in open('einheiten.txt', encoding='utf-8'):
+for line in zeilen('einheiten.txt'):
     if line.strip() and not line.startswith('#'):
         w, de, info = (line.rstrip('\n').split('|') + [''])[:3]
         einheiten[w] = (de, info)
@@ -191,9 +201,15 @@ def uebungen(tid, nr):
     return aus
 
 questions = json.load(open('questions.json', encoding='utf-8'))
+questions.update(privat_json('questions.json'))
+oeffentlich, geheime_ids = None, set()
 texts, used, total, gesehen, fragewoerter = [], set(), 0, set(), []
-for path in sorted(glob.glob('texts/*.txt')):
+for path in sorted(glob.glob('texts/*.txt')) + [None] + GEHEIM:
+    if path is None: oeffentlich = set(gesehen); continue
     nr = os.path.basename(path)[:-4]
+    if path in GEHEIM:
+        nr = 'g' + nr.lstrip('g')
+        geheime_ids.add('a1.1-' + nr)
     tid = 'a1.1-' + nr
     lines = [l.rstrip() for l in open(path, encoding='utf-8').read().split('\n') if l.strip()]
     title, kopf, lines = lines[0][2:], {}, lines[1:]
@@ -234,9 +250,9 @@ for path in sorted(glob.glob('texts/*.txt')):
                   **({'exercises':ueb} if ueb else {}),
                   'lemmas':{t['k']:lex.get(t['k'],t['de']) for t in words}})
 for wo, t in fragewoerter:
-    if t['k'] not in gesehen and not t['k'].endswith(('|PROPN','|NUM')):
+    if t['k'] not in (gesehen if wo.split(':')[0] in geheime_ids else oeffentlich) and not t['k'].endswith(('|PROPN','|NUM')):
         errors.append(f"{wo}: '{t['t']}' kommt in keinem Text vor")
-if len(gesehen) > MAX_GRUNDFORMEN: errors.append(f"{len(gesehen)} Grundformen, für A1.1 höchstens {MAX_GRUNDFORMEN}")
+if len(oeffentlich) > MAX_GRUNDFORMEN: errors.append(f"{len(oeffentlich)} Grundformen, für A1.1 höchstens {MAX_GRUNDFORMEN}")
 
 if '--lesen' in sys.argv:
     for x in texts:
@@ -490,7 +506,7 @@ def wege(d):
 
 dialoge, situationswoerter = [], set()
 for path in sorted(glob.glob('dialoge/*.txt')):
-    if d := dialog(path, gesehen):
+    if d := dialog(path, oeffentlich):
         dialoge.append(d); situationswoerter |= d['situation']
 if len(situationswoerter) > MAX_SITUATIONSWOERTER: errors.append(f"{len(situationswoerter)} Situationswörter, für A1.1 höchstens {MAX_SITUATIONSWOERTER}")
 
@@ -524,12 +540,15 @@ for d in dialoge:
 
 # Freigabe: der Prüfwert umfasst Text, Übersetzungen, Formangaben, Betonungen und Fragen
 frei = json.load(open('freigabe.json', encoding='utf-8')) if os.path.exists('freigabe.json') else {}
+frei.update(privat_json('freigabe.json'))
 stand = {x['id']: hashlib.sha256(json.dumps(x, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:16] for x in texts + [d['daten'] for d in dialoge]}
 if '--freigeben' in sys.argv and not errors:
     for nr in sys.argv[sys.argv.index('--freigeben')+1:]:
         k = 'd-a1.1-'+nr[2:] if nr.startswith('d-') else 'a1.1-'+nr
         if k in stand: frei[k] = stand[k]
-    json.dump(frei, open('freigabe.json','w',encoding='utf-8'), indent=1, sort_keys=True)
+    json.dump({k:v for k,v in frei.items() if k not in geheime_ids}, open('freigabe.json','w',encoding='utf-8'), indent=1, sort_keys=True)
+    if geheime_ids:
+        json.dump({k:v for k,v in frei.items() if k in geheime_ids}, open(schloss.PRIV/'freigabe.json','w',encoding='utf-8'), indent=1, sort_keys=True)
 offen = [t for t in stand if frei.get(t) != stand[t]]
 if offen and '--entwurf' not in sys.argv:
     errors.extend(f"{t}: nicht geprüft (PRUEFUNG.md), vorab nur mit --entwurf" for t in offen)
@@ -543,18 +562,19 @@ if not errors:
     old = json.load(open('../data/texts.json', encoding='utf-8'))
     os.makedirs('../data/texts', exist_ok=True)
     for f in glob.glob('../data/texts/a1.1-*.json'):
-        if os.path.basename(f)[:-5] not in stand: os.remove(f)
-    index = []
+        if os.path.basename(f)[:-5] not in stand or os.path.basename(f)[:-5] in geheime_ids: os.remove(f)
+    index, geheim = [], []
     for x in texts:
         roh = json.dumps(x, ensure_ascii=False, separators=(',',':'))
-        open(f"../data/texts/{x['id']}.json",'w',encoding='utf-8').write(roh)
+        if x['id'] not in geheime_ids: open(f"../data/texts/{x['id']}.json",'w',encoding='utf-8').write(roh)
         toks = [t for b in x['blocks'] for t in b['tokens']]
-        index.append({**{k:v for k,v in x.items() if k not in ('blocks','idioms','questions','lemmas','exercises')},
+        (geheim if x['id'] in geheime_ids else index).append({**{k:v for k,v in x.items() if k not in ('blocks','idioms','questions','lemmas','exercises')},
             'v':hashlib.sha256(roh.encode()).hexdigest()[:10],
             'words':sum(isinstance(t,dict) for t in toks), 'chars':sum(len(t if isinstance(t,str) else t['t']) for t in toks),
             **({'exercises':len(x['exercises'])} if x.get('exercises') else {}),
             'chapters':sum(b['type']=='h' for b in x['blocks']),
             'keys':sorted({t['k'] for t in toks if isinstance(t,dict)})})
+        if x['id'] in geheime_ids: geheim[-1] = {'meta':geheim[-1], 'text':x}
     os.makedirs('../data/dialoge', exist_ok=True)
     for f in glob.glob('../data/dialoge/d-a1.1-*.json'):
         if os.path.basename(f)[:-5] not in stand: os.remove(f)
@@ -568,4 +588,10 @@ if not errors:
     dindex += [t for t in old.get('dialogs', []) if t['level'] != 'a1.1']
     andere = [t for t in old['texts'] if t['level'] != 'a1.1']
     json.dump({**old,'texts':index+andere,'dialogs':dindex}, open('../data/texts.json','w',encoding='utf-8'), ensure_ascii=False, separators=(',',':'))
+    # Ohne privaten Ordner bleibt die verschlüsselte Datei, wie sie ist
+    if geheim:
+        k = '../data/woerterbuch-korrekturen.json'
+        fix = json.load(open(k, encoding='utf-8')) if os.path.exists(k) else {}
+        keys = sorted({k for g in geheim for k in g['meta']['keys'] if not k.endswith('|NUM')})
+        schloss.versiegeln({'texts':geheim, 'dict':{k:{**woerterbucheintrag(k)[0], **fix.get(k, {})} for k in keys}})
 sys.exit(bool(errors))

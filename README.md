@@ -1,6 +1,6 @@
 # Читай – Ukrainisch lesen
 
-PWA ohne Build-Schritt. Datenformat: `FORMAT.md`, Inhaltsvorgaben: `STUFEN.md`, simulierte Gespräche: `DIALOGE.md`. Grammatiksammlung: `js/grammatik.js`.
+PWA ohne Build-Schritt. Datenformat: `FORMAT.md`, Inhaltsvorgaben: `STUFEN.md`, simulierte Gespräche: `DIALOGE.md`. Grammatiksammlung: `js/grammatik.js`. Passcode und geschützte Artikel: `GESCHUETZT.md`.
 
 ## Veröffentlichen (einmalig, GitHub Pages)
 1. https://github.com/n-marius/Leselernapp/settings/pages öffnen.

@@ -1554,3 +1554,46 @@
 брат|S|m|Bruder|брата:gs!:Bruder
 літо|S|n|Sommer|літо:ns/as
 Оля|Name|f|Olja|Олю:a
+
+# --- A1.1 Texte Dialog 03
+Барсик|Name|m|Barsik|
+брати|V|uv|nehmen|бери:imp!:nimm
+веселий|A||fröhlich|весела:f
+вечеря|S|f|Abendessen|вечеря:ns
+сестра|S|f|Schwester|сестра:ns сестри:gs!:Schwester сестру:as
+замовляти|V|uv|bestellen|замовляй:imp!:bestell замовляємо:1p:bestellen
+купувати|V|uv|kaufen|купуй:imp!:kauf купуємо:1p:kaufen
+лимон|S|m|Zitrone|лимон:ns/as
+піца|S|f|Pizza|піца:ns піцу:as
+український|A||ukrainisch|українські:p
+брудно|Adv||schmutzig|
+бігати|V|uv|rennen, laufen|бігаю:1s:renne
+важко|Adv||schwer|
+ви|Pron||ihr, Sie|вами:i:euch
+вечеряти|V|uv|zu Abend essen|вечеряти:inf
+вміти|V|uv|können (gelernt haben)|вмієш:2s:kannst
+гарно|Adv||schön|
+готувати|V|uv|kochen|готуй:imp!:koch
+допомагати|V|uv|helfen|допомагати:inf
+друг|S|m|Freund|друже:vs!:Freund
+зустріч|S|f|Treffen|зустрічі:gs!:Wiedersehen
+казати|V|uv|sagen|казати:inf
+картопля|S|f|Kartoffeln|картоплею:is!:Kartoffeln
+мити|V|uv|waschen|миєш:2s:spülst мию:1s:spüle
+писати|V|uv|schreiben|пиши:imp!:schreib
+поганий|A||schlecht|погане:n
+посуд|S|m|Geschirr|посуд:as
+робити|V|uv|machen|робити:inf
+сіль|S|f|Salz|сіль:ns
+смачний|A||lecker|смачну:f.a
+ти|Pron||du|тобою:i:dir
+четвертий|A||vierter|четвертій:f.l
+чисто|Adv||sauber|
+чудо|S|n|Wunder|чудо:ns
+шостий|A||sechster|шостій:f.l
+щасливий|A||glücklich|щасливі:p
+вечір|S|m|Abend|вечора:gs!:Abend
+працювати|V|uv|arbeiten|працюємо:1p:arbeiten
+дати|V|pf|geben|дати:inf
+овоч|S|m|Gemüse|овочі:np:Gemüse
+фільм|S|m|Film|фільми:np:Filme

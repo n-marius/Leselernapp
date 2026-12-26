@@ -1,6 +1,7 @@
 # Ріпка
 de: Die Rübe
 art: geschichte
+stufe: a2
 schritt: 1
 tags: Märchen
 info: Eine sehr große Rübe und eine sehr lange Reihe von Helfern.

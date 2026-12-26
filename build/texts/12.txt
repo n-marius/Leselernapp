@@ -1,7 +1,7 @@
 # Новий сусід
 de: Der neue Nachbar
 art: geschichte
-stufe: a1.2
+stufe: a2
 schritt: 2
 tags: Alltag
 info: In der Wohnung nebenan ist jemand eingezogen, und nachts hört man seltsame Musik.

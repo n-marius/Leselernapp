@@ -1,6 +1,7 @@
 # Конституція України
 de: Die Verfassung der Ukraine
 art: artikel
+stufe: a2
 schritt: 2
 tags: Jura
 info: Was die Verfassung über Sprache, Flagge und Rechte sagt.

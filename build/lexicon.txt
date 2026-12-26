@@ -1492,3 +1492,4 @@
 рости|V|uv|wachsen|ростуть:3p:wachsen
 правило|S|n|Regel|правила:np:Regeln
 любити|V|uv|lieben|любите:2p
+сон|S|m|Traum|сон:ns/as:Schlaf

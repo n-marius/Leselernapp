@@ -1,6 +1,7 @@
 # Гривня
 de: Die Hrywnja
 art: artikel
+stufe: a2
 schritt: 2
 tags: Wirtschaft, Kultur
 info: Wessen Gesichter man in der Ukraine in der Tasche trägt.

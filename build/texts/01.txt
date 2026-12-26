@@ -1,6 +1,7 @@
 # Привіт! Це я
 de: Hallo! Das bin ich
 art: gespraech
+themenwoerter: легенда, лінивий, програміст, рудий, сметана
 schritt: 1
 info: Anna und Marko sprechen im Café über ihre Städte und über Annas Kater.
 tags: Alltag

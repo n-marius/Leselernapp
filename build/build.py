@@ -37,7 +37,6 @@ OK = {'S':{'ns','np','as','ap','ls','vs'}, 'Name':{'n','a','l','v'}, 'V':set(PER
 ARTEN = {'gespraech':(120,350,25), 'artikel':(300,700,35), 'geschichte':(500,1500,45), 'buch':(3000,6000,130)}
 ARTEN_A11 = {'gespraech':(100,350,15), 'artikel':(120,400,25), 'geschichte':(200,900,25), 'buch':(1500,4000,60)}
 MAX_VOKABELFORMEN = .05  # Anteil der mit "!" zugelassenen Formen je Text
-MAX_GRUNDFORMEN = 700    # Wortschatz der ganzen Stufe
 # A1.1: Anteil der Nomen/Adjektive/Zahlen außerhalb Nominativ, Akkusativ, Vokativ (nur feste Wendungen) und der Imperative
 KASUS_ALT = .06          # Text 01 und 03 (Maßstab, Stand vor dem 26.12.2026)
 KASUS_NEU = .05          # alle neuen Texte
@@ -51,6 +50,22 @@ def kasus_pruefen(tid, words, grenze):
         or 'Imperativ' in t.get('m',''))]
     if len(schwer) > grenze * len(words):
         errors.append(f"{tid}: {len(schwer)/len(words):.1%} schwere Formen (höchstens {grenze:.0%}): {', '.join(schwer)}")
+
+# Abschließende Grundwortlisten je Stufe (wortlisten/*.txt), jede Stufe enthält die vorigen
+VARIANTEN = [('вже','уже'),('весь','все','усе','всі','усі','увесь'),('вдома','удома'),('ввечері','увечері'),('зранку','уранці','вранці'),
+             ('вночі','уночі'),('вдень','удень'),('іти','йти'),('нічого','ніщо'),('вчора','учора')]
+MAX_THEMENWOERTER, MAX_THEMENWOERTER_DIALOG = 5, 25
+def klein(w): return w.replace('\u0301','').replace('’',"'").lower()
+def wortlisten():
+    out, bisher = {}, set()
+    for stufe in ('a1.1','a1.2','a1.3'):
+        bisher = bisher | {w for l in open(f'wortlisten/{stufe}.txt', encoding='utf-8') if not l.startswith('#') for w in klein(l).split()}
+        out[stufe] = bisher.union(*[v for v in VARIANTEN if bisher & set(v)])
+    return out
+LISTEN = wortlisten()
+
+def ausserhalb(words, stufe):
+    return {klein(t['k'].split('|')[0]) for t in words if not t['k'].endswith(('|PROPN','|NUM'))} - LISTEN[stufe]
 
 def describe(pos, tag):
     if not tag or tag == '-': return ''
@@ -228,7 +243,7 @@ for path in sorted(glob.glob('texts/*.txt')) + [None] + GEHEIM:
     tid = 'a1.1-' + nr
     lines = [l.rstrip() for l in open(path, encoding='utf-8').read().split('\n') if l.strip()]
     title, kopf, lines = lines[0][2:], {}, lines[1:]
-    while lines and (m := re.match(r'(de|art|stufe|schritt|tags|info|quelle): *(.*)', lines[0])):
+    while lines and (m := re.match(r'(de|art|stufe|schritt|tags|info|quelle|themenwoerter): *(.*)', lines[0])):
         kopf[m[1]] = m[2]; lines.pop(0)
     art = kopf.get('art')
     if art not in ARTEN: errors.append(f"{tid}: 'art:' muss eine von {', '.join(ARTEN)} sein"); continue
@@ -252,6 +267,12 @@ for path in sorted(glob.glob('texts/*.txt')) + [None] + GEHEIM:
     neu = eigene - gesehen_je.setdefault(stufe, set())
     gesehen_je[stufe] |= neu
     gesehen |= eigene
+    if stufe in LISTEN:
+        aussen = ausserhalb(words, stufe)
+        themen = {klein(w.strip()) for w in kopf.get('themenwoerter','').split(',') if w.strip()}
+        if aussen - themen: errors.append(f"{tid}: nicht auf der Wortliste {stufe.upper()}: {', '.join(sorted(aussen - themen))}")
+        if themen - aussen: errors.append(f"{tid}: unnötige Themenwörter: {', '.join(sorted(themen - aussen))}")
+        if len(themen) > MAX_THEMENWOERTER: errors.append(f"{tid}: {len(themen)} Themenwörter, höchstens {MAX_THEMENWOERTER}")
     if stufe == 'a1.1': kasus_pruefen(tid, words, KASUS_ALT if nr in ('01','03') else KASUS_NEU)
     von, bis, maxneu = (ARTEN_A11 if stufe == 'a1.1' else ARTEN)[art]
     if not von <= len(words) <= bis: hinweise.append(f"{tid}: {len(words)} Wörter, für {art} vorgesehen {von}-{bis}")
@@ -271,8 +292,6 @@ for path in sorted(glob.glob('texts/*.txt')) + [None] + GEHEIM:
 for wo, t in fragewoerter:
     if t['k'] not in (gesehen if wo.split(':')[0] in geheime_ids else oeffentlich) and not t['k'].endswith(('|PROPN','|NUM')):
         errors.append(f"{wo}: '{t['t']}' kommt in keinem Text vor")
-a11 = gesehen_je.get('a1.1', set())
-if len(a11) > MAX_GRUNDFORMEN: errors.append(f"{len(a11)} Grundformen, für A1.1 höchstens {MAX_GRUNDFORMEN}")
 
 if '--lesen' in sys.argv:
     for x in texts:
@@ -291,7 +310,6 @@ if '--lesen' in sys.argv:
 
 # Dialoge (dialoge/NN.txt, Format und Regeln in DIALOGE.md)
 BAUARTEN = ('frage','kontext','rolle','bezug')
-MAX_SITUATIONSWOERTER = 100
 woertlich = lambda toks: ''.join(t if isinstance(t, str) else t.get('s', t['t']) for t in toks)
 nur_woerter = lambda toks: [t for t in toks if isinstance(t, dict)]
 
@@ -350,7 +368,7 @@ def dialog(path, grundstock):
         roh = line.strip()
         if node is None and not roh.startswith('=='):
             if roh.startswith('# '): title = roh[2:]
-            elif m := re.match(r'(de|schritt|tags|info|lage|partner): *(.*)', roh): kopf[m[1]] = m[2]
+            elif m := re.match(r'(de|stufe|schritt|tags|info|lage|partner): *(.*)', roh): kopf[m[1]] = m[2]
             else: errors.append(f"{wo}: Kopfzeile nicht lesbar")
             continue
         if roh.startswith('=='):
@@ -493,18 +511,17 @@ def dialog(path, grundstock):
             toks += o['tokens']
             for l in o.get('reply', []): toks += l['tokens']
     woerter = nur_woerter(toks)
-    situation = {t['k'] for t in woerter if not t['k'].endswith(('|PROPN','|NUM'))} - grundstock
-    h(len(situation) > 12, f"{len(situation)} Situationswörter, höchstens 12: {', '.join(sorted(x.split('|')[0] for x in situation))}")
-    selten = sorted(k.split('|')[0] for k in situation if sum(t['k'] == k for t in woerter) < 3)
-    h(selten, f"Situationswörter seltener als dreimal: {', '.join(selten)}")
+    stufe = kopf.get('stufe', 'a1.1')
+    if stufe in LISTEN and len(aussen := ausserhalb(woerter, stufe)) > MAX_THEMENWOERTER_DIALOG:
+        errors.append(f"{did}: {len(aussen)} Wörter nicht auf der Wortliste {stufe.upper()}, höchstens {MAX_THEMENWOERTER_DIALOG}: {', '.join(sorted(aussen))}")
     h(sonder > max(3, len(woerter)*MAX_VOKABELFORMEN), f"{sonder} Formen oberhalb der Stufe ({sonder/len(woerter):.0%})")
     name_, _, rolle = kopf['partner'].partition('|')
-    daten = {'id':did,'level':'a1.1','step':int(kopf['schritt']),'title':title,'titleDe':kopf['de'],'desc':kopf['info'],
+    daten = {'id':did,'level':stufe,'step':int(kopf['schritt']),'title':title,'titleDe':kopf['de'],'desc':kopf['info'],
              'tags':[t.strip() for t in kopf['tags'].split(',')],'scene':kopf['lage'],'partner':{'name':name_.strip(),'role':rolle.strip()},
              'start':start,'nodes':{n:{k:v for k,v in x.items() if not (k == 'options' and 'end' in x)} for n, x in nodes.items()},
              'idioms':idioms,'lemmas':{t['k']:lex.get(t['k'],t['de']) for t in woerter}}
     return {'daten':daten, 'gruende':gruende, 'graph':graph, 'start':z0, 'gilt':gilt, 'turns':[t0, t1], 'ends':ends,
-            'situation':situation, 'keys':sorted({t['k'] for t in woerter}), 'woerter':len(woerter)}
+            'aussen':ausserhalb(woerter, stufe) if stufe in LISTEN else set(), 'keys':sorted({t['k'] for t in woerter}), 'woerter':len(woerter)}
 
 def wege(d):
     """Möglichst wenige Durchgänge, die zusammen jede passende Antwort und jeden Ausgang enthalten."""
@@ -524,11 +541,10 @@ def wege(d):
         fehlt -= {o['id'] for o, _, _ in weg} | {weg[-1][1][0]}
     return out
 
-dialoge, situationswoerter = [], set()
+dialoge = []
 for path in sorted(glob.glob('dialoge/*.txt')):
     if d := dialog(path, oeffentlich):
-        dialoge.append(d); situationswoerter |= d['situation']
-if len(situationswoerter) > MAX_SITUATIONSWOERTER: errors.append(f"{len(situationswoerter)} Situationswörter, für A1.1 höchstens {MAX_SITUATIONSWOERTER}")
+        dialoge.append(d)
 
 def glossen(toks):
     return ' · '.join(f"{t['t']}={t['de']}" + (f" ({t['m']})" if t.get('m') else '') for t in toks if isinstance(t, dict))
@@ -576,8 +592,8 @@ if offen and '--entwurf' not in sys.argv:
 for e in errors: print('FEHLER', e)
 for h in dict.fromkeys(hinweise): print('HINWEIS', h)
 if '-a' in sys.argv: print('\n'.join(ambiguous))
-for d in dialoge: print(d['daten']['id'], len(d['daten']['nodes']), 'Knoten,', d['turns'], 'Antworten,', d['woerter'], 'Wörter,', len(d['situation']), 'Situationswörter,', len(d['graph']), 'Zustände')
-print(len(texts),'Texte,', total,'Wörter,', len(a11),'Grundformen in A1.1,', len(errors),'Fehler')
+for d in dialoge: print(d['daten']['id'], len(d['daten']['nodes']), 'Knoten,', d['turns'], 'Antworten,', d['woerter'], 'Wörter,', len(d['aussen']), 'Wörter außerhalb der Liste,', len(d['graph']), 'Zustände')
+print(len(texts),'Texte,', total,'Wörter,', len(gesehen_je.get('a1.1', ())), 'Grundformen in A1.1,', len(errors),'Fehler')
 if not errors:
     old = json.load(open('../data/texts.json', encoding='utf-8'))
     os.makedirs('../data/texts', exist_ok=True)

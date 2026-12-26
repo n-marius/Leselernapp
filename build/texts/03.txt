@@ -1,6 +1,7 @@
 # Чай і тістечко: у кафе
 de: Tee und Törtchen: im Café
 art: gespraech
+themenwoerter: вміти, лимонний, офіціант, тістечко
 schritt: 1
 info: Bestellen, probieren und eine Karte, die nicht will.
 tags: Alltag, Gespräch

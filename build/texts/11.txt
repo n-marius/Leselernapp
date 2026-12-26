@@ -1,7 +1,7 @@
 # День вишиванки
 de: Der Tag der Wyschywanka
 art: artikel
-stufe: a1.2
+stufe: a2
 schritt: 2
 tags: Kultur, Wissen
 info: Warum an einem Donnerstag im Mai so viele bestickte Hemden zu sehen sind.

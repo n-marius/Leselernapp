@@ -1,7 +1,7 @@
 # Київське метро
 de: Die Metro von Kyjiw
 art: artikel
-stufe: a1.2
+stufe: a2
 schritt: 2
 tags: Kultur, Wissen
 info: Wie die Kyjiwer Metro Bahn und Schutzraum zugleich ist.

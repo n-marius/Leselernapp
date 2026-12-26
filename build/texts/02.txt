@@ -1,7 +1,7 @@
 # Де мій ключ?
 de: Wo ist mein Schlüssel?
 art: geschichte
-stufe: a1.2
+stufe: a2
 schritt: 2
 tags: Alltag
 info: Anna muss zur Arbeit, aber der Schlüssel ist weg und der Kater schaut unschuldig.

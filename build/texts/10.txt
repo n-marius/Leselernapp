@@ -1,7 +1,7 @@
 # Колобок
 de: Das runde Brötchen
 art: geschichte
-stufe: a1.2
+stufe: a2
 schritt: 2
 tags: Märchen
 info: Ein Brötchen rollt von zu Hause fort und singt sich durch den Wald.

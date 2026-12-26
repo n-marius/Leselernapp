@@ -12,7 +12,8 @@ Zuständig: Teil A und B der Inhalts-Thread, Teil C der App-Thread. Teil B ist d
 - Es gelten Grammatik, Satzlängen und Wortgruppenregel der Stufe aus `STUFEN.md`, auch für die falschen Antworten.
 - Grundstock sind die Wörter aus den Texten der Stufe. Je Dialog höchstens 12 neue Grundformen, die zur Situation gehören
   (Restaurant: Speisekarte, Rechnung). Jede davon kommt im Dialog mindestens dreimal vor.
-- Diese Situationswörter zählen nicht auf die 700 Grundformen der A1.1-Texte. Für alle A1.1-Dialoge zusammen: höchstens 100.
+- Maßstab ist die Wortliste der Stufe (STUFEN.md): je Dialog höchstens 25 Grundwörter außerhalb der Liste.
+  Kopfzeile `stufe:` wie bei Texten (ohne Angabe A1.1).
 - Formen oberhalb der Stufe nur mit `!` im Lexikon, höchstens 5 % der Wörter.
 
 ### Umfang (A1.1)
@@ -188,10 +189,10 @@ Der Build durchläuft alle erreichbaren Zustände (Knoten und Merker).
 - **Fehler:** nicht genau drei passende und eine falsche Antwort; unbekannter oder nie erreichter Knoten; Schleife; Knoten ohne Ausgang;
   kein Satz des Gegenübers übrig, weil keine Bedingung zutrifft (gilt auch für Erwiderungen); Bedingung auf einen nie gesetzten Merker oder Wert;
   passende Antwort ohne Erwiderung, sofern das Ziel nicht ausschließlich über sie erreichbar ist; gleiche Erwiderung bei zwei Antworten
-  eines Knotens; falsche Antwort ohne Bauart und Begründung; mehr als 100 Situationswörter in der Stufe; alles, was schon bei Texten ein Fehler ist.
+  eines Knotens; falsche Antwort ohne Bauart und Begründung; mehr als 25 Wörter außerhalb der Wortliste; alles, was schon bei Texten ein Fehler ist.
 - **Hinweis:** Abweichung von den Umfängen und Anteilen in Teil A, ab `02` auch beim Gesprächsfluss. Hinweise zum Gesprächsfluss vor der Freigabe beheben.
 
-Die Prüfung „kommt in keinem Text vor“ für Testfragen und die Grenze von 700 berücksichtigen Dialoge nicht.
+Die Prüfung „kommt in keinem Text vor“ für Testfragen berücksichtigt Dialoge nicht.
 
 ## C. App
 

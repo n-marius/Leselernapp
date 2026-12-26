@@ -1,5 +1,6 @@
 # У суботу
 de: Verabredung zum Samstag
+stufe: a2
 schritt: 2
 tags: Alltag, Freizeit
 info: Zwei Kinokarten, ein kranker Bruder und ein Freund, der immer Hunger hat.

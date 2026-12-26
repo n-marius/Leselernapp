@@ -8,16 +8,33 @@ Wortlaut nicht abrufbar und ist nicht abgeglichen.
 
 | | A1.1 | A1.2 | A1.3 |
 |---|---|---|---|
-| Grundformen gesamt | höchstens 700 | ca. 1200 | ca. 1900 |
+| Grundformen, neu auf der Stufe | 373 | +400 | +452 |
+| Grundformen gesamt (abschließende Liste) | 373 | 773 | 1225 |
 | Fälle | Nominativ, Akkusativ, Vokativ; andere nur in festen Wendungen | Genitiv, Instrumental mit з, Lokativ | alle Fälle in Sg. und Pl. |
 | Verb | Präsens; Infinitiv nach хотіти, могти, любити, можна, треба | Präteritum, Imperativ | Futur, Aspektpaare, Bewegungsverben, Konditional mit б |
 | Adjektiv, Zahl | Kongruenz in den A1.1-Fällen; Zahlen nur in Angaben | Zahlen mit Nomen, Uhrzeit, Datum | Komparativ, Superlativ |
 | Satzbau | Hauptsätze mit і, а, але, або, тому що; Fragen | бо, коли, де, що | який, щоб, якщо |
 
-Tragfähigkeit: Lektürereihen für Anfänger kommen mit ähnlichem Wortschatz aus. Oxford Bookworms rechnet
-für „Starter“ mit 250 Grundwörtern bei durchschnittlich 1375 Wörtern Text, für Stufe 1 mit 400 bei 5200.
-Kurze Gespräche (Schritt 1) bleiben in einem kleinen Kernwortschatz;
-zusätzliche Themenwörter kommen erst in Schritt 2 und 3. 700 ist eine Obergrenze, kein Ziel.
+## Wortlisten (abschließend)
+
+`build/wortlisten/a1.1.txt`, `a1.2.txt`, `a1.3.txt`; jede Stufe umfasst die vorigen. Quellen und Lizenz: `build/wortlisten/QUELLEN.md`.
+
+Auswahl:
+- Grundmenge sind die 1225 Einzelwörter, die im Ukrainischen Wortschatzprofil PULS als A1 geführt sind oder im
+  Lexikalischen Minimum A1 (Borodin/Turkevych) stehen.
+- A1.1: Funktionswörter, Grundverben und die alltagsnahen A1-Themenfelder (Person, Familie, Wohnen, Stadt, Essen,
+  Zeit, Zahlen, Eigenschaften, Natur). Die Zuordnung zu A1.1 ist eine eigene Auswahl, keine der Quellen
+  untergliedert A1. Wenige feste Wendungen und Wörter gehen über die Quellen hinaus (`будь ласка`, `добраніч`).
+- A1.2: die 400 nächsten, zuerst Wörter aus beiden Quellen, dann nach Häufigkeit (UberText). A1.3: der Rest.
+
+Der Build bricht ab:
+- Text: ein Grundwort steht nicht auf der Liste seiner Stufe und nicht in `themenwoerter:` (höchstens 5 je Text).
+- Dialog: mehr als 25 Grundwörter außerhalb der Liste (Dialoge sind durch die Verzweigungen etwa achtmal so lang).
+- Ausgenommen sind Eigennamen und Ziffern: Sie sind ohne Wortkenntnis verständlich oder nur im Zusammenhang
+  zu lernen. Zahlwörter müssen auf der Liste stehen.
+- Themenwörter erlauben es, über ein Thema überhaupt zu schreiben; die kleine Grenze verhindert Fachtexte.
+
+A2 und höher haben noch keine Liste.
 
 ### A1.1 im Einzelnen
 - **Vorgabe Marius (26.12.2026):** grundsätzlich nur Nominativ und Akkusativ, wenige spezielle Wörter. Maßstab: Text `01` („Привіт! Це я“)
@@ -27,8 +44,8 @@ zusätzliche Themenwörter kommen erst in Schritt 2 und 3. 700 ist eine Obergren
   Formen direkt nach einer Zahl (`1000 років`) zählen ebenfalls nicht.
 - Sätze bis etwa 8 Wörter. Keine Fachwörter, für die es keine deutliche Stütze gibt (internationales Wort, Zahl, Wiederholung).
 - Längen und neue Grundformen in A1.1: Gespräch 100–350 Wörter, bis 15 neu; Artikel 120–400, bis 25; Geschichte 200–900, bis 25.
-- Kopfzeile `stufe: a1.2` verschiebt einen Text in eine höhere Stufe. Die Kennung (`a1.1-NN`) bleibt, damit gespeicherte Wörter und
-  „verstanden“-Markierungen erhalten bleiben. Am 26.12.2026 verschoben: `02`, `04`–`12`.
+- Kopfzeile `stufe:` verschiebt einen Text in eine höhere Stufe. Die Kennung (`a1.1-NN`) bleibt, damit gespeicherte Wörter und
+  „verstanden“-Markierungen erhalten bleiben. Nach A2 verschoben (26.12.2026, Wortschatz weit über A1): `02`, `04`–`12`, `15`, `17`, `18`, Dialog `d-a1.1-02`.
 - Erzählt wird im Präsens, auch in Geschichten, Märchen und Büchern.
 - Personalpronomen in allen vorkommenden Formen (мене, тебе, його, її, нас, вас, їх, мені, тобі, йому, їй) gelten als Vokabeln.
 - Akkusativ belebt (Анна бачить кота) und Vokativ (Марку, мамо) sind frei: ohne sie klingen Gespräche falsch.
@@ -103,6 +120,7 @@ Eine Einheit gibt es nur, wenn die Einzelübersetzungen nebeneinandergelegt den 
 de: Wo ist Borschtschyk?
 art: buch
 stufe: a1.2 (nur wenn nicht A1.1)
+themenwoerter: höchstens 5, nur wenn nötig
 schritt: 3
 tags: Alltag, Krimi
 info: Ein Satz auf Deutsch.

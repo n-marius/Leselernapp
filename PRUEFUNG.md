@@ -31,5 +31,6 @@ Gilt für jeden neuen oder geänderten Text und Dialog (Vorgabe Marius); für Di
   geprüft, aus dem sie stammen. Keine unabhängige Kontrolle; Wiktionary-Abgleich offen.
 - Grammatiksammlung (`js/grammatik.js`, 26.12.2026): Formen und Betonungen nur offline gegen pymorphy3 und das
   Wörterbuch von `ukrainian-word-stress` geprüft und von Hand durchgesehen; Wiktionary-Abgleich offen.
+- 26.12.2026, Wortlisten: geänderte Texte 13, 14, 16 neu gelesen, verschobene Texte inhaltlich unverändert.
 - 26.12.2026, Texte 13–19: alle Sätze, Glossen und Formangaben gelesen; neue Betonungen offline gegen
   das Wörterbuch von `ukrainian-word-stress` geprüft. Wiktionary-Abgleich offen.

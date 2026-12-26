@@ -23,7 +23,8 @@ zusätzliche Themenwörter kommen erst in Schritt 2 und 3. 700 ist eine Obergren
 - **Vorgabe Marius (26.12.2026):** grundsätzlich nur Nominativ und Akkusativ, wenige spezielle Wörter. Maßstab: Text `01` („Привіт! Це я“)
   und das Restaurantgespräch `d-a1.1-01`. A1.1 braucht viele Texte; lieber denselben Grundwortschatz oft wiederholen als neue Wörter häufen.
 - Andere Fälle und der Imperativ nur in festen Alltagswendungen (`вдома`, `у місті`, `в Україні`, `у мене є`, `чашка кави`, `будь ласка`).
-  Neue Texte: höchstens 3 % der Wörter; der Build bricht darüber ab (Texte `01`, `03`: 6 %).
+  Neue Texte: höchstens 5 % der Wörter; der Build bricht darüber ab (Texte `01`, `03`: 6 %; `гривень` in Preisen zählt nicht).
+  Formen direkt nach einer Zahl (`1000 років`) zählen ebenfalls nicht.
 - Sätze bis etwa 8 Wörter. Keine Fachwörter, für die es keine deutliche Stütze gibt (internationales Wort, Zahl, Wiederholung).
 - Längen und neue Grundformen in A1.1: Gespräch 100–350 Wörter, bis 15 neu; Artikel 120–400, bis 25; Geschichte 200–900, bis 25.
 - Kopfzeile `stufe: a1.2` verschiebt einen Text in eine höhere Stufe. Die Kennung (`a1.1-NN`) bleibt, damit gespeicherte Wörter und

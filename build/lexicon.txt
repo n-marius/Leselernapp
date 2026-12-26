@@ -1317,3 +1317,174 @@
 брати|V|uv|nehmen|береш:2s:nimmst
 пес|S|m|Hund|пса:gs!
 Барон|Name|m|Baron|Барон:n
+
+# --- A1.1 Texte 13-19
+англійська|A||englisch|англійська:f
+банк|S|m|Bank|банк:ns
+бачити|V|uv|sehen|бачимо:1p:sehen
+близько|Adv||nah
+бути|V|uv|sein|було:-:war
+важливо|Adv||wichtig
+вгору|Adv||nach oben
+Вернадський|Name|m|Wernadskyj|Вернадський:n
+верховний|A||oberster|верховну:f.a
+весна|S|f|Frühling|весна:ns
+весною|Adv||im Frühling
+витрачати|V|uv|verbrauchen|витрачає:3s:verbraucht
+витягти|V|v|herausziehen|витягти:inf
+Володимир|Name|m|Wolodymyr|Володимир:n
+весь|Pron||alle|всього:g:alles
+вус|S|m|Schnurrhaar|вуса:np:Schnurrhaare
+вчитися|V|uv|lernen|вчитися:inf
+від|Präp||von
+відомий|A||bekannt|відомі:p
+відсоток|S|m|Prozent|відсотків:gp!:Prozent відсоток:ns
+вільно|Adv||frei
+вісім|Num||acht
+гарячий|A||heiß|гаряча:f
+говорити|V|uv|sprechen, reden|говорити:inf
+година|S|f|Stunde|годин:gp!:Stunden
+головний|A||Haupt-|головний:m
+город|S|m|Gemüsegarten|город:as/ns городі:ls
+готівка|S|f|Bargeld|готівки:gs!:Bargeld
+гривня|S|f|Hrywnja|гривнею:is!:Hrywnja гривню:as гривня:ns гривні:ls:Hrywnja
+Григорій|Name|m|Hryhorij|Григорій:n
+Грушевський|Name|m|Hruschewskyj|Грушевський:n
+гріти|V|uv|wärmen|гріє:3s:wärmt
+дванадцять|Num||zwölf
+депутат|S|m|Abgeordneter|депутати:np:Abgeordnete депутатів:gp!:Abgeordnete
+державний|A||staatlich, Staats-|державна:f
+динозавр|S|m|Dinosaurier|динозавр:ns
+день|S|m|Tag|днів:gp!:Tage
+дорого|Adv||teuer
+друкувати|V|uv|drucken|друкує:3s:druckt
+діти|S|p|Kinder|дітям:dp!:Kindern
+діяти|V|uv|gelten, wirken|діє:3s:gilt
+жінка|S|f|Frau|жінки:np:Frauen
+закон|S|m|Gesetz|закон:ns/as закони:np/ap:Gesetze законом:is!:Gesetz
+здоров'я|S|n|Gesundheit|здоров'я:ns
+земля|S|f|Erde|земля:ns землі:gs!
+знати|V|uv|wissen|знаємо:1p:wissen
+зірка|S|f|Stern|зірки:np/ap:Sterne зірка:ns
+кава|S|f|Kaffee|кавою:is!:Kaffee
+коло|S|n|Kreis|колу:ls
+конституційний|A||Verfassungs-|конституційний:m
+конституція|S|f|Verfassung|конституцію:as конституція:ns конституції:gs!
+копійка|S|f|Kopeke|копійок:gp!:Kopeken
+кіт|S|m|Kater|котові:ds!:dem Kater
+коштувати|V|uv|kosten|коштують:3p:kosten
+крутитися|V|uv|sich drehen|крутиться:3s:dreht sich
+кілограм|S|m|Kilogramm|кілограм:ns/as кілограма:gs!
+кішка|S|f|Katze|кішку:as кішка:ns
+легкий|A||leicht|легка:f
+людина|S|f|Mensch|людини:gs!
+лід|S|m|Eis|лід:ns/as
+магазин|S|m|Geschäft|магазину:gs!
+мисливець|S|m|Jäger|мисливець:ns
+Михайло|Name|m|Mychajlo|Михайло:n
+мишка|S|f|Mäuschen (Spielmaus)|мишко:vs мишу:as
+миша|S|f|Maus|мишу:as
+мова|S|f|Sprache|мова:ns
+могти|V|uv|können|можемо:1p:können
+монета|S|f|Münze|монета:ns монетами:ip!:Münzen монети:np/ap:Münzen
+море|S|n|Meer|море:ns/as морі:ls
+морквина|S|f|Möhre|морквини:np:Möhren
+мрія|S|f|Traum|мрії:np:Träume
+мур|Interj||schnurr
+Мурко|Name|f|Murka|мурко:v
+муркотіти|V|uv|schnurren|муркоче:3s:schnurrt
+місяць|S|m|Monat|місяці:ls
+навколо|Präp||um … herum
+назва|S|f|Name|назва:ns
+найбільший|A||größter|найбільша:f
+найважливіший|A||wichtigster|найважливіше:n
+народ|S|m|Volk|народ:ns
+наш|Pron||unser|нашої:f.g:unserer
+небо|S|n|Himmel|небо:ns/as
+німецький|A||deutsch|німецька:f
+Німеччина|Name|f|Deutschland|німеччині:l
+обирати|V|uv|wählen|обирає:3s:wählt
+огірок|S|m|Gurke|огірки:np/ap:Gurken
+озеро|S|n|See|озері:ls
+онука|S|f|Enkelin|онуко:vs онуку:as онука:ns
+освіта|S|f|Bildung|освіту:as
+п'ятий|A||fünfter|п'яте:n
+п'ять|Num||fünf
+пити|V|uv|trinken|п'єш:2s:trinkst пив:-:trank
+падати|V|uv|fallen|падають:3p:fallen
+пара|S|f|Dampf|пара:ns парою:is!:Dampf
+петрушка|S|f|Petersilie|петрушка:ns
+письменник|S|m|Schriftsteller|письменник:ns
+писати|V|uv|schreiben|пишуть:3p:schreiben
+планета|S|f|Planet|планет:gp!:Planeten планета:ns планети:gs!
+платити|V|uv|bezahlen|платять:3p:bezahlen
+побачення|S|n|Wiedersehen|побачення:gs!:Wiedersehen
+поважати|V|uv|achten|поважати:inf поважає:3s:achtet
+повільний|A||langsam|повільне:n
+повітря|S|n|Luft|повітря:ns/as
+подарунок|S|m|Geschenk|подарунок:ns/as
+поет|S|m|Dichter|поет:ns поети:np:Dichter
+поетка|S|f|Dichterin|поетка:ns
+поле|S|n|Feld|поле:ns/as
+поливати|V|uv|gießen|поливає:3s:gießt
+польський|A||polnisch|польська:f
+помідор|S|m|Tomate|помідорів:gp!:Tomaten
+право|S|n|Recht|права:ap/np:Rechte право:as/ns
+правило|S|n|Regel|правило:ns правил:gp!:Regeln
+прапор|S|m|Flagge|прапор:ns
+президент|S|m|Präsident|президент:ns президента:as
+прийти|V|v|kommen|прийду:1s:komme
+приймати|V|uv|beschließen, annehmen|приймають:3p:beschließen приймає:3s:beschließt
+професор|S|m|Professor|професори:np:Professoren
+рада|S|f|Rat (Parlament: Rada)|раду:as
+рости|V|uv|wachsen|росте:3s:wächst
+рухатися|V|uv|sich bewegen|рухаються:3p:bewegen sich
+рівний|A||gleich|рівні:p
+ріпка|S|f|Rübe|ріпка:ns ріпко:vs ріпку:as
+садити|V|uv|pflanzen|садить:3s:pflanzt
+свіжий|A||frisch|свіжі:p
+світити|V|uv|scheinen|світить:3s:scheint
+сила|S|f|Kraft|сили:ap:Kräfte
+сильний|A||stark|сильна:f сильні:p
+синьо-жовтий|A||blau-gelb|синьо-жовтий:m
+синій|A||blau|синє:n
+Сковорода|Name|m|Skoworoda|Сковорода:n
+солодкий|A||süß|солодка:f солодкі:p
+солоний|A||salzig|солона:f
+сонце|S|n|Sonne|сонця:gs!:Sonne
+ставати|V|uv|werden|стає:3s:wird
+суд|S|m|Gericht|суд:ns
+суддя|S|m|Richter|судді:np:Richter
+Сірко|Name|m|Sirko|сірко:n сірку:v
+тварина|S|f|Tier|тварини:np:Tiere
+твердий|A||fest, hart|тверда:f твердий:m
+теплий|A||warm|тепле:n
+третій|A||dritter|третє:n
+тягти|V|uv|ziehen|тягне:3s:zieht тягнуть:3p:ziehen
+українка|S|f|Ukrainerin|українка:ns
+Українка|Name|f|Ukrajinka|українка:n
+український|A||ukrainisch|українська:f
+учений|S|m|Wissenschaftler|учений:ns учені:np:Wissenschaftler
+форма|S|f|Form|форм:gp!:Formen форма:ns форми:ap:Formen
+Франко|Name|m|Franko|франко:n
+філософ|S|m|Philosoph|філософ:ns
+хвилина|S|f|Minute|хвилини:np:Minuten
+хліб|S|m|Brot|хлібом:is!:Brot
+хмара|S|f|Wolke|хмара:ns хмару:as
+червень|S|m|Juni|червня:gs!:Juni
+червоний|A||rot|червоні:p
+четвертий|A||vierter|четверте:n
+чотири|Num||vier
+чути|V|uv|hören|чуєш:2s:hörst
+Шевченко|Name|m|Schewtschenko|шевченко:n
+щасливий|A||glücklich|щасливий:m
+яблуко|S|n|Apfel|яблука:np/ap:Äpfel
+який|Pron||welcher, was für ein|яке:n:das
+євро|S|m|Euro|євро:ns
+Іван|Name|m|Iwan|іван:n
+історик|S|m|Historiker|історик:ns
+гривня|S|f|Hrywnja|гривні:ap/np:Hrywnja
+мова|S|f|Sprache|мови:np:Sprachen
+сон|S|m|Traum|сни:np:Träume
+сонце|S|n|Sonne|сонце:ns/as:Sonne
+слово|S|n|Wort|слово:ns/as

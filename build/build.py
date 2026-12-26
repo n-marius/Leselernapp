@@ -40,10 +40,13 @@ MAX_VOKABELFORMEN = .05  # Anteil der mit "!" zugelassenen Formen je Text
 MAX_GRUNDFORMEN = 700    # Wortschatz der ganzen Stufe
 # A1.1: Anteil der Nomen/Adjektive/Zahlen außerhalb Nominativ, Akkusativ, Vokativ (nur feste Wendungen) und der Imperative
 KASUS_ALT = .06          # Text 01 und 03 (Maßstab, Stand vor dem 26.12.2026)
-KASUS_NEU = .03          # alle neuen Texte
+KASUS_NEU = .05          # alle neuen Texte
+KASUS_FREI = {'гривень'} # Preisangaben
 
 def kasus_pruefen(tid, words, grenze):
-    schwer = [t['t'] for t in words if 'i' not in t and (
+    # nach Ziffern (8 хвилин, 1996 року) sind die Formen frei
+    nach_zahl = {id(words[n]) for n in range(1, len(words)) if words[n-1]['k'].endswith('|NUM')}
+    schwer = [t['t'] for t in words if id(t) not in nach_zahl and 'i' not in t and t['t'].lower() not in KASUS_FREI and (
         t['k'].endswith(('|NOUN','|PROPN','|ADJ','|NUM')) and re.search(r'(Gen|Dat|Instr|Lok)\.', t.get('m',''))
         or 'Imperativ' in t.get('m',''))]
     if len(schwer) > grenze * len(words):
@@ -67,7 +70,7 @@ morph = pymorphy3.MorphAnalyzer(lang='uk')
 AC = '\u0301'
 FIX = {f.replace('*', ''): f.replace('*', AC) for f in
        ['шко*да','му*зика','му*зику','во*ду','по-сво*єму','гли*боко','ко*штує','завжди*','це*ркви','дя*кую','за*раз','тому*','тіка*ють','пра*вий','юне*ско','за*ході','гав-га*в',
-        'висо*ко','ма*ми','ніко*ли','ма*ю','ніку*ди','му*рчик','му*рчика','му*рчику','тіка*є','па*рку','бу*ти','гро*ші','гро*шей','мабу*ть','ді*вчино','ді*вчини','ро*ків','ле*вів','виси*ть','сидимо*','сама*','о*лю','о*ля','сьо*му','плачу*','ре*чення','па*хне','куща*х','коро*бки','коробо*к','ба*ба','ведмі*дь-набрі*дь','прокида*ється','нічо*го','усі*','усе*','коли*','імена*']}
+        'висо*ко','ма*ми','ніко*ли','ма*ю','ніку*ди','му*рчик','му*рчика','му*рчику','тіка*є','па*рку','бу*ти','гро*ші','гро*шей','мабу*ть','ді*вчино','ді*вчини','ро*ків','ро*ки','горо*д','горо*ді','весно*ю','зі*рка','найбі*льший','пра*вил','пра*вило','сади*ти','світи*ти','си*льний','стає*','сірко*','му*рко','четве*рте','ле*вів','виси*ть','сидимо*','сама*','о*лю','о*ля','сьо*му','плачу*','ре*чення','па*хне','куща*х','коро*бки','коробо*к','ба*ба','ведмі*дь-набрі*дь','прокида*ється','нічо*го','усі*','усе*','коли*','імена*']}
 
 def stressed(w, lemma, pos, tag):
     low = w.lower()

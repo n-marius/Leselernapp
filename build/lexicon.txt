@@ -1493,3 +1493,64 @@
 правило|S|n|Regel|правила:np:Regeln
 любити|V|uv|lieben|любите:2p
 сон|S|m|Traum|сон:ns/as:Schlaf
+
+# --- A1.1 Texte 20-22
+осінь|S|f|Herbst|осінь:ns/as
+вівторок|S|m|Dienstag|вівторок:ns/as
+середа|S|f|Mittwoch|середа:ns
+дванадцятий|A||zwölfter|дванадцята:f
+жовтий|A||gelb|жовті:p
+квітка|S|f|Blume|квітки:np:Blumen
+Петро|Name|m|Petro|петре:v
+птах|S|m|Vogel|птахи:np:Vögel
+софійський|A||Sophien-|софійський:m
+тато|S|m|Papa|тату:vs
+Хрещатик|Name|m|Chreschtschatyk (Hauptstraße in Kyjiw)|
+чорний|A||schwarz|чорне:n
+банк|S|m|Bank|банки:np:Banken
+бігати|V|uv|rennen, laufen|бігають:3p:rennen
+везти|V|uv|fahren, befördern|везе:3s:befördert
+вулиця|S|f|Straße|вулиця:ns
+відпочивати|V|uv|sich ausruhen|відпочивають:3p:erholen sich
+вітер|S|m|Wind|вітер:ns/as
+гора|S|f|Berg|гори:np/ap:Berge горах:lp!:Bergen
+гуляти|V|uv|spazieren|гуляють:3p:gehen spazieren
+дерево|S|n|Baum|дерев:gp!:Bäume
+довгий|A||lang|довга:f
+закритий|A||geschlossen|закриті:p
+картина|S|f|Bild|картини:np:Bilder
+картопля|S|f|Kartoffeln|картоплі:gs!:Kartoffeln
+летіти|V|uv|fliegen|летять:3p:fliegen
+магазин|S|m|Geschäft|магазини:np:Geschäfte
+малий|A||klein|мала:f малий:m
+мільйон|S|m|Million|мільйони:np:Millionen
+міст|S|m|Brücke|міст:ns/as
+неправда|S|f|Unwahrheit|неправда:ns
+парк|S|m|Park|парків:gp!:Parks
+плавати|V|uv|schwimmen|плавають:3p:schwimmen
+південь|S|m|Süden|південь:as півдні:ls
+собор|S|m|Kathedrale|собор:ns
+сьомий|A||siebter|сьома:f
+танути|V|uv|tauen, schmelzen|тане:3s:schmilzt
+фотографія|S|f|Foto|фотографії:ap:Fotos
+школа|S|f|Schule|школі:ls
+шумний|A||laut|шумна:f
+яблуко|S|n|Apfel|яблук:gp!:Äpfel
+яблучний|A||Apfel-|яблучний:m
+їжа|S|f|Essen|їжу:as
+їсти|V|uv|essen|їси:2s:isst
+пиріг|S|m|Kuchen|пироги:ap:Kuchen
+зима|S|f|Winter|зимою:is!:im Winter
+літо|S|n|Sommer|літом:is!:im Sommer
+восени|Adv||im Herbst|
+вгорі|Adv||oben|
+вниз|Adv||nach unten|
+Карпати|Name|p|Karpaten|
+Софія|Name|f|Sophia (Sophienkathedrale)|
+учень|S|m|Schüler|учні:np:Schüler
+бо|Konj||denn, weil|
+чути|V|uv|hören|чуємо:1p:hören
+річка|S|f|Fluss|річки:np:Flüsse
+брат|S|m|Bruder|брата:gs!:Bruder
+літо|S|n|Sommer|літо:ns/as
+Оля|Name|f|Olja|Олю:a

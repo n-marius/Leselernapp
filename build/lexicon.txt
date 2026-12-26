@@ -1260,3 +1260,63 @@
 церква|S|f|Kirche|церкви:ap:Kirchen
 теплий|A||warm|теплий:m.a
 кожний|Pron||jeder|кожний:m.a:jeden
+
+# --- Dialog 02 Samstag
+брати|V|uv|nehmen|беру:1s беремо:1p
+кіно|S|n|Kino|кіно:ns/as
+базар|S|m|Markt|базару:gs!
+квиток|S|m|Fahrkarte|квитки:ap/np:Karten
+хворий|A||krank|хворий:m
+приходити|V|uv|kommen|приходиш:2s
+восьмий|A||achter|восьмої:f.g!
+робота|S|f|Arbeit|роботи:gs!
+купувати|V|uv|kaufen|купую:1s купуєш:2s
+капуста|S|f|Kohl|капустою:is!
+продавати|V|uv|verkaufen|продаю:1s
+котрий|Pron||welcher|котрій:f.l
+собака|S|m|Hund|собак:gp!:Hunde
+рот|S|m|Maul|рот:as
+дощ|S|m|Regen|дощ:ns/as дощу:gs! дощем:is!
+стіл|S|m|Tisch|столом:is!
+пес|S|m|Hund|псів:ap!:Hunde
+їсти|V|uv|essen|їси:2s
+з'їсти|V|v|aufessen|з'їсть:3s
+ковдра|S|f|Decke|ковдра:ns ковдрі:ls
+квасоля|S|f|Bohnen|квасолі:gs!
+брат|S|m|Bruder|братові:ds!:dem Bruder братом:is!:Bruder
+буряк|S|m|Rote Bete|буряк:ns/as
+сир|S|m|Käse, Quark|сир:ns/as
+час|S|m|Zeit|часу:gs!
+мій|Pron||mein|моєму:m.d!
+ми|Pron||wir|нами:i!:uns
+ви|Pron||ihr, Sie|вами:i!:euch
+субота|S|f|Samstag|суботи:gs!
+неділя|S|f|Sonntag|неділі:gs!
+новина|S|f|Neuigkeit|новина:ns
+здоровий|A||gesund|здоровий:m
+просити|V|uv|bitten|просить:3s
+готувати|V|uv|kochen|готуємо:1p
+Данило|Name|m|Danylo|Данило:n
+дорогий|A||teuer|дорогий:m
+робити|V|uv|machen|робимо:1p
+писати|V|uv|schreiben|напиши:imp!:schreib
+різати|V|uv|schneiden|ріжу:1s різати:inf
+сам|Pron||selbst|сам:m
+сумний|A||traurig|сумний:m
+іти|V|uv|gehen|іду:1s
+спати|V|uv|schlafen|сплю:1s спи:imp!:schlaf
+шкода|Adv||schade
+починати|V|uv|anfangen|починаємо:1p
+працювати|V|uv|arbeiten|працюєш:2s
+чекати|V|uv|warten|чекаєш:2s
+продавати|V|uv|verkaufen|продають:3p
+довгий|A||lang|довгий:m
+маленький|A||klein|маленькому:m.l!
+видно|Adv||zu sehen
+мати|V|uv|haben|маємо:1p
+інший|A||anderer|інше:n
+суп|S|m|Suppe|суп:ns/as
+казати|V|uv|sagen|кажеш:2s
+їсти|V|uv|essen|їм:1s:esse
+мама|S|f|Mama|мами:gs!
+дорогий|A||teuer|дорога:f

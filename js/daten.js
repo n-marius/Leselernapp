@@ -52,12 +52,13 @@ export function bekannt() {
   DB.texts.filter(istFertig).forEach(t => t.keys.forEach(k => k.endsWith("|PROPN") || s.add(k)));
   return s.size;
 }
-export const sortiert = level => DB.texts.filter(t => t.level === level).sort((a, b) => a.step - b.step || (a.id < b.id ? -1 : 1));
+/* hidden: noch nicht freigegebene Stufe. Nicht anzeigen, aber für Lesestand und bekannte Wörter behalten. */
+export const sortiert = level => DB.texts.filter(t => t.level === level && !t.hidden).sort((a, b) => a.step - b.step || (a.id < b.id ? -1 : 1));
 export function naechster(id) {
   const t = eintragVon(id), alle = sortiert(t.level), i = alle.indexOf(t);
   return [...alle.slice(i + 1), ...alle.slice(0, i)].find(x => !istFertig(x)) || null;
 }
 /** Zuletzt gelesener, noch nicht verstandener Text. */
 export function zuletztGelesen(reg) {
-  return list('p:').map(([id]) => [reg['p:' + id][0], eintragVon(id)]).filter(x => x[1] && begonnen(x[1])).sort((a, b) => b[0] - a[0])[0]?.[1];
+  return list('p:').map(([id]) => [reg['p:' + id][0], eintragVon(id)]).filter(x => x[1] && !x[1].hidden && begonnen(x[1])).sort((a, b) => b[0] - a[0])[0]?.[1];
 }

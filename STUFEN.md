@@ -54,6 +54,8 @@ A2 und höher haben noch keine Liste.
 - Schritt 1, 2, 3 in der Kopfzeile ordnet innerhalb der Stufe: 1 = Einstieg (Sätze bis etwa 7 Wörter, viele
   internationale Wörter), 2 = Sätze bis etwa 10 Wörter, 3 = längere Geschichten und Bücher.
 
+**Vorgemerkt für A2 (Marius, 26.12.2026):** Diese Texte entsprechen A2 noch nicht. Vor der Freigabe von A2 werden sie so überarbeitet, dass sie tatsächlich A2 entsprechen (Wortliste, Grammatik, Prüfung nach PRUEFUNG.md). Bis dahin zeigt die App sie nicht an: `VERBORGEN` in `build/build.py` setzt im Verzeichnis `hidden`; Lesestand, gespeicherte und bekannte Wörter bleiben erhalten.
+
 ## Textarten und Längen
 
 Eine A6-Seite hat in der App 1000 Zeichen, das sind rund 180 Wörter.

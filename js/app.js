@@ -17,7 +17,7 @@ const umfang = t => `${seiten(t)} ${seiten(t) > 1 ? 'Seiten' : 'Seite'}`;
 
 /* ---------- Bibliothek ---------- */
 function library() {
-  const level = DB.levels.find(l => l.id === S.level) || DB.levels[0], texte = sortiert(level.id);
+  const level = DB.levels.find(l => l.id === S.level && sortiert(l.id).length) || DB.levels.find(l => sortiert(l.id).length) || DB.levels[0], texte = sortiert(level.id);
   const start = zuletztGelesen(S.reg), held = start || texte.find(t => !istFertig(t));
   const stand = t => istFertig(t) && t.exercises && faellig(t.id) ? `<span class="fertig">${Math.min(t.exercises, faellig(t.id))}× schreiben</span>` : istFertig(t) ? `<span class="fertig">${icon('haken')}verstanden</span>` : begonnen(t) ? `${Math.round(anteil(t) * 100)} % gelesen` : umfang(t);
   view.innerHTML = `<div class="page">
@@ -25,7 +25,7 @@ function library() {
     ${held ? `<a class="held" href="${link(held.id)}" style="--g:${farben(held)[0]};--f:${farben(held)[1]}">${einband(held)}
       <span class="text"><small>${start ? 'Weiterlesen' : 'Als Nächstes'}</small><strong>${esc(held.titleDe)}</strong><span>${esc(held.desc)}</span>
       ${start ? `<span class="fort"><i style="width:${Math.max(3, anteil(held) * 100)}%"></i></span>` : ''}<em>${ART[held.kind]?.[1] || ''} · ${umfang(held)}${start ? ` · ${Math.round(anteil(held) * 100)} % gelesen` : ''}</em></span></a>` : ''}
-    <nav class="stufen" aria-label="Sprachstufe">${DB.levels.map(l => { const leer = !DB.texts.some(t => t.level === l.id); return `<button data-level="${esc(l.id)}" aria-pressed="${l === level}" ${leer ? 'disabled' : ''}>${esc(l.name)}</button>`; }).join('')}</nav>
+    <nav class="stufen" aria-label="Sprachstufe">${DB.levels.map(l => { const leer = !sortiert(l.id).length; return `<button data-level="${esc(l.id)}" aria-pressed="${l === level}" ${leer ? 'disabled' : ''}>${esc(l.name)}</button>`; }).join('')}</nav>
     ${Object.entries(ART).map(([art, [name]]) => {
       const reihe = texte.filter(t => t.kind === art);
       return reihe.length ? `<section><h2>${name}</h2><div class="regal">${reihe.map(t => `<a class="band" href="${link(t.id)}">${einband(t)}<strong>${esc(t.titleDe)}</strong><span>${stand(t)}</span><span class="tags">${t.tags.map(esc).join(', ')}</span></a>`).join('')}</div></section>` : '';
@@ -144,8 +144,8 @@ function detail(k) {
 /* ---------- Start ---------- */
 function route(ruhig) {
   const [, seite, arg] = location.hash.split('/'), id = arg && decodeURIComponent(arg), oben = view.scrollTop;
-  if (['read', 'test', 'write'].includes(seite) && !eintragVon(id)) { location.replace('#/'); return; }
-  if ((seite === 'dialog' && !eintrag(id)) || (seite === 'dialoge' && !DB.dialogs?.length)) { location.replace('#/'); return; }
+  if (['read', 'test', 'write'].includes(seite) && (!eintragVon(id) || eintragVon(id).hidden)) { location.replace('#/'); return; }
+  if ((seite === 'dialog' && (!eintrag(id) || eintrag(id).hidden)) || (seite === 'dialoge' && !DB.dialogs?.some(d => !d.hidden))) { location.replace('#/'); return; }
   if (seite === 'grammatik' && arg && !thema(id)) { location.replace('#/grammatik'); return; }
   verlassen(); verlasseDialog(); hideBubble(); if (ruhig !== true) closeSheet();
   $('#tabs').hidden = ['read', 'test', 'write', 'dialog'].includes(seite) || (seite === 'grammatik' && !!arg);
@@ -157,7 +157,7 @@ function route(ruhig) {
 $$('#tabs a').forEach(a => a.insertAdjacentHTML('afterbegin', icon({ lib: 'buch', dialoge: 'blasen', words: 'liste', grammatik: 'tabelle' }[a.dataset.tab])));
 load(); schrift();
 ladeDaten().then(() => {
-  $('[data-tab=dialoge]').hidden = !DB.dialogs?.length;
+  $('[data-tab=dialoge]').hidden = !DB.dialogs?.some(d => !d.hidden);
   addEventListener('hashchange', route); route();
   gist.sync();
   navigator.serviceWorker?.ready.then(() => setTimeout(vorladen, 1500));

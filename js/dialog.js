@@ -16,7 +16,7 @@ const gespeichert = info => { const g = get('g:' + info.id); return g?.v === inf
 
 /* ---------- Liste ---------- */
 export function dialoge() {
-  const hat = l => DB.dialogs.some(d => d.level === l.id);
+  const sichtbar = DB.dialogs.filter(d => !d.hidden), hat = l => sichtbar.some(d => d.level === l.id);
   const level = DB.levels.find(l => l.id === S.level && hat(l)) || DB.levels.find(hat);
   const stand = d => {
     const n = erreicht(d).length, [a, b] = d.turns;
@@ -25,7 +25,7 @@ export function dialoge() {
   };
   view.innerHTML = `<div class="page"><header class="top"><h1>Dialoge</h1></header>
     <nav class="stufen" aria-label="Sprachstufe">${DB.levels.map(l => `<button data-level="${esc(l.id)}" aria-pressed="${l === level}" ${hat(l) ? '' : 'disabled'}>${esc(l.name)}</button>`).join('')}</nav>
-    <ul class="dialoge">${DB.dialogs.filter(d => d.level === level?.id).sort((a, b) => a.step - b.step || (a.id < b.id ? -1 : 1)).map(d =>
+    <ul class="dialoge">${sichtbar.filter(d => d.level === level?.id).sort((a, b) => a.step - b.step || (a.id < b.id ? -1 : 1)).map(d =>
       `<li><a href="${link(d.id)}"><strong lang="uk">${esc(d.title)}</strong><span>${esc(d.titleDe)}</span><p>${esc(d.desc)}</p><em>${stand(d)}</em></a></li>`).join('')}</ul></div>`;
   $$('[data-level]').forEach(b => b.onclick = () => { S.level = b.dataset.level; save(); dialoge(); });
 }

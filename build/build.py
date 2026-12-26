@@ -55,6 +55,8 @@ def kasus_pruefen(tid, words, grenze):
 VARIANTEN = [('вже','уже'),('весь','все','усе','всі','усі','увесь'),('вдома','удома'),('ввечері','увечері'),('зранку','уранці','вранці'),
              ('вночі','уночі'),('вдень','удень'),('іти','йти'),('нічого','ніщо'),('вчора','учора')]
 MAX_THEMENWOERTER, MAX_THEMENWOERTER_DIALOG = 5, 25
+# Stufen, die noch nicht freigegeben sind: Die App zeigt sie nicht an, behält sie aber (Lesestand, bekannte Wörter).
+VERBORGEN = {'a2'}
 def klein(w): return w.replace('\u0301','').replace('’',"'").lower()
 def wortlisten():
     out, bisher = {}, set()
@@ -606,6 +608,7 @@ if not errors:
         toks = [t for b in x['blocks'] for t in b['tokens']]
         (geheim if x['id'] in geheime_ids else index).append({**{k:v for k,v in x.items() if k not in ('blocks','idioms','questions','lemmas','exercises')},
             'v':hashlib.sha256(roh.encode()).hexdigest()[:10],
+            **({'hidden':True} if x['level'] in VERBORGEN else {}),
             'words':sum(isinstance(t,dict) for t in toks), 'chars':sum(len(t if isinstance(t,str) else t['t']) for t in toks),
             **({'exercises':len(x['exercises'])} if x.get('exercises') else {}),
             'chapters':sum(b['type']=='h' for b in x['blocks']),
@@ -620,6 +623,7 @@ if not errors:
         roh = json.dumps(x, ensure_ascii=False, separators=(',',':'))
         open(f"../data/dialoge/{x['id']}.json",'w',encoding='utf-8').write(roh)
         dindex.append({**{k:x[k] for k in ('id','level','step','title','titleDe','desc','tags')}, 'role':x['partner']['role'],
+                       **({'hidden':True} if x['level'] in VERBORGEN else {}),
                        'v':hashlib.sha256(roh.encode()).hexdigest()[:10], 'turns':d['turns'], 'ends':d['ends'], 'keys':d['keys']})
     dindex += [t for t in old.get('dialogs', []) if not t['id'].startswith('d-a1.1-')]
     andere = [t for t in old['texts'] if not t['id'].startswith('a1.1-')]

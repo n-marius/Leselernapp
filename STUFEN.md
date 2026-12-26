@@ -9,7 +9,7 @@ Wortlaut nicht abrufbar und ist nicht abgeglichen.
 | | A1.1 | A1.2 | A1.3 |
 |---|---|---|---|
 | Grundformen gesamt | höchstens 700 | ca. 1200 | ca. 1900 |
-| Fälle | Nominativ, Akkusativ, Vokativ; Lokativ Sg. nach в, у, на | Genitiv, Instrumental mit з, Lokativ Pl. | alle Fälle in Sg. und Pl. |
+| Fälle | Nominativ, Akkusativ, Vokativ; andere nur in festen Wendungen | Genitiv, Instrumental mit з, Lokativ | alle Fälle in Sg. und Pl. |
 | Verb | Präsens; Infinitiv nach хотіти, могти, любити, можна, треба | Präteritum, Imperativ | Futur, Aspektpaare, Bewegungsverben, Konditional mit б |
 | Adjektiv, Zahl | Kongruenz in den A1.1-Fällen; Zahlen nur in Angaben | Zahlen mit Nomen, Uhrzeit, Datum | Komparativ, Superlativ |
 | Satzbau | Hauptsätze mit і, а, але, або, тому що; Fragen | бо, коли, де, що | який, щоб, якщо |
@@ -20,6 +20,14 @@ Kurze Gespräche (Schritt 1) bleiben in einem kleinen Kernwortschatz;
 zusätzliche Themenwörter kommen erst in Schritt 2 und 3. 700 ist eine Obergrenze, kein Ziel.
 
 ### A1.1 im Einzelnen
+- **Vorgabe Marius (26.12.2026):** grundsätzlich nur Nominativ und Akkusativ, wenige spezielle Wörter. Maßstab: Text `01` („Привіт! Це я“)
+  und das Restaurantgespräch `d-a1.1-01`. A1.1 braucht viele Texte; lieber denselben Grundwortschatz oft wiederholen als neue Wörter häufen.
+- Andere Fälle und der Imperativ nur in festen Alltagswendungen (`вдома`, `у місті`, `в Україні`, `у мене є`, `чашка кави`, `будь ласка`).
+  Neue Texte: höchstens 3 % der Wörter; der Build bricht darüber ab (Texte `01`, `03`: 6 %).
+- Sätze bis etwa 8 Wörter. Keine Fachwörter, für die es keine deutliche Stütze gibt (internationales Wort, Zahl, Wiederholung).
+- Längen und neue Grundformen in A1.1: Gespräch 100–350 Wörter, bis 15 neu; Artikel 120–400, bis 25; Geschichte 200–900, bis 25.
+- Kopfzeile `stufe: a1.2` verschiebt einen Text in eine höhere Stufe. Die Kennung (`a1.1-NN`) bleibt, damit gespeicherte Wörter und
+  „verstanden“-Markierungen erhalten bleiben. Am 26.12.2026 verschoben: `02`, `04`–`12`.
 - Erzählt wird im Präsens, auch in Geschichten, Märchen und Büchern.
 - Personalpronomen in allen vorkommenden Formen (мене, тебе, його, її, нас, вас, їх, мені, тобі, йому, їй) gelten als Vokabeln.
 - Akkusativ belebt (Анна бачить кота) und Vokativ (Марку, мамо) sind frei: ohne sie klingen Gespräche falsch.
@@ -31,6 +39,8 @@ zusätzliche Themenwörter kommen erst in Schritt 2 und 3. 700 ist eine Obergren
 ## Textarten und Längen
 
 Eine A6-Seite hat in der App 1000 Zeichen, das sind rund 180 Wörter.
+
+Die Tabelle gilt ab A1.2; die Werte für A1.1 stehen oben.
 
 | `art:` | Wörter | A6-Seiten | neue Grundformen | Fragen |
 |---|---|---|---|---|
@@ -91,6 +101,7 @@ Eine Einheit gibt es nur, wenn die Einzelübersetzungen nebeneinandergelegt den 
 # Де Борщик?
 de: Wo ist Borschtschyk?
 art: buch
+stufe: a1.2 (nur wenn nicht A1.1)
 schritt: 3
 tags: Alltag, Krimi
 info: Ein Satz auf Deutsch.

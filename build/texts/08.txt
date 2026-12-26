@@ -1,6 +1,7 @@
 # Кав'ярня для двох
 de: Das Café der Großmutter
 art: geschichte
+stufe: a1.2
 schritt: 2
 tags: Reise, Kultur
 info: Marko sucht in Lwiw ein Café, von dem seine Großmutter erzählt.

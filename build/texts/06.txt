@@ -1,6 +1,7 @@
 # Мій день: іспит!
 de: Mein Tag: die Prüfung
 art: geschichte
+stufe: a1.2
 schritt: 2
 tags: Alltag, Studium
 info: Eine Studentin verschläft und jagt durch die Stadt zu ihrer Prüfung.

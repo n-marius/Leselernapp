@@ -1,6 +1,7 @@
 # Де Борщик?
 de: Wo ist Borschtschyk?
 art: buch
+stufe: a1.2
 schritt: 3
 tags: Alltag, Krimi
 info: Annas Kater ist verschwunden, und die Spur führt quer durch Kyjiw.

@@ -1,6 +1,7 @@
 # Рукавичка
 de: Der Fäustling
 art: geschichte
+stufe: a1.2
 schritt: 2
 info: Ukrainisches Volksmärchen: Immer mehr Tiere ziehen in einen verlorenen Handschuh.
 tags: Märchen

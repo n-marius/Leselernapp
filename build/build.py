@@ -35,8 +35,19 @@ OK = {'S':{'ns','np','as','ap','ls','vs'}, 'Name':{'n','a','l','v'}, 'V':set(PER
       'A':{'m','f','n','p','m.n','m.a','m.l','f.a','f.l','n.l','p.a'}}
 # Textart -> (Wörter von, bis, höchstens neue Grundformen)
 ARTEN = {'gespraech':(120,350,25), 'artikel':(300,700,35), 'geschichte':(500,1500,45), 'buch':(3000,6000,130)}
+ARTEN_A11 = {'gespraech':(100,350,15), 'artikel':(120,400,25), 'geschichte':(200,900,25), 'buch':(1500,4000,60)}
 MAX_VOKABELFORMEN = .05  # Anteil der mit "!" zugelassenen Formen je Text
 MAX_GRUNDFORMEN = 700    # Wortschatz der ganzen Stufe
+# A1.1: Anteil der Nomen/Adjektive/Zahlen außerhalb Nominativ, Akkusativ, Vokativ (nur feste Wendungen) und der Imperative
+KASUS_ALT = .06          # Text 01 und 03 (Maßstab, Stand vor dem 26.12.2026)
+KASUS_NEU = .03          # alle neuen Texte
+
+def kasus_pruefen(tid, words, grenze):
+    schwer = [t['t'] for t in words if 'i' not in t and (
+        t['k'].endswith(('|NOUN','|PROPN','|ADJ','|NUM')) and re.search(r'(Gen|Dat|Instr|Lok)\.', t.get('m',''))
+        or 'Imperativ' in t.get('m',''))]
+    if len(schwer) > grenze * len(words):
+        errors.append(f"{tid}: {len(schwer)/len(words):.1%} schwere Formen (höchstens {grenze:.0%}): {', '.join(schwer)}")
 
 def describe(pos, tag):
     if not tag or tag == '-': return ''
@@ -204,6 +215,7 @@ questions = json.load(open('questions.json', encoding='utf-8'))
 questions.update(privat_json('questions.json'))
 oeffentlich, geheime_ids = None, set()
 texts, used, total, gesehen, fragewoerter = [], set(), 0, set(), []
+gesehen_je = {}  # Stufe -> Grundformen
 for path in sorted(glob.glob('texts/*.txt')) + [None] + GEHEIM:
     if path is None: oeffentlich = set(gesehen); continue
     nr = os.path.basename(path)[:-4]
@@ -213,7 +225,7 @@ for path in sorted(glob.glob('texts/*.txt')) + [None] + GEHEIM:
     tid = 'a1.1-' + nr
     lines = [l.rstrip() for l in open(path, encoding='utf-8').read().split('\n') if l.strip()]
     title, kopf, lines = lines[0][2:], {}, lines[1:]
-    while lines and (m := re.match(r'(de|art|schritt|tags|info|quelle): *(.*)', lines[0])):
+    while lines and (m := re.match(r'(de|art|stufe|schritt|tags|info|quelle): *(.*)', lines[0])):
         kopf[m[1]] = m[2]; lines.pop(0)
     art = kopf.get('art')
     if art not in ARTEN: errors.append(f"{tid}: 'art:' muss eine von {', '.join(ARTEN)} sein"); continue
@@ -232,9 +244,13 @@ for path in sorted(glob.glob('texts/*.txt')) + [None] + GEHEIM:
         fragewoerter.extend((wo, t) for t in toks if isinstance(t, dict))
         return ''.join(t if isinstance(t, str) else t.get('s', t['t']) for t in toks)
     q = [[satz(f, f"{tid}:F{n}"), [satz(a, f"{tid}:F{n}") for a in o]] for n, (f, o) in enumerate(q, 1)]
-    neu = {t['k'] for t in words if not t['k'].endswith(('|PROPN','|NUM'))} - gesehen
-    gesehen |= neu
-    von, bis, maxneu = ARTEN[art]
+    stufe = kopf.get('stufe', 'a1.1')
+    eigene = {t['k'] for t in words if not t['k'].endswith(('|PROPN','|NUM'))}
+    neu = eigene - gesehen_je.setdefault(stufe, set())
+    gesehen_je[stufe] |= neu
+    gesehen |= eigene
+    if stufe == 'a1.1': kasus_pruefen(tid, words, KASUS_ALT if nr in ('01','03') else KASUS_NEU)
+    von, bis, maxneu = (ARTEN_A11 if stufe == 'a1.1' else ARTEN)[art]
     if not von <= len(words) <= bis: hinweise.append(f"{tid}: {len(words)} Wörter, für {art} vorgesehen {von}-{bis}")
     if len(neu) > maxneu and nr not in ('01','02','03','04'): hinweise.append(f"{tid}: {len(neu)} neue Grundformen, höchstens {maxneu}")
     if art in ('geschichte','buch'):
@@ -244,7 +260,7 @@ for path in sorted(glob.glob('texts/*.txt')) + [None] + GEHEIM:
     if art == 'buch' and sum(b['type']=='h' for b in blocks) < 6: hinweise.append(f"{tid}: Buch braucht mindestens 6 Kapitel (## Überschrift)")
     ueb = uebungen(tid, nr)
     total += len(words); used |= {t['k'] for t in words}
-    texts.append({'id':tid,'level':'a1.1','kind':art,'step':int(kopf['schritt']),'title':title,'titleDe':kopf['de'],'desc':kopf['info'],
+    texts.append({'id':tid,'level':stufe,'kind':art,'step':int(kopf['schritt']),'title':title,'titleDe':kopf['de'],'desc':kopf['info'],
                   'tags':[t.strip() for t in kopf['tags'].split(',')], **({'source':kopf['quelle']} if 'quelle' in kopf else {}),
                   'blocks':blocks,'idioms':idioms,'questions':[{'q':f,'options':o} for f,o in q],
                   **({'exercises':ueb} if ueb else {}),
@@ -252,7 +268,8 @@ for path in sorted(glob.glob('texts/*.txt')) + [None] + GEHEIM:
 for wo, t in fragewoerter:
     if t['k'] not in (gesehen if wo.split(':')[0] in geheime_ids else oeffentlich) and not t['k'].endswith(('|PROPN','|NUM')):
         errors.append(f"{wo}: '{t['t']}' kommt in keinem Text vor")
-if len(oeffentlich) > MAX_GRUNDFORMEN: errors.append(f"{len(oeffentlich)} Grundformen, für A1.1 höchstens {MAX_GRUNDFORMEN}")
+a11 = gesehen_je.get('a1.1', set())
+if len(a11) > MAX_GRUNDFORMEN: errors.append(f"{len(a11)} Grundformen, für A1.1 höchstens {MAX_GRUNDFORMEN}")
 
 if '--lesen' in sys.argv:
     for x in texts:
@@ -557,7 +574,7 @@ for e in errors: print('FEHLER', e)
 for h in dict.fromkeys(hinweise): print('HINWEIS', h)
 if '-a' in sys.argv: print('\n'.join(ambiguous))
 for d in dialoge: print(d['daten']['id'], len(d['daten']['nodes']), 'Knoten,', d['turns'], 'Antworten,', d['woerter'], 'Wörter,', len(d['situation']), 'Situationswörter,', len(d['graph']), 'Zustände')
-print(len(texts),'Texte,', total,'Wörter,', len(used),'Grundformen,', len(errors),'Fehler')
+print(len(texts),'Texte,', total,'Wörter,', len(a11),'Grundformen in A1.1,', len(errors),'Fehler')
 if not errors:
     old = json.load(open('../data/texts.json', encoding='utf-8'))
     os.makedirs('../data/texts', exist_ok=True)
@@ -585,8 +602,8 @@ if not errors:
         open(f"../data/dialoge/{x['id']}.json",'w',encoding='utf-8').write(roh)
         dindex.append({**{k:x[k] for k in ('id','level','step','title','titleDe','desc','tags')}, 'role':x['partner']['role'],
                        'v':hashlib.sha256(roh.encode()).hexdigest()[:10], 'turns':d['turns'], 'ends':d['ends'], 'keys':d['keys']})
-    dindex += [t for t in old.get('dialogs', []) if t['level'] != 'a1.1']
-    andere = [t for t in old['texts'] if t['level'] != 'a1.1']
+    dindex += [t for t in old.get('dialogs', []) if not t['id'].startswith('d-a1.1-')]
+    andere = [t for t in old['texts'] if not t['id'].startswith('a1.1-')]
     json.dump({**old,'texts':index+andere,'dialogs':dindex}, open('../data/texts.json','w',encoding='utf-8'), ensure_ascii=False, separators=(',',':'))
     # Ohne privaten Ordner bleibt die verschlüsselte Datei, wie sie ist
     if geheim:

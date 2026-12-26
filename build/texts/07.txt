@@ -1,6 +1,7 @@
 # Чому борщ такий важливий?
 de: Warum ist Borschtsch so wichtig?
 art: artikel
+stufe: a1.2
 schritt: 2
 tags: Kultur, Essen
 info: Eine Suppe, die auf einer Liste der UNESCO steht.

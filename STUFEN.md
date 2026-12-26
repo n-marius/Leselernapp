@@ -8,8 +8,8 @@ Wortlaut nicht abrufbar und ist nicht abgeglichen.
 
 | | A1.1 | A1.2 | A1.3 |
 |---|---|---|---|
-| Grundformen, neu auf der Stufe | 373 | +400 | +452 |
-| Grundformen gesamt (abschließende Liste) | 373 | 773 | 1225 |
+| Grundformen, neu auf der Stufe | 373 | +423 | +471 |
+| Grundformen gesamt (abschließende Liste) | 373 | 796 | 1267 |
 | Fälle | Nominativ, Akkusativ, Vokativ; andere nur in festen Wendungen | Genitiv, Instrumental mit з, Lokativ | alle Fälle in Sg. und Pl. |
 | Verb | Präsens; Infinitiv nach хотіти, могти, любити, можна, треба | Präteritum, Imperativ | Futur, Aspektpaare, Bewegungsverben, Konditional mit б |
 | Adjektiv, Zahl | Kongruenz in den A1.1-Fällen; Zahlen nur in Angaben | Zahlen mit Nomen, Uhrzeit, Datum | Komparativ, Superlativ |
@@ -26,6 +26,8 @@ Auswahl:
   Zeit, Zahlen, Eigenschaften, Natur). Die Zuordnung zu A1.1 ist eine eigene Auswahl, keine der Quellen
   untergliedert A1. Wenige feste Wendungen und Wörter gehen über die Quellen hinaus (`будь ласка`, `добраніч`).
 - A1.2: die 400 nächsten, zuerst Wörter aus beiden Quellen, dann nach Häufigkeit (UberText). A1.3: der Rest.
+- Zusätzlich fester Grundwortschatz am Ende der Datei, eigene Auswahl über die A1-Quellen hinaus: Wirtschaft in A1.2
+  (17 neue, 6 aus A1.3 vorgezogen), Jura in A1.3 (25). Die Ausnahmen je Text bleiben unverändert.
 
 Der Build bricht ab:
 - Text: ein Grundwort steht nicht auf der Liste seiner Stufe und nicht in `themenwoerter:` (höchstens 5 je Text).
@@ -139,7 +141,9 @@ Neue Wörter in `build/lexicon.txt`, Fragen in `build/questions.json` (richtige 
 unbekannten Formen, Formen oberhalb der Stufe und nicht zugelassenen Einheiten ab und meldet Umfang, neue und zu
 selten wiederholte Wörter als `HINWEIS`. Hinweise abarbeiten. Danach gilt `PRUEFUNG.md`.
 
-## Themenschwerpunkt Wirtschaft und Jura (Vorgabe Marius, ab A1.2)
+## Themenschwerpunkt Wirtschaft und Jura (Vorgabe Marius, etwas vorgezogen)
+
+Lesart der Vorgabe vom 26.12.2026: A1.1 bleibt unverändert, Wirtschaft beginnt in einfacher Form ab A1.2, Jura ab A1.3.
 
 Naturwissenschaft (Wetter, Körper, Tiere und Pflanzen, Wasser, Weltall) kommt als dritter Schwerpunkt hinzu und ist teils schon in A1.1 möglich.
 
@@ -147,8 +151,8 @@ Vorschlag nach sprachlicher Tragfähigkeit; Schlagwörter `Wirtschaft` und `Jura
 
 | Stufe | Wirtschaft | Jura | dafür tragende Sprache |
 |---|---|---|---|
-| A1.2 | Einkaufen und Preise, Bank und Karte, Arbeitstag, Stellenanzeige, Wohnungssuche | Regeln im Alltag (Hausordnung, Verkehr, „можна / треба / не можна“), Ausweis und Anmeldung | Genitiv (Mengen, Verneinung), Dativ (кому), Vergangenheit, Zahlen |
-| A1.3 | kleiner Betrieb (Café-Gründung), Angebot und Bestellung, Gehalt, Steuern in Grundzügen | Kauf, Miete, Reklamation, ein Streit unter Nachbarn und seine Lösung | Instrumental (Vertragspartner, Zahlungsmittel), Aspekt, Futur, Imperativ, „якщо“-Sätze |
+| A1.2 | Einkaufen und Preise, Bank und Karte, Arbeitstag, Stellenanzeige, Wohnungssuche | noch keine | Genitiv (Mengen, Verneinung), Dativ (кому), Vergangenheit, Zahlen |
+| A1.3 | kleiner Betrieb (Café-Gründung), Angebot und Bestellung, Gehalt, Steuern in Grundzügen | Regeln im Alltag, Ausweis, Kauf, Miete, Reklamation, ein Streit unter Nachbarn | Instrumental (Vertragspartner, Zahlungsmittel), Aspekt, Futur, Imperativ, „якщо“-Sätze |
 | A2 und höher | Nachrichten zur Wirtschaft, Unternehmen, Wiederaufbau, Handel mit der EU | Verfassung, Gerichte, Vertrags- und Deliktsfälle, EU-Beitritt | längere Nebensätze, Passiv und unpersönliche Formen (-но, -то), Nominalstil |
 
 Rechtsangaben in Sachtexten gegen die geltende ukrainische Fassung prüfen (zakon.rada.gov.ua), Quelle angeben.

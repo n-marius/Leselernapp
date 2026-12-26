@@ -12,3 +12,5 @@ ukrainische Standard (mova.gov.ua) ebenfalls nicht und ist nicht berücksichtigt
 
 Die Listen in diesem Ordner sind eine Bearbeitung (Auswahl und Aufteilung in A1.1–A1.3) und stehen
 wegen des PULS-Anteils unter **CC BY-NC-SA 4.0**.
+
+Der Grundwortschatz Wirtschaft (A1.2) und Jura (A1.3) am Ende der Dateien ist eine eigene Ergänzung und stammt nicht aus den Quellen.

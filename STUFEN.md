@@ -40,10 +40,23 @@ Eine A6-Seite hat in der App 1000 Zeichen, das sind rund 180 Wörter.
 | `buch` | 3000–6000, 8–12 Kapitel zu 300–600 | 17–33 | bis 130, je Kapitel bis 15 | 8 |
 
 - Innerhalb der Spannen richtet sich die Länge nach dem Stoff; die Texte sollen sich deutlich unterscheiden.
-- Zielbestand A1.1: 3–4 Gespräche, 5–6 Artikel, 6–8 Geschichten, 2 Bücher.
+- Zielbestand A1.1 (Stand vor dem 26.12.2026, vorhandene Texte bleiben): 3–4 Gespräche, 5–6 Artikel, 6–8 Geschichten, 2 Bücher.
 - Neue Wörter in Geschichten mindestens dreimal, in Büchern viermal verwenden, möglichst in wechselnden Sätzen.
   Eigennamen und Zahlen zählen nicht als neue Wörter.
 - Ab etwa 600 Wörtern Zwischenüberschriften (`## …`). Im Buch ist jede Überschrift ein Kapitel.
+
+## Gewichtung neuer Texte (Vorgabe Marius, 26.12.2026)
+
+- Schwerpunkt auf `artikel`. Innerhalb der Artikel vor allem Naturwissenschaft, Wirtschaft und Jura (Schlagwörter `Naturwissenschaft`,
+  `Wirtschaft`, `Jura`), nur mit Wörtern und Grammatik der Stufe.
+- Artikel dürfen aus echten Artikeln abgewandelt oder überarbeitet sein. Sie sollen beim Lesen Wissen vermitteln.
+- Erfundene Gesprächstexte ohne echten Spannungsbogen nachrangig. Geschichten brauchen einen Spannungsbogen (Märchen eignen sich).
+- Gilt für neue Texte; die vorhandenen bleiben. Der Lernmodus „Dialoge“ ist davon nicht berührt.
+
+### Vorlagen und Fakten
+Das Repository ist öffentlich. Als Textvorlage nur gemeinfreie oder frei lizenzierte Quellen (Lizenzbedingungen und
+Quellenangabe in `quelle:` beachten), sonst nur die Fakten in eigener Formulierung. Jede Sachaussage an Quellen prüfen,
+Rechtsangaben gegen die geltende ukrainische Fassung. (Setzung des Koordinators, nicht von Marius.)
 
 ## Qualität
 
@@ -90,6 +103,8 @@ unbekannten Formen, Formen oberhalb der Stufe und nicht zugelassenen Einheiten a
 selten wiederholte Wörter als `HINWEIS`. Hinweise abarbeiten. Danach gilt `PRUEFUNG.md`.
 
 ## Themenschwerpunkt Wirtschaft und Jura (Vorgabe Marius, ab A1.2)
+
+Naturwissenschaft (Wetter, Körper, Tiere und Pflanzen, Wasser, Weltall) kommt als dritter Schwerpunkt hinzu und ist teils schon in A1.1 möglich.
 
 Vorschlag nach sprachlicher Tragfähigkeit; Schlagwörter `Wirtschaft` und `Jura`.
 

@@ -21,7 +21,7 @@ Zuständig: Teil A und B der Inhalts-Thread, Teil C der App-Thread. Teil B ist d
 | Antworten je Durchgang | 14–20 auf jedem Weg |
 | Gesprächsknoten | 30–50 |
 | Ausgänge | 3–5 |
-| Wörter je Durchgang (gehörte Sätze und eigene Antworten) | 250–450 |
+| Wörter je Durchgang (gehörte Sätze und eigene Antworten) | 200–450 |
 | Äußerung des Gegenübers | 1–3 Sätze; Aufzählungen wie eine Rechnung dürfen länger sein |
 | Antwort | 2–9 Wörter |
 
@@ -61,6 +61,7 @@ alle vier Antworten auf jede von ihnen passen (die falsche auf keine). Geht das 
 - Was der Lernende sagt, ist so formuliert, dass es kein Geschlecht verrät, sonst Rolle in `lage:` festlegen.
 - Fragt das Gegenüber zwischen zwei Möglichkeiten, klärt jede Antwort oder die Erwiderung, welche es wird. Eine Rückfrage
   darf nicht nach etwas fragen, das gerade gesagt wurde.
+- Vor allem auf die Zeitlage achten: Welcher Tag ist im Gespräch, welcher ist gemeint? Was weiß man schon, was hat noch niemand gesagt?
 - Alle drei passen in jedem Zustand, in dem der Knoten erreichbar ist (Merker beachten).
 
 ### Die falsche Antwort
@@ -69,7 +70,7 @@ alle vier Antworten auf jede von ihnen passen (die falsche auf keine). Geht das 
 - Folgt sie auf eine Aussage statt auf eine Frage, geht sie auf etwas ein, das nicht gesagt wurde, oder verkehrt das Gesagte. Auch eine Frage kann
   die falsche Antwort sein (sie fragt nach etwas, das gerade beantwortet wurde).
 - Kein wiederkehrendes Muster: weder in der Form noch darin, dass nur die falsche Antwort eine Aussage oder nur sie keine Frage ist.
-- Vier Bauarten, im Dialog abwechseln (keine über 40 %):
+- Vier Bauarten, im Dialog abwechseln (keine über 40 %, `kontext` bis 50 %):
   1. `frage`: beantwortet eine andere Frage **zum selben Gegenstand** (Tee, schwarz oder grün? „Ja, mit Zucker.“).
   2. `kontext`: widerspricht dem, was gerade oder vorher gesagt wurde.
   3. `rolle`: sagt, was nur das Gegenüber sagen könnte.

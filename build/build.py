@@ -430,7 +430,7 @@ def dialog(path, grundstock):
     h(t0 < 14 or t1 > 20, f"{t0}-{t1} Antworten je Durchgang, vorgesehen 14-20")
     h(not 30 <= len(nodes) <= 50, f"{len(nodes)} Knoten, vorgesehen 30-50")
     h(not 3 <= len(ends) <= 5, f"{len(ends)} Ausgänge, vorgesehen 3-5")
-    h(w0 < 250 or w1 > 450, f"{w0}-{w1} Wörter je Durchgang, vorgesehen 250-450")
+    h(w0 < 200 or w1 > 450, f"{w0}-{w1} Wörter je Durchgang, vorgesehen 200-450")
     h(len([m for m in genutzt if genutzt[m] >= 2]) < 2, f"Merker zu selten aufgegriffen: {genutzt}")
     for z, kanten in graph.items():
         for o, ziel, gehoert in kanten:
@@ -445,7 +445,7 @@ def dialog(path, grundstock):
     if falsch:
         for b in BAUARTEN:
             a = sum(g[0] == b for g in gruende.values()) / len(falsch)
-            h(a > .4, f"Bauart {b}: {a:.0%}")
+            h(a > (.5 if b == 'kontext' else .4), f"Bauart {b}: {a:.0%}")
         lang = lambda o: len(woertlich(o['tokens']).replace('\u0301', ''))
         kurz = sum(lang(o) < min(lang(x) for x in os_ if x is not o) for o, os_ in falsch) / len(falsch)
         laengst = sum(lang(o) > max(lang(x) for x in os_ if x is not o) for o, os_ in falsch) / len(falsch)

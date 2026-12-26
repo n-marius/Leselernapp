@@ -25,12 +25,30 @@ Zuständig: Teil A und B der Inhalts-Thread, Teil C der App-Thread. Teil B ist d
 | Äußerung des Gegenübers | 1–3 Sätze; Aufzählungen wie eine Rechnung dürfen länger sein |
 | Antwort | 2–9 Wörter |
 
+### Gesprächsfluss (Rückmeldung Marius, 26.12.2026)
+Gilt für alle Dialoge ab `02`. `01` bleibt, wie es ist, und ist hierfür kein Vorbild.
+- **Eine Nachricht je Zug.** Es geht hin und her wie in einem Chat. Zwei Nachrichten hintereinander sind die Ausnahme (höchstens 15 % der
+  Züge) und brauchen einen Anlass, etwa einen Nachtrag („Ой, і ще …“). Nie Erwiderung plus angehängte neue Frage. Nie drei.
+- **Nicht jede Nachricht ist eine Frage.** Das Gegenüber erzählt, widerspricht, wundert sich, schlägt vor, scherzt, antwortet. Auf keinem Weg
+  enden mehr als 45 % seiner Nachrichten mit einer Frage, nie mehr als zwei hintereinander.
+- **Der Lernende fragt auch.** Mindestens ein Drittel der passenden Antworten sind Fragen oder enden mit einer. In mindestens der Hälfte der Knoten
+  steht eine zur Wahl. Es sind echte Fragen, deren Antwort im Gespräch etwas ändert, nicht nur „А ти?“.
+- **Fragen werden beantwortet.** Auf eine Frage des Lernenden kommt eine inhaltliche Antwort; nur gelegentlich (höchstens ein Drittel) endet sie mit einer Gegenfrage.
+- **Themen entwickeln sich.** Zwei bis vier Themen je Durchgang, jedes über wenigstens vier Züge. Ein neues Thema ergibt sich aus etwas Gesagtem,
+  oft durch den Lernenden. Probe: Lässt sich die Nachricht ohne die vorige verstehen, fehlt der Anschluss.
+- Auch auf eine Aussage muss man antworten können: Die Nachricht enthält etwas, worauf man eingehen kann (Neuigkeit, Meinung, Problem).
+- Beide Seiten wollen etwas. Das Gespräch hat einen Anlass und ein Ergebnis, es ist kein Interview und keine Abfrage.
+
+So laufen Wege ohne zweite Nachricht zusammen: Die Erwiderung ist die ganze Nachricht, der Zielknoten hat keine eigene Zeile und besteht
+nur aus den vier Antworten. Mehrere Erwiderungen dürfen auf denselben Zielknoten führen, wenn sie an derselben Stelle ankommen, also
+alle vier Antworten auf jede von ihnen passen (die falsche auf keine). Geht das nicht, bekommt der Weg einen eigenen Knoten.
+
 ### Verzweigung
 - Aufbau in 5–7 Abschnitten (Ankunft, Bestellung, Zwischenfall …). Innerhalb eines Abschnitts laufen Wege auseinander,
   am Ende dürfen sie wieder zusammenlaufen.
 - Mindestens drei echte Gabelungen, bei denen wenigstens zwei Wege je mindestens drei eigene Knoten haben. Mindestens eine davon führt
   bis zu verschiedenen Ausgängen, ohne sich wieder zu treffen.
-- Auf **jede** passende Antwort folgt eine Erwiderung, die nur zu ihr passt. Danach erst darf das Gespräch zusammenlaufen.
+- Auf **jede** passende Antwort folgt eine Erwiderung, die nur zu ihr passt. Danach darf das Gespräch zusammenlaufen.
   Nicht zulässig ist eine Erwiderung, die auf alle drei Antworten gleich lauten könnte („Добре.“).
 - Das Gegenüber erinnert sich: Wahlen mit Folgen werden als Merker gespeichert und später aufgegriffen (es kommt das
   bestellte Gericht, nicht irgendeines). Mindestens zwei Merker, jeder mindestens zweimal aufgegriffen.
@@ -46,8 +64,11 @@ Zuständig: Teil A und B der Inhalts-Thread, Teil C der App-Thread. Teil B ist d
 - Alle drei passen in jedem Zustand, in dem der Knoten erreichbar ist (Merker beachten).
 
 ### Die falsche Antwort
-- Sprachlich fehlerfrei, aus derselben Situation, ähnlich lang, gleicher Ton. Sie scheitert nur am Sinn: Wer die Frage
+- Sprachlich fehlerfrei, aus derselben Situation, ähnlich lang, gleicher Ton. Sie scheitert nur am Sinn: Wer die Nachricht
   verstanden hat, schließt sie sicher aus; wer nur Wörter wiedererkennt, fällt darauf herein.
+- Folgt sie auf eine Aussage statt auf eine Frage, geht sie auf etwas ein, das nicht gesagt wurde, oder verkehrt das Gesagte. Auch eine Frage kann
+  die falsche Antwort sein (sie fragt nach etwas, das gerade beantwortet wurde).
+- Kein wiederkehrendes Muster: weder in der Form noch darin, dass nur die falsche Antwort eine Aussage oder nur sie keine Frage ist.
 - Vier Bauarten, im Dialog abwechseln (keine über 40 %):
   1. `frage`: beantwortet eine andere Frage **zum selben Gegenstand** (Tee, schwarz oder grün? „Ja, mit Zucker.“).
   2. `kontext`: widerspricht dem, was gerade oder vorher gesagt wurde.
@@ -75,11 +96,25 @@ Inhaltliches Gerüst, im Einzelnen frei:
 
 Nicht das Kartenproblem aus Text 03 wiederholen.
 
+### Zweiter Dialog: Verabredung zum Samstag (`a1.1-02`, Schritt 2)
+Chat mit einer Freundin oder einem Freund, per Du. Lage: Es ist Freitagabend, das Gegenüber schreibt zuerst.
+Im Präsens gut machbar („Що ти робиш завтра?“, „Завтра я йду …“); keine Zukunfts- und Vergangenheitsformen erzwingen.
+Gerüst, im Einzelnen frei:
+1. Das Gegenüber schreibt mit einer Neuigkeit oder einem Problem, nicht mit einer Themenabfrage.
+2. Daraus entsteht ein Plan. Der Lernende fragt nach (wo, wann, wer kommt noch), schlägt selbst etwas vor oder hat Bedenken. Merker `plan`. Gabelung.
+3. Etwas kommt dazwischen (Wetter, Geld, ein Haustier, noch ein Gast), je nach Plan verschieden. Gabelung.
+4. Nebenthema, das sich daraus ergibt, mit eigener Meinung auf beiden Seiten.
+5. Absprache: Uhrzeit, Ort, wer was mitbringt; passt zu allen Merkern. Verschiedene Ausgänge, auch einer, bei dem man sich nicht trifft.
+
+Der Lernende bleibt im Geschlecht unbestimmt. Das Gegenüber hat Eigenheiten (Humor, Vorlieben, eine Schwäche), an denen man es wiedererkennt.
+
 ### Prüfung
 `PRUEFUNG.md` gilt vollständig, zusätzlich:
 - Jeden Knoten mit allen vier Antworten lesen, dazu mindestens so viele ganze Durchgänge (`--wege`), dass jede Antwort
   und jeder Ausgang einmal vorkommt. Dabei prüfen, ob jede Erwiderung an die gewählte Antwort anschließt.
 - Für jede falsche Antwort die Gegenprobe, für jede passende die Frage, ob sie in jedem Zustand passt.
+- Fluss: jeden Durchgang aus `--wege` als Chat lesen. Klingt er wie Interview oder Formular, umschreiben. Bei Knoten ohne eigene Zeile alle vier
+  Antworten gegen **jede** ankommende Nachricht prüfen (`--lesen` zeigt sie unter `davor`).
 - Merker: stimmen Gericht, Getränk, Platz und Preis bis zum Schluss?
 
 ## B. Format
@@ -114,6 +149,7 @@ ende: Satt und zufrieden
 ```
 (Das Beispiel zeigt nur die Schreibweise und ist sprachlich nicht geprüft.)
 - Der erste Knoten ist der Anfang. Knotennamen: Kleinbuchstaben, Ziffern, `_`; nach Veröffentlichung nicht mehr umbenennen.
+- Ab `02` ist die Erwiderung die ganze Nachricht, der Zielknoten steht dann ohne `<`-Zeile da (siehe Gesprächsfluss). Das Beispiel oben zeigt noch die Form von `01`.
 - `<` Äußerung des Gegenübers, je Zeile eine Sprechblase. Eingerückt unter `+`: Erwiderung auf diese Antwort.
 - `+` passende Antwort `-> Zielknoten`, wahlweise `[merker=wert, merker2=wert]`. `-` falsche Antwort, dahinter `!bauart Begründung`.
 - `{merker=wert,wert2}` vor einer Äußerung: erscheint nur bei diesem Wert. Mehrere Bedingungen mit `;` (und). Bedingungen gelten nur für
@@ -152,7 +188,7 @@ Der Build durchläuft alle erreichbaren Zustände (Knoten und Merker).
   kein Satz des Gegenübers übrig, weil keine Bedingung zutrifft (gilt auch für Erwiderungen); Bedingung auf einen nie gesetzten Merker oder Wert;
   passende Antwort ohne Erwiderung, sofern das Ziel nicht ausschließlich über sie erreichbar ist; gleiche Erwiderung bei zwei Antworten
   eines Knotens; falsche Antwort ohne Bauart und Begründung; mehr als 100 Situationswörter in der Stufe; alles, was schon bei Texten ein Fehler ist.
-- **Hinweis:** Abweichung von den Umfängen und Anteilen in Teil A.
+- **Hinweis:** Abweichung von den Umfängen und Anteilen in Teil A, ab `02` auch beim Gesprächsfluss. Hinweise zum Gesprächsfluss vor der Freigabe beheben.
 
 Die Prüfung „kommt in keinem Text vor“ für Testfragen und die Grenze von 700 berücksichtigen Dialoge nicht.
 

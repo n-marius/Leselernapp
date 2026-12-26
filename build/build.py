@@ -259,6 +259,45 @@ MAX_SITUATIONSWOERTER = 100
 woertlich = lambda toks: ''.join(t if isinstance(t, str) else t.get('s', t['t']) for t in toks)
 nur_woerter = lambda toks: [t for t in toks if isinstance(t, dict)]
 
+OHNE_FLUSS = {'01'}  # vor den Regeln zum Gesprächsfluss geschrieben
+fragt = lambda toks: woertlich(toks).rstrip(' »"').endswith('?')
+
+def fluss(did, nodes, graph, z0):
+    """Gesprächsfluss (DIALOGE.md, Teil A): eine Nachricht je Zug, Fragen auf beiden Seiten."""
+    def h(bed, text):
+        if bed: hinweise.append(f"{did}: Fluss: {text}")
+    zuege = {}  # Antwort -> größte Zahl Nachrichten danach, endet mit Frage
+    for kanten in graph.values():
+        for o, _, g in kanten:
+            n, f = zuege.get(o['id'], (0, False))
+            zuege[o['id']] = (max(n, len(g)), f or fragt(g[-1]['tokens']) if g else f)
+    doppelt = [i for i, (n, _) in zuege.items() if n > 1]
+    h(len(doppelt) > .15*len(zuege), f"mehrere Nachrichten hintereinander nach {len(doppelt)} von {len(zuege)} Antworten: {', '.join(doppelt)}")
+    for i, (n, _) in zuege.items(): h(n > 2, f"{i}: {n} Nachrichten hintereinander")
+    ok = [o for k in nodes.values() for o in k['options'] if o['ok']]
+    eigene = [o for o in ok if fragt(o['tokens'])]
+    h(len(eigene) < len(ok)/3, f"nur {len(eigene)} von {len(ok)} passenden Antworten sind Fragen")
+    mit = [k for k in nodes.values() if k['options']]
+    n = sum(any(o['ok'] and fragt(o['tokens']) for o in k['options']) for k in mit)
+    h(n < len(mit)/2, f"nur in {n} von {len(mit)} Knoten kann man etwas fragen")
+    gegen = [o['id'] for o in eigene if zuege.get(o['id'], (0, False))[1]]
+    h(len(gegen) > len(eigene)/3, f"{len(gegen)} von {len(eigene)} Fragen mit Gegenfrage beantwortet: {', '.join(gegen)}")
+    # ungünstigster Weg: Anteil und Folge der Nachrichten, die mit einer Frage enden
+    memo, folge = {}, {}
+    def ueber(z):
+        if z not in memo: memo[z] = max((bool(g) and fragt(g[-1]['tokens'])) - .45 + ueber(ziel) for _, ziel, g in graph[z]) if graph[z] else 0
+        return memo[z]
+    def reihe(z):  # (Fragen in Folge ab hier, längste Folge)
+        if z not in folge:
+            a = b = 0
+            for _, ziel, g in graph[z]:
+                x, y = reihe(ziel); x = x + 1 if g and fragt(g[-1]['tokens']) else 0
+                a, b = max(a, x), max(b, x, y)
+            folge[z] = (a, b)
+        return folge[z]
+    h(ueber(z0) > 0, "auf mindestens einem Weg enden über 45 % der Nachrichten mit einer Frage")
+    h(reihe(z0)[1] > 2, f"{reihe(z0)[1]} Nachrichten in Folge enden mit einer Frage")
+
 def dialog(path, grundstock):
     nr = os.path.basename(path)[:-4]
     did = 'd-a1.1-' + nr
@@ -398,6 +437,7 @@ def dialog(path, grundstock):
             for block in (gehoert,):
                 n = len([x for x in re.split(r'[.!?…]+', woertlich([t for l in block for t in l['tokens']] )) if x.strip()])
                 if n > 6: hinweise.append(f"{did}:{o['id']}: {n} Sätze am Stück")
+    if nr not in OHNE_FLUSS: fluss(did, nodes, graph, z0)
     for name, k in nodes.items():
         for o in k['options']:
             if not 2 <= len(nur_woerter(o['tokens'])) <= 9: hinweise.append(f"{did}:{o['id']}: {len(nur_woerter(o['tokens']))} Wörter in der Antwort")
@@ -466,6 +506,9 @@ for d in dialoge:
         for name, k in x['nodes'].items():
             print(f"\n== {name}" + (f"  [Ausgang: {k['end']}]" if 'end' in k else ''))
             for l in k['lines']: zeige(l)
+            if not k['lines']:
+                for o in (o for y in x['nodes'].values() for o in y.get('options', []) if o.get('to') == name):
+                    for l in o.get('reply', []): print(f"  davor [{o['id']}] {woertlich(l['tokens'])}")
             for o in k.get('options', []):
                 zusatz = f"-> {o['to']} {o.get('set','')}" if o['ok'] else 'FALSCH !%s %s' % d['gruende'][o['id']]
                 print(f"{'+' if o['ok'] else '-'} {woertlich(o['tokens'])}  {zusatz}\n     {glossen(o['tokens'])}")
